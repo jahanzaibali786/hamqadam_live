@@ -46,7 +46,8 @@ class ProfileMatch extends Model
     /** A real pair is never a perfect 100: cap what members are shown. */
     public static function displayPercentage(?int $value): ?int
     {
-        return $value === null ? null : min(98, max(0, $value));
+        // Partner-preference % is exact (all preferences met = 100).
+        return $value === null ? null : min(100, max(0, $value));
     }
 
     protected $casts = [

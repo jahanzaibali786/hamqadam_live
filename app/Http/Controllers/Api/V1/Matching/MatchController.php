@@ -60,7 +60,16 @@ class MatchController extends ApiController
     {
         $perPage = min((int) $request->integer('per_page', 20), 50);
 
-        return MatchResource::collection($this->matches->recommendations($request->user(), $perPage))
+        // The top of the exact list Discover shows (same pool, same weighted
+        // partner-preference score, same order), so "AI Matches" / "AI Top 5"
+        // and the default feed always agree. The old per-request pool of
+        // `per_page` arbitrary members is only the fallback.
+        $ranked = app(\App\Services\Api\V1\Search\ProfileSearchService::class)->rankedMatches($request->user());
+        $items = $ranked !== null
+            ? $ranked->take($perPage)->values()
+            : $this->matches->recommendations($request->user(), $perPage);
+
+        return MatchResource::collection($items)
             ->additional(['success' => true])
             ->response();
     }

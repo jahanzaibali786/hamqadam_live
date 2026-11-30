@@ -130,82 +130,20 @@ class ProfileController extends ApiController
 
     public function compatibility(Request $request, int $profile): JsonResponse
     {
-        $viewer = $request->user()->loadMissing('member', 'partner_expectations');
-        $viewer->loadMissing(MatchmakingIntegrationService::PROFILE_RELATIONS);
-        $candidate = User::with(MatchmakingIntegrationService::PROFILE_RELATIONS)
+        // The same weighted partner-preference score the Discover card and the
+        // AI Top 5 were ranked by, so the number never changes between screens.
+        $scorer = app(\App\Services\Api\V1\Matching\PreferenceMatchService::class);
+        $viewer = $request->user()->loadMissing(\App\Services\Api\V1\Matching\PreferenceMatchService::RELATIONS);
+        $candidate = User::with(\App\Services\Api\V1\Matching\PreferenceMatchService::RELATIONS)
             ->where('user_type', 'member')
-            ->where('approved', 1)
             ->whereKey($profile)
             ->firstOrFail();
 
-        $stored = ProfileMatch::where('user_id', $viewer->id)
-            ->where('match_id', $candidate->id)
-            ->first();
-
-        // A stored row is a cache, not a verdict. Treat it as authoritative only
-        // when it actually carries reasoning: production has 110 of these rows
-        // and 43 sit at 0% with nothing to explain them, which is what an empty
-        // cache entry looks like, not a real incompatibility. Returning those
-        // shadowed the matchmaking model permanently — the same pair the model
-        // scores 81% was being shown to the member as 0%.
-        // "Informative" means it can explain itself, not merely that it holds a
-        // number. Production is full of legacy rule-based rows that carry a
-        // bare percentage and nothing else — 8 of the first 14 candidates for
-        // one member came back as 13-25% with zero reasons and zero criteria,
-        // while the model scores the same member 70-72% with four reasons and
-        // ten criteria. A percentage with no reasoning behind it is a leftover
-        // from an older scoring run, so it must not out-rank the live model.
-        $storedIsInformative = $stored
-            && $stored->isCurrent()
-            && (! empty($stored->compatibility_explanation)
-                || ! empty($stored->score_breakdown));
-
-        // The live model answers first, so this number matches the Discover
-        // card (which is ordered by the same model). A stored row is only the
-        // fallback when the model cannot answer.
-        $sidecarResult = $this->sidecar->compatibilityPreview($viewer, $candidate);
-
-        if ($sidecarResult['source'] === 'sidecar') {
-            return $this->success([
-                'profile_id'                 => $candidate->id,
-                'compatibility_percentage'   => \App\Models\ProfileMatch::displayPercentage((int) $sidecarResult['percentage']),
-                'compatibility_explanation'  => $sidecarResult['explanation'],
-                'compatibility_reasons'      => $sidecarResult['reasons'],
-                'score_breakdown'            => $sidecarResult['breakdown'],
-                'calculated_at'              => $sidecarResult['calculated_at'],
-                'source'                     => 'ai_sidecar',
-            ], 'Compatibility fetched successfully.');
-        }
-
-        if ($stored && $storedIsInformative) {
-            return $this->success([
-                'profile_id'                 => $candidate->id,
-                'compatibility_percentage'   => \App\Models\ProfileMatch::displayPercentage((int) $stored->match_percentage),
-                'compatibility_explanation'  => $stored->compatibility_explanation,
-                'compatibility_reasons'      => $stored->compatibility_reasons ?: [],
-                'score_breakdown'            => $stored->score_breakdown ?: [],
-                'calculated_at'              => optional($stored->calculated_at)->toISOString(),
-                'source'                     => 'stored',
-                // `model_confidence` is not present on every deployment; a missing
-                // attribute reads as null rather than throwing, so guard it
-                // explicitly instead of pretending the answer is meaningful.
-                'model_version'              => ($stored->getAttribute('model_confidence') ?? null) ? 'ai_sidecar' : null,
-            ], 'Compatibility fetched successfully.');
-        }
-
-        $score = $this->compatibility->score($viewer, $candidate) + [
-            'calculated_at' => now()->toISOString(),
-            'source' => 'rule_based_integrated',
-        ];
-
         return $this->success([
-            'profile_id'                 => $candidate->id,
-            'compatibility_percentage'   => \App\Models\ProfileMatch::displayPercentage((int) $score['percentage']),
-            'compatibility_explanation'  => $score['explanation'],
-            'compatibility_reasons'      => $score['reasons'],
-            'score_breakdown'            => $score['breakdown'],
-            'calculated_at'              => $score['calculated_at'],
-            'source'                     => $score['source'],
+            'profile_id' => $candidate->id,
+            ...$scorer->forApi($scorer->scorePair($viewer, $candidate)),
+            'calculated_at' => now()->toISOString(),
+            'source' => 'partner_preferences',
         ], 'Compatibility fetched successfully.');
     }
 }

@@ -84,26 +84,20 @@ class SearchController extends ApiController
         }
 
         $needScore = collect($page->items())
-            ->filter(fn ($user) => $user->getAttribute('ai_match_percentage') === null
-                && $this->storedScoreIsUsable($user) === false)
+            // Every card gets the live preference score; old stored rows from
+            // earlier scorers no longer shadow it.
+            ->filter(fn ($user) => $user->getAttribute('ai_match_percentage') === null)
             ->values();
 
         if ($needScore->isEmpty()) {
             return;
         }
 
-        $result = $this->matchmaking->getMatches($viewer, $needScore->all());
-        if ($result === null || empty($result['matches'])) {
-            return;
-        }
-
-        $byCandidate = collect($result['matches'])
-            ->keyBy(fn (array $m) => (string) ($m['candidate_id'] ?? ''));
-
+        // Same weighted partner-preference scorer as the ranked feed.
+        $ranked = app(\App\Services\Api\V1\Matching\PreferenceMatchService::class)->rank($viewer, $needScore->all());
         foreach ($needScore as $user) {
-            $match = $byCandidate->get((string) $user->id);
-            if ($match !== null && isset($match['match_score'])) {
-                $user->setAttribute('ai_match_percentage', (int) $match['match_score']);
+            if (isset($ranked[(int) $user->id])) {
+                $user->setAttribute('ai_match_percentage', $ranked[(int) $user->id]['percentage']);
             }
         }
     }

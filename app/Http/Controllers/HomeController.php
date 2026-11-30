@@ -277,6 +277,15 @@ class HomeController extends Controller
 
     public function member_listing(Request $request)
     {
+        // The listing reads stored match rows; keep them on the same weighted
+        // partner-preference score as Discover (refreshed at most every 30 min).
+        if ($request->user() && $request->user()->user_type === 'member') {
+            try {
+                app(\App\Services\Api\V1\Search\ProfileSearchService::class)->refreshStoredMatches($request->user());
+            } catch (\Throwable $e) {
+                report($e);
+            }
+        }
         $premiumKeys = ['caste_id','sub_caste_id','min_height','max_height','mutual_match'];
         foreach ($premiumKeys as $filterName) {
             if ($request->filled($filterName) && (string) $request->input($filterName) !== '0') {

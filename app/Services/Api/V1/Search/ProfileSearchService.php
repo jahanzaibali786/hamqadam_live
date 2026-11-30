@@ -630,17 +630,32 @@ class ProfileSearchService
             return null;
         }
 
-        $sidecar = app(\App\Services\Api\V1\Matching\MatchmakingIntegrationService::class);
-        $viewer->loadMissing(\App\Services\Api\V1\Matching\MatchmakingIntegrationService::PROFILE_RELATIONS);
-        $candidates = User::with(\App\Services\Api\V1\Matching\MatchmakingIntegrationService::PROFILE_RELATIONS)
-            ->whereIn('id', $ids)->get()->all();
+        $scorer = app(\App\Services\Api\V1\Matching\PreferenceMatchService::class);
+        $viewer->loadMissing(\App\Services\Api\V1\Matching\PreferenceMatchService::RELATIONS);
+        // Keep the newest-first order: it breaks ties between equal scores.
+        $candidates = User::with(\App\Services\Api\V1\Matching\PreferenceMatchService::RELATIONS)
+            ->whereIn('id', $ids)->get()->sortBy(fn (User $u) => array_search($u->id, $ids, true))->values()->all();
 
         try {
-            $this->lastRanking = $sidecar->rankCandidatesWithReasons($viewer, $candidates) ?: null;
+            $ranked = $scorer->rank($viewer, $candidates);
+            // Shape kept for refreshStoredMatches().
+            $this->lastRanking = array_map(fn (array $r) => [
+                'score' => $r['percentage'],
+                'reasons' => array_map(fn ($l) => $l.' matches your preference', $r['matched']),
+                'breakdown' => $r['breakdown'],
+                'their_breakdown' => [],
+                'mutual' => $r['matched'],
+                'one_sided' => [],
+                'concerns' => array_map(fn ($l) => $l.' does not match your preference', $r['not_matched']),
+                'recommendations' => [],
+                'confidence' => 100,
+                'level' => null,
+                'status' => null,
+            ], $ranked) ?: null;
 
             return $this->lastRanking === null
                 ? null
-                : array_map(fn (array $d): int => $d['score'], $this->lastRanking);
+                : array_map(fn (array $r): int => $r['percentage'], $ranked);
         } catch (\Throwable $e) {
             report($e);
 

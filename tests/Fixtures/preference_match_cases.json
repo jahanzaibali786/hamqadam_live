@@ -1,0 +1,28 @@
+{
+  "preferences": {
+    "age": {"min": 24, "max": 30},
+    "religion": "1",
+    "marital_status": "1",
+    "city": "42",
+    "state": "5",
+    "country": "166",
+    "caste": "7",
+    "education": "Bachelors",
+    "height": {"min": 155, "max": 175},
+    "smoking": "no"
+  },
+  "cases": [
+    {"name": "everything matches",
+     "candidate": {"user_id": 1, "attributes": {"age": 27, "religion": "1", "marital_status": "1", "city": ["42"], "state": ["5"], "country": ["166"], "caste": "7", "education": ["Bachelors in Computer Science"], "height": 160, "smoking": "no"}},
+     "percentage": 100},
+    {"name": "different city, same province and country",
+     "candidate": {"user_id": 2, "attributes": {"age": 27, "religion": "1", "marital_status": "1", "city": ["9"], "state": ["5"], "country": ["166"], "caste": "7", "education": ["Bachelors"], "height": 160, "smoking": "no"}},
+     "percentage": 89},
+    {"name": "two years too old, caste unknown, smoker",
+     "candidate": {"user_id": 3, "attributes": {"age": 32, "religion": "1", "marital_status": "1", "city": ["42"], "state": ["5"], "country": ["166"], "education": ["Masters"], "height": 160, "smoking": "yes"}},
+     "percentage": 77},
+    {"name": "different religion and marital status",
+     "candidate": {"user_id": 4, "attributes": {"age": 27, "religion": "2", "marital_status": "3", "city": ["42"], "state": ["5"], "country": ["166"], "caste": "7", "education": ["Bachelors"], "height": 160, "smoking": "no"}},
+     "percentage": 71}
+  ]
+}

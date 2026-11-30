@@ -22,6 +22,17 @@ class ProfileMatchController extends Controller
 
   public function match_profiles($user = '')
   {
+    // Stored matches now come from the weighted partner-preference scorer
+    // (PreferenceMatchService) via ProfileSearchService, so every screen shows
+    // the same %. The old 16-attribute count below overwrote those rows with a
+    // different number on every login.
+    if (! empty($user)) {
+      $member = $user instanceof User ? $user : User::find($user);
+      if ($member) {
+        app(\App\Services\Api\V1\Search\ProfileSearchService::class)->refreshStoredMatches($member, true);
+      }
+      return;
+    }
     if (empty($user)) {
       $users = User::where('user_type', 'member')
         ->where('blocked', 0)
