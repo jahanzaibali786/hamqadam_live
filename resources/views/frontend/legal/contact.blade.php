@@ -5,7 +5,7 @@
 @include('frontend.legal._style')
 <section class="hql"><div class="wrap">
   <h1>Contact Us</h1>
-  <p class="lead">HamQadam is owned and operated by <strong>{{ $c['name'] }}</strong>, a company registered in Pakistan. We are happy to help with your account, verification, packages, payments, refunds or complaints.</p>
+  <p class="lead">HamQadam is owned and operated by <strong>{{ $c['name'] }}</strong>, a company registered with the Securities and Exchange Commission of Pakistan (SECP), CUIN {{ $c['cuin'] }}. We are happy to help with your account, verification, packages, payments, refunds or complaints.</p>
 
   <div class="grid">
     <div class="card"><div class="ic"><i class="las la-phone"></i></div><h2>Phone &amp; WhatsApp</h2>
@@ -27,6 +27,7 @@
   <div class="card"><h2>Company Details</h2>
     <table>
       <tr><td>Legal name</td><td>{{ $c['name'] }}</td></tr>
+      <tr><td>SECP registration (CUIN)</td><td>{{ $c['cuin'] }} — incorporated {{ $c['incorporated'] }} under the Companies Act, 2017 · <a href="{{ $c['secp_verify'] }}" target="_blank" rel="noopener">Verify on SECP</a></td></tr>
       <tr><td>Registered office</td><td>{{ $c['address'] }}</td></tr>
       <tr><td>Phone</td><td>{{ $c['phone'] }}</td></tr>
       <tr><td>Email</td><td>{{ $c['email'] }}</td></tr>
