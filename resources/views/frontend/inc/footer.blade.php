@@ -21,6 +21,7 @@
                     $footerSocialLinks = [
                         ['setting' => 'hq_social_facebook', 'label' => 'Facebook', 'icon' => 'lab la-facebook-f'],
                         ['setting' => 'hq_social_instagram', 'label' => 'Instagram', 'icon' => 'lab la-instagram'],
+                        ['setting' => 'hq_social_tiktok', 'label' => 'TikTok', 'icon' => 'tiktok', 'default' => 'https://www.tiktok.com/@hamqadam_app'],
                         ['setting' => 'hq_social_x', 'label' => 'X', 'icon' => 'lab la-twitter'],
                         ['setting' => 'hq_app_store_url', 'label' => 'Apple App Store', 'icon' => 'lab la-apple'],
                         ['setting' => 'hq_play_store_url', 'label' => 'Google Play Store', 'icon' => 'lab la-google-play'],
@@ -29,7 +30,7 @@
                 <div class="hq-footer-social" aria-label="Social media and mobile applications" style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0">
                     @foreach ($footerSocialLinks as $footerSocialLink)
                         @php
-                            $socialUrl = trim((string) get_setting($footerSocialLink['setting']));
+                            $socialUrl = trim((string) (get_setting($footerSocialLink['setting']) ?: ($footerSocialLink['default'] ?? '')));
                             $isValidSocialUrl = filter_var($socialUrl, FILTER_VALIDATE_URL)
                                 && strtolower((string) parse_url($socialUrl, PHP_URL_SCHEME)) === 'https';
                         @endphp
@@ -37,7 +38,12 @@
                             <a href="{{ $socialUrl }}" target="_blank" rel="noopener noreferrer"
                                aria-label="{{ $footerSocialLink['label'] }}" title="{{ $footerSocialLink['label'] }}"
                                style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid #a84469;border-radius:50%;color:#a84469">
-                                <i class="{{ $footerSocialLink['icon'] }}" aria-hidden="true" style="font-size:20px"></i>
+                                @if ($footerSocialLink['icon'] === 'tiktok')
+                                    {{-- Line Awesome has no TikTok glyph --}}
+                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.59c.27 0 .53.04.77.12V9.79a5.7 5.7 0 1 0 4.91 5.64V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.28 4.28 0 0 1-3.24-1.48z"/></svg>
+                                @else
+                                    <i class="{{ $footerSocialLink['icon'] }}" aria-hidden="true" style="font-size:20px"></i>
+                                @endif
                             </a>
                         @endif
                     @endforeach
