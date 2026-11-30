@@ -33,6 +33,6 @@
   <div class="card"><h2>4. Dissatisfaction with the service</h2><p>If you are unhappy with the service you received, contact us within 7 days of purchase. We will investigate and, where the service did not work as described, either fix the issue, extend your package, or refund you in line with the Refund Policy. See also our <a href="{{ url('/complaints-policy') }}">Complaints Policy</a>.</p></div>
   <div class="card"><h2>5. Account deletion</h2><p>You can delete your account at any time from your account settings. Deleting your account ends any active package without a refund for the unused period.</p></div>
 @endif
-  <p class="muted">Operated by {{ $c['name'] }} (SECP CUIN {{ $c['cuin'] }}), {{ $c['address'] }}. Last updated: {{ date('F Y') }}.</p>
+  <p class="muted">Operated by {{ $c['name'] }} (SECP CUIN {{ $c['cuin'] }}, NTN {{ $c['ntn'] }}), {{ $c['address'] }}. Last updated: {{ date('F Y') }}.</p>
 </div></section>
 @endsection

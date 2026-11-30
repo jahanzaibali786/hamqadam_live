@@ -13,6 +13,8 @@ final class LegalPageController extends Controller
         'name' => 'Hamqadam App (Private) Limited',
         'brand' => 'HamQadam',
         'cuin' => '0354378',
+        'ntn' => 'J858270',
+        'tax_office' => 'CTO Lahore',
         'incorporated' => '4 September 2026',
         'secp_verify' => 'https://leap.secp.gov.pk/#/verify-company-info/0354378',
         'address' => 'Office # 2B, Jamshed Market, Pakistani Bazar, Baghbanpura, Lahore, Pakistan',
