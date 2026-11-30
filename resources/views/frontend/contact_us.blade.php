@@ -21,7 +21,7 @@
             <div>
                 <i class="las la-phone"></i>
                 <span>{{ translate('Direct Helpline') }}</span>
-                <strong>{{ get_setting('header_helpline_number') ?: '+01 112 352 566' }}</strong>
+                <strong>{{ get_setting('header_helpline_number') ?: '+92 307 5298715' }}</strong>
             </div>
             <div>
                 <i class="las la-comments"></i>
@@ -31,7 +31,7 @@
             <div>
                 <i class="las la-envelope"></i>
                 <span>{{ translate('Official Email') }}</span>
-                <strong>{{ get_setting('contact_email') ?: get_setting('site_email') ?: 'support@hamqadam.com' }}</strong>
+                <strong>{{ get_setting('contact_email') ?: get_setting('site_email') ?: 'info@hamqadam.com' }}</strong>
             </div>
             <div>
                 <i class="las la-clock"></i>
@@ -207,7 +207,7 @@
                 <p>{{ translate('Our support team can help with verification, privacy, subscriptions, proposals, and account access.') }}</p>
             </div>
             <div class="hq-support-cta-actions">
-                <a href="tel:{{ preg_replace('/[^0-9+]/', '', (string)(get_setting('header_helpline_number') ?: '+01112352566')) }}" class="btn btn-outline-primary"><i class="las la-phone mr-1"></i>{{ translate('Call Helpline') }}</a>
+                <a href="tel:{{ preg_replace('/[^0-9+]/', '', (string)(get_setting('header_helpline_number') ?: '+923075298715')) }}" class="btn btn-outline-primary"><i class="las la-phone mr-1"></i>{{ translate('Call Helpline') }}</a>
                 @guest
                     <a href="{{ route('login') }}" class="btn btn-primary"><i class="las la-sign-in-alt mr-1"></i>{{ translate('Member Login') }}</a>
                 @endguest

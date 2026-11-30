@@ -1,5 +1,5 @@
 @php
-    $referenceHelpline = get_setting('header_helpline_no') ?: '+01 112 352 566';
+    $referenceHelpline = get_setting('header_helpline_no') ?: '+92 307 5298715';
 @endphp
 <div class="hq-reference-header @if(get_setting('header_stikcy') == 'on') position-fixed @else position-absolute @endif w-100 top-0 z-1020">
     <div class="hq-reference-topbar d-none d-lg-block"><div class="container d-flex align-items-center justify-content-between"><div><span class="mr-4"><i class="las la-headset mr-1"></i>{{ get_setting('hq_header_helpline_label') ?: translate('Helpline') }}: <strong>{{ $referenceHelpline }}</strong></span><span class="hq-verified-community"><i class="las la-shield-alt mr-1"></i>{{ get_setting('hq_header_verified_text') ?: translate('100% ID Verified Community') }}</span></div><div class="hq-top-links"><span><i class="las la-globe mr-1"></i>{{ get_setting('hq_header_language_text') ?: translate('English') }}</span><span>/</span><a href="{{ \App\Support\PublicNavigation::link(get_setting('hq_header_faq_url') ?: '/contact-us/page') }}">{{ get_setting('hq_header_faq_text') ?: translate('FAQ') }}</a><a href="{{ \App\Support\PublicNavigation::link(get_setting('hq_header_stories_url') ?: '/happy-stories') }}">{{ get_setting('hq_header_stories_text') ?: translate('Success Stories') }}</a></div></div></div>

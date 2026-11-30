@@ -601,6 +601,11 @@ Route::get('/our-team', [\App\Http\Controllers\HamqadamEditorialController::clas
 Route::get('/privacy-policy', [\App\Http\Controllers\HamqadamEditorialController::class,'show'])->defaults('page','privacy')->name('editorial.privacy');
 Route::get('/terms-conditions', [\App\Http\Controllers\HamqadamEditorialController::class,'show'])->defaults('page','terms')->name('editorial.terms');
 
+// Payment-gateway (Safepay) checklist pages: contact, complaints, delivery & cancellation
+Route::get('/contact-us', [\App\Http\Controllers\LegalPageController::class, 'contact'])->name('legal.contact');
+Route::get('/complaints-policy', [\App\Http\Controllers\LegalPageController::class, 'complaints'])->name('legal.complaints');
+Route::get('/delivery-cancellation-policy', [\App\Http\Controllers\LegalPageController::class, 'delivery'])->name('legal.delivery');
+
 // Smart referral link: phones go to the app stores, desktops to web sign-up.
 Route::get('/invite/{code}', \App\Http\Controllers\ReferralInviteController::class)->where('code', '[A-Za-z0-9_-]+')->name('referral.invite');
 
