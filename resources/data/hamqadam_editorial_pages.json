@@ -261,6 +261,18 @@
             "status": "Office: Baghbanpura, Lahore",
             "members": [
                 {
+                    "initials": "UZ",
+                    "badge": "Founder",
+                    "group": "All",
+                    "name": "Ubaid Zafar Iqbal",
+                    "role": "Founder & CEO",
+                    "bio": "Founded HamQadam to make matrimonial matchmaking in Pakistan verified, private and family-friendly. Leads the company's vision and strategy.",
+                    "focus": "Leadership; Strategy; Company growth",
+                    "location": "Lahore",
+                    "action_text": "Contact",
+                    "action_link": "/contact-us"
+                },
+                {
                     "initials": "MY",
                     "badge": "Leadership",
                     "group": "Technology",

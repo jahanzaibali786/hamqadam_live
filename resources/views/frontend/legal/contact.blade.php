@@ -37,6 +37,7 @@
 
   <div class="card"><h2>Our Team</h2>
     <table>
+      <tr><td>Ubaid Zafar Iqbal</td><td>Founder &amp; CEO</td></tr>
       <tr><td>Muhammad Younis</td><td>Chief Technical Officer</td></tr>
       <tr><td>Syeda Hira Bukhari</td><td>Automation Engineer</td></tr>
       <tr><td>Rukhsar Aslam</td><td>Social Media Content Creator</td></tr>
