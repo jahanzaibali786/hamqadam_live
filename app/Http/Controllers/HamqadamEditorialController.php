@@ -23,7 +23,11 @@ class HamqadamEditorialController extends Controller
     {
         $default = self::defaults($page);
         $saved = json_decode((string) get_setting('hq_editorial_'.$page, ''), true);
-        return is_array($saved) && isset($saved['hero']) ? $saved : $default;
+        // Saved admin copies from before the current content version (fake
+        // demo phone numbers, team and addresses) are ignored, so the checked-in
+        // company details win until an admin saves the page again.
+        $fresh = (int) ($saved['_v'] ?? 0) >= (int) ($default['_v'] ?? 0);
+        return is_array($saved) && isset($saved['hero']) && $fresh ? $saved : $default;
     }
 
     public function show(string $page)
