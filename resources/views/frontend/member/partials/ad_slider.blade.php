@@ -5,7 +5,7 @@
 @endphp
 @if(count($slides))
 <section class="hm-ad-slider hm-ad-slider--{{ $placement }}" data-hm-ad-slider data-interval="6500"
-    aria-label="{{ $isTop?'Matchmaking promotions':'Sponsored promotions' }}">
+    aria-label="{{ $isTop?'Matchmaking promotions':'HamQadam promotions' }}">
     <div class="hm-ad-slider-track">
         @foreach($slides as $index=>$ad)
         <article class="hm-ad-slide {{ $loop->first?'is-active':'' }}" data-hm-slide
@@ -30,7 +30,7 @@
                 <span><i class="las la-certificate" aria-hidden="true"></i> Higher Compatibility</span>
             </div>
             @else
-                <span class="hm-ad-sponsored"><i class="las la-bullhorn" aria-hidden="true"></i> Sponsored</span>
+                <span class="hm-ad-sponsored"><i class="las la-heart" aria-hidden="true"></i> HamQadam</span>
             @endif
         </article>
         @endforeach
