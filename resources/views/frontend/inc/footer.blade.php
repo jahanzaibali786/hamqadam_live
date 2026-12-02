@@ -85,10 +85,6 @@
         {{-- One bottom bar: company / copyright on the left, policy links on the right.
              Contact details and page links already sit in the columns above. --}}
         <div class="hq-footer-bar">
-            <div class="hq-footer-bar-left">
-                <strong>&copy; {{ date('Y') }} Hamqadam App (Private) Limited. All rights reserved.</strong>
-                <small>SECP CUIN 0354378 &middot; NTN J858270 &middot; Lahore, Pakistan</small>
-            </div>
             <nav class="hq-footer-bar-links" aria-label="Policies">
                 <a href="{{ url('/terms-conditions') }}">Terms</a>
                 <a href="{{ url('/privacy-policy') }}">Privacy</a>
@@ -97,15 +93,19 @@
                 <a href="{{ url('/delivery-cancellation-policy') }}">Delivery &amp; Cancellation</a>
                 <a href="{{ url('/help-center') }}">Help Center</a>
             </nav>
+            <div class="hq-footer-bar-left">
+                <small>SECP CUIN 0354378 &middot; NTN J858270 &middot; Lahore, Pakistan</small>
+                <strong>&copy; {{ date('Y') }} Hamqadam App (Private) Limited. All rights reserved.</strong>
+            </div>
         </div>
         <style>
-            .hq-footer-bar{display:flex;justify-content:space-between;align-items:center;gap:18px 30px;flex-wrap:wrap;border-top:1px solid rgba(155,98,122,.18);margin-top:28px;padding:20px 0 8px}
-            .hq-footer-bar-left strong{display:block;font-size:13.5px;font-weight:600;color:#3c3137}
-            .hq-footer-bar-left small{display:block;margin-top:3px;font-size:12px;color:#8a7a82}
-            .hq-footer-bar-links{display:flex;flex-wrap:wrap;gap:6px 22px}
+            .hq-footer-bar{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;border-top:1px solid rgba(155,98,122,.18);margin-top:28px;padding:18px 0 8px}
+            .hq-footer-bar-left small{display:block;font-size:11px;color:#8a7a82}
+            .hq-footer-bar-left strong{display:block;margin-top:3px;font-size:12px;font-weight:600;color:#3c3137}
+            .hq-footer-bar-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px}
             .hq-footer-bar-links a{font-size:13px;color:#5d4f57;text-decoration:none}
             .hq-footer-bar-links a:hover{color:#B25C82}
-            @media(max-width:760px){.hq-footer-bar{flex-direction:column;align-items:flex-start}.hq-footer-bar-links{gap:6px 16px}}
+            @media(max-width:760px){.hq-footer-bar-links{gap:6px 16px}}
         </style>
     </div>
 </footer>
