@@ -11,3 +11,7 @@
 .hqed-person>p{margin:14px 0 18px;font-size:13px}
 .hqed-focus{width:100%;border-radius:16px;text-align:left}
 .hqed-person-footer{width:100%;align-items:center;border-top:1px solid #f4e4ec;padding-top:14px;margin-top:18px}
+
+/* Ring fix: the padded gradient + bordered img overflowed and sat off-centre. */
+.hqed-person .hqed-avatar{padding:0!important;background:#fff!important;display:block!important;box-sizing:border-box;border:4px solid #fff;box-shadow:0 0 0 3px #D99AB6,0 14px 28px -12px rgba(155,98,122,.75)!important;margin:4px auto 0}
+.hqed-person .hqed-avatar img{box-sizing:border-box;border:0!important;width:100%!important;height:100%!important}
