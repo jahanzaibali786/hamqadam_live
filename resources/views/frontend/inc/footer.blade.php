@@ -83,7 +83,7 @@
         </div>
 
         <div class="hq-footer-bottom">
-            <span>{{ get_setting('footer_copyright_text') ? strip_tags(get_setting('footer_copyright_text')) : '© ' . date('Y') . ' ' . $referenceSiteName . ' Matrimonial Platform. All rights reserved.' }}</span>
+            <span></span>
             <div>
                 @foreach(\App\Support\PublicNavigation::items('footer_bottom') as $item)
                   <a href="{{ \App\Support\PublicNavigation::link($item['url']) }}">{{ $item['label'] }}</a>
@@ -92,7 +92,7 @@
         </div>
         {{-- Fixed company & policy line (payment-gateway checklist): always shown, whatever the admin menu holds. --}}
         <div class="hq-footer-legal" style="border-top:1px solid rgba(155,98,122,.18);margin-top:14px;padding:14px 0 6px;font-size:13px;line-height:1.9;text-align:center">
-            <div>&copy; {{ date('Y') }} Hamqadam App (Private) Limited (SECP CUIN 0354378 · NTN J858270) · Office # 2B, Jamshed Market, Pakistani Bazar, Baghbanpura, Lahore, Pakistan · <a href="tel:+923075298715">0307-5298715</a> · <a href="mailto:info@hamqadam.com">info@hamqadam.com</a></div>
+            <div>Hamqadam App (Private) Limited (SECP CUIN 0354378 · NTN J858270) · Office # 2B, Jamshed Market, Pakistani Bazar, Baghbanpura, Lahore, Pakistan · <a href="tel:+923075298715">0307-5298715</a> · <a href="mailto:info@hamqadam.com">info@hamqadam.com</a></div>
             <div>
                 <a href="{{ url('/about-us') }}">About Us</a> ·
                 <a href="{{ url('/our-team') }}">Our Team</a> ·
@@ -104,6 +104,7 @@
                 <a href="{{ url('/delivery-cancellation-policy') }}">Delivery &amp; Cancellation</a> ·
                 <a href="{{ url('/packages') }}">Packages &amp; Prices</a>
             </div>
+            <div style="margin-top:8px;opacity:.85">{{ get_setting('footer_copyright_text') ? strip_tags(get_setting('footer_copyright_text')) : '© ' . date('Y') . ' Hamqadam App (Private) Limited. All rights reserved.' }}</div>
         </div>
     </div>
 </footer>
