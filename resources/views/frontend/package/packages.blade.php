@@ -1,6 +1,6 @@
 @extends('frontend.layouts.app')
 @section('content')
-<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-four-pages-20261024.css') }}?v=1">
+<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-four-pages-20261024.css') }}?v=f20261202">
 <div class="hq-ref24 hq-ref24-packages">
 @php
     $registrationPackage = \App\Support\RegistrationReward::registrationPackage();

@@ -1,8 +1,8 @@
 
 /* Scoped October 2026 screenshot recreation: all rules stay within four page roots. */
-.hq-ref24{--hq24-rose:#a84469;--hq24-wine:#a84469;--hq24-blush:#f8f6f7;--hq24-ink:#a84469;color:var(--hq24-ink);font-family:Poppins,Arial,sans-serif}
+.hq-ref24{--hq24-rose:#a84469;--hq24-wine:#a84469;--hq24-blush:#f8f6f7;--hq24-ink:#a84469;color:var(--hq24-ink);font-family:Plus Jakarta Sans,Arial,sans-serif}
 .hq-ref24 *{box-sizing:border-box}.hq-ref24 .container{width:min(100% - 32px,1300px);max-width:1300px}
-.hq-ref24 h1,.hq-ref24 h2,.hq-ref24 h3{font-family:'Cormorant Garamond',Georgia,serif;line-height:1.15}
+.hq-ref24 h1,.hq-ref24 h2,.hq-ref24 h3{font-family:'Playfair Display',Georgia,serif;line-height:1.15}
 .hq-ref24 .hq-reference-page-hero{background:linear-gradient(115deg,#f8f6f7,#f8f6f7)!important;padding:38px 0 42px!important}
 .hq-ref24 .hq-reference-page-hero h1{color:var(--hq24-rose)!important;font-size:clamp(31px,4vw,55px);max-width:800px;margin:9px auto}
 .hq-ref24 .hq-reference-page-hero p{font-size:14px;color:#78626c;max-width:740px;margin:10px auto 22px}
@@ -42,7 +42,7 @@
 .hq-ref24-support .hq-reference-ticket-page{background:#f8f6f7;padding:38px 0}
 .hq-ref24-support .hq-ticket-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,0.8fr);gap:24px;align-items:start}
 .hq-ref24-support .hq-ticket-main,.hq-ref24-support .hq-ticket-side-card{background:white;padding:24px;border-radius:17px;box-shadow:0 3px 12px #00000010;margin-bottom:15px}
-.hq-ref24-support .hq-ticket-main h2{font-size:27px}.hq-ref24-support .hq-ticket-side h4{font:600 23px 'Cormorant Garamond',Georgia,serif;color:var(--hq24-ink)}
+.hq-ref24-support .hq-ticket-main h2{font-size:27px}.hq-ref24-support .hq-ticket-side h4{font:600 23px 'Playfair Display',Georgia,serif;color:var(--hq24-ink)}
 .hq-ref24-support .form-control{border-radius:7px;min-height:44px}.hq-ref24-support textarea.form-control{min-height:140px}
 .hq-ref24-support .hq-ticket-main .btn-primary,.hq-ref24-support .hq-support-cta-actions .btn-primary{background:linear-gradient(135deg,#9f1239,#67051f)!important;border-color:#a84469}
 .hq-ref24-packages{background:#f8f6f7}.hq-ref24-packages .hq-plan-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;align-items:stretch}

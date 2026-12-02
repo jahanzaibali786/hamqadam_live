@@ -9,6 +9,6 @@
 .hm-detail-gallery .hm-detail-gallery-arrow{position:absolute;z-index:4;top:50%;transform:translateY(-50%);width:38px;height:38px;border:1px solid #ffffffaa;background:#fffdf5e8;color:#a84469;border-radius:50%;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 10px #0003}
 .hm-detail-gallery .hm-detail-gallery-arrow:hover,.hm-detail-gallery .hm-detail-gallery-arrow:focus-visible{background:linear-gradient(135deg,#9f1239,#67051f)!important;color:#fff}
 .hm-detail-gallery .hm-detail-gallery-prev{left:10px}.hm-detail-gallery .hm-detail-gallery-next{right:10px}
-.hm-detail-gallery .hm-detail-gallery-counter{position:absolute;z-index:4;right:11px;bottom:11px;padding:4px 10px;border-radius:18px;background:#25101bbb;color:white;font:600 11px Poppins,Arial,sans-serif}
+.hm-detail-gallery .hm-detail-gallery-counter{position:absolute;z-index:4;right:11px;bottom:11px;padding:4px 10px;border-radius:18px;background:#25101bbb;color:white;font:600 11px Plus Jakarta Sans,Arial,sans-serif}
 .hm-detail-gallery .hm-detail-photo-private{z-index:3}
 @media(max-width:510px){.hm-detail-gallery .hm-detail-thumb{flex-basis:72px;width:72px;min-width:72px;height:60px}.hm-detail-gallery .hm-detail-gallery-arrow{height:34px;width:34px}}

@@ -1,7 +1,7 @@
 @extends('frontend.layouts.member_panel')
 @section('panel_content')
 {{-- This design stylesheet was previously committed but never included on the page. --}}
-<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-shortlist-ref-20261023.css') }}?v=20261024-2">
+<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-shortlist-ref-20261023.css') }}?v=f20261202">
 @php
   $shortlistItems = $shortlists->getCollection()->filter(fn ($entry) => $entry->user !== null);
   $shortlistIds = $shortlistItems->pluck('user_id')->all();

@@ -1,10 +1,10 @@
 @extends('frontend.layouts.app')
 @section('meta_title',$data['meta_title'])
 @section('meta')
-<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-public-editorial.css') }}?v=2">
+<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-public-editorial.css') }}?v=f20261202">
 @endsection
 @section('content')
-<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-four-pages-20261024.css') }}?v=1">
+<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-four-pages-20261024.css') }}?v=f20261202">
 <div class="hqe hqe-stories hq-ref24 hq-ref24-stories">
 <section class="hqe-hero"><div class="hqe-container hqe-center"><span class="hqe-kicker"><i class="las la-heart"></i> {{ $data['hero_badge'] }}</span><h1>{{ $data['hero_title'] }}</h1><p>{{ $data['hero_description'] }}</p><div class="hqe-actions"><a class="hqe-button" href="{{ url($data['hero_primary_link']) }}">{{ $data['hero_primary_text'] }}</a><a class="hqe-button hqe-button-soft" href="{{ auth()->check() ? route('happy_story.member') : route('login') }}">{{ $data['hero_secondary_text'] }}</a></div><div class="hq24-stories-metrics"><span><i class="las la-heart"></i> {{ number_format($happy_stories->total()) }} {{ translate("Approved Stories") }}</span><span><i class="las la-shield-alt"></i> {{ translate("Verified Community") }}</span><span><i class="las la-user-friends"></i> {{ translate("Family First") }}</span></div><div class="hqe-hero-trust"><span>{{ $data['hero_assurance_1'] }}</span><span>{{ $data['hero_assurance_2'] }}</span><span>{{ $data['hero_assurance_3'] }}</span></div></div></section>
 <section class="hqe-journey"><div class="hqe-container"><header class="hqe-center"><span class="hqe-label">{{ $data['journey_badge'] }}</span><h2>{{ $data['journey_title'] }}</h2><p>{{ $data['journey_description'] }}</p></header><div class="hqe-journey-grid">@foreach($data['journey_steps'] as $step)<article><span>{{ str_pad($loop->iteration,2,'0',STR_PAD_LEFT) }}</span><h3>{{ $step['title'] }}</h3><p>{{ $step['description'] }}</p></article>@endforeach</div></div></section>

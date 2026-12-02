@@ -64,17 +64,17 @@ if (! $lang) {
     <link rel="icon" type="image/svg+xml" href="{{ static_asset('favicon.svg') }}?v=20261023">
 
     <!-- CSS -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Poppins:wght@300;400;500;600;700&display=swap">
-    <link rel="stylesheet" href="{{ static_asset('assets/css/vendors.css') }}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="{{ static_asset('assets/css/vendors.css') }}?v=f20261202">
     <link rel="stylesheet" href="{{ static_asset('assets/css/aiz-core.css?v=') }}{{ rand(1000,9999) }}">
     <link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-luxury.css?v=') }}{{ rand(1000,9999) }}">
-    <link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-brand.css') }}?v=20261023">
-<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-site-cms-20261024.css') }}?v=3">
-<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-home-member-carousel-20261025.css') }}?v=1">
-<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-home-member-match-fixes-20261025.css') }}?v=1">
+    <link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-brand.css') }}?v=f20261202">
+<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-site-cms-20261024.css') }}?v=f20261202">
+<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-home-member-carousel-20261025.css') }}?v=f20261202">
+<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-home-member-match-fixes-20261025.css') }}?v=f20261202">
 
     @if (($lang?->rtl == 1 || in_array($locale, ['ur','ar'],true)))
-        <link rel="stylesheet" href="{{ static_asset('assets/css/bootstrap-rtl.min.css') }}">
+        <link rel="stylesheet" href="{{ static_asset('assets/css/bootstrap-rtl.min.css') }}?v=f20261202">
     @endif
 
     <script>
@@ -82,7 +82,7 @@ if (! $lang) {
     </script>
     <style>
         body {
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Plus Jakarta Sans', sans-serif;
             font-weight: 500;
             color: #6d6e6f;
         }
@@ -172,13 +172,13 @@ if (! $lang) {
     @endif
 
     {{-- Final approved public website palette, after original theme styles and inline defaults. --}}
-    <link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-final-site-palette-20261105.css') }}?v=20261105-1">
+    <link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-final-site-palette-20261105.css') }}?v=f20261202">
     {{-- Keep this after the existing public theme so narrow-screen overflow fixes win. --}}
-    <link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-public-mobile-shell-20261112.css') }}?v=20261112-1">
-    <link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-public-hamburger-20261117.css') }}?v=20261117-2">
+    <link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-public-mobile-shell-20261112.css') }}?v=f20261202">
+    <link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-public-hamburger-20261117.css') }}?v=f20261202">
     {{-- Final mobile overflow constraints after navbar + homepage theme CSS. --}}
-    <link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-public-overflow-fix-20261117.css') }}?v=20261117-1">
-    <link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-about-home-privacy-20261117.css') }}?v=20261117-1">
+    <link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-public-overflow-fix-20261117.css') }}?v=f20261202">
+    <link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-about-home-privacy-20261117.css') }}?v=f20261202">
     <script src="{{ static_asset('assets/js/hamqadam-public-hamburger-20261117.js') }}?v=20261117-1" defer></script>
 
     {!! get_setting('header_script') !!}

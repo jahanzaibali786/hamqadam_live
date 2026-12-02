@@ -1,34 +1,34 @@
 @extends('frontend.layouts.app')
 @section('member_dashboard_shell', '1')
 @section('content')
-<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-member-sidebar-scroll.css') }}?v=4">
-<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-member-suite.css') }}?v=3">
-<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-member-reference-v2.css') }}?v=1">
-<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-member-workspace-scroll.css') }}?v=1">
-<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-member-reference-finish.css') }}?v=1">
-<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-member-reference-final.css') }}?v=1">
-<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-member-parity.css') }}?v=1">
-<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-sidebar-viewport-fix.css') }}?v=2">
-<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-wallet-match-2026.css') }}?v=1">
-<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-member-topnav-home.css') }}?v=1">
-<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-dashboard-referral-reference.css') }}?v=1">
-<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-settings-verification-home.css') }}?v=1">
-<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-four-reference.css') }}?v=1">
-<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-unified-header-blog.css') }}?v=1">
-<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-member-ux-polish.css') }}?v=1">
-<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-chat-reference-20261023.css') }}?v=1">
-<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-chat-header-fix-20261024.css') }}?v=1">
-<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-profile-sections-20261023.css') }}?v=1">
-<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-member-independent-sidebar.css') }}?v=20261024-1">
-<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-member-pink-unification-20261024.css') }}?v=2">
-<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-home-member-match-fixes-20261025.css') }}?v=1">
-<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-match-actions-20261025.css') }}?v=1">
-<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-member-wine-theme-20261025.css') }}?v=1">
-<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-why-match-reference-20261025.css') }}?v=1">
-<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-chat-receipts-focus-20261026.css') }}?v=1">
-<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-member-brand-palette-20261026.css') }}?v=1">
-<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-profile-appreciations.css') }}?v=1">
-<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-member-card-action-fix-20261102.css') }}?v=2">
+<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-member-sidebar-scroll.css') }}?v=f20261202">
+<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-member-suite.css') }}?v=f20261202">
+<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-member-reference-v2.css') }}?v=f20261202">
+<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-member-workspace-scroll.css') }}?v=f20261202">
+<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-member-reference-finish.css') }}?v=f20261202">
+<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-member-reference-final.css') }}?v=f20261202">
+<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-member-parity.css') }}?v=f20261202">
+<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-sidebar-viewport-fix.css') }}?v=f20261202">
+<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-wallet-match-2026.css') }}?v=f20261202">
+<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-member-topnav-home.css') }}?v=f20261202">
+<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-dashboard-referral-reference.css') }}?v=f20261202">
+<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-settings-verification-home.css') }}?v=f20261202">
+<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-four-reference.css') }}?v=f20261202">
+<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-unified-header-blog.css') }}?v=f20261202">
+<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-member-ux-polish.css') }}?v=f20261202">
+<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-chat-reference-20261023.css') }}?v=f20261202">
+<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-chat-header-fix-20261024.css') }}?v=f20261202">
+<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-profile-sections-20261023.css') }}?v=f20261202">
+<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-member-independent-sidebar.css') }}?v=f20261202">
+<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-member-pink-unification-20261024.css') }}?v=f20261202">
+<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-home-member-match-fixes-20261025.css') }}?v=f20261202">
+<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-match-actions-20261025.css') }}?v=f20261202">
+<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-member-wine-theme-20261025.css') }}?v=f20261202">
+<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-why-match-reference-20261025.css') }}?v=f20261202">
+<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-chat-receipts-focus-20261026.css') }}?v=f20261202">
+<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-member-brand-palette-20261026.css') }}?v=f20261202">
+<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-profile-appreciations.css') }}?v=f20261202">
+<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-member-card-action-fix-20261102.css') }}?v=f20261202">
 {{-- Last-load override to supersede all earlier member themes. --}}
 
 <script src="{{ static_asset('assets/js/hamqadam-profile-appreciations.js') }}?v=20261105-3" defer></script>
@@ -104,12 +104,12 @@
       <main class="aiz-user-panel hq-member-main-content hm-member-workspace" id="hm-member-workspace">
         @yield('panel_content')
         {{-- Member stylesheets emitted by child templates must come before these final overrides. --}}
-        <link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-final-member-palette-cards-20261105.css') }}?v=20261105-3">
-        <link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-member-palette-repair-20261105.css') }}?v=20261105-3">
-        <link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-member-ad-sliders-20261105.css') }}?v=20261105-1">
-        <link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-member-mobile-shell-20261112.css') }}?v=20261112-1">
-        <link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-chat-wrap-avatar-presence-20261112.css') }}?v=20261112-1">
-        <link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-chat-polish-20261120.css') }}?v=20261120-1">
+        <link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-final-member-palette-cards-20261105.css') }}?v=f20261202">
+        <link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-member-palette-repair-20261105.css') }}?v=f20261202">
+        <link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-member-ad-sliders-20261105.css') }}?v=f20261202">
+        <link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-member-mobile-shell-20261112.css') }}?v=f20261202">
+        <link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-chat-wrap-avatar-presence-20261112.css') }}?v=f20261202">
+        <link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-chat-polish-20261120.css') }}?v=f20261202">
       </main>
     </div>
   </section>

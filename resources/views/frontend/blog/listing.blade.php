@@ -1,7 +1,7 @@
 @extends('frontend.layouts.app')
 @section('meta_title',$data['meta_title'])
 @section('meta')
-<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-public-editorial.css') }}?v=1">
+<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-public-editorial.css') }}?v=f20261202">
 @endsection
 @section('content')
 <div class="hqe hqe-blog">

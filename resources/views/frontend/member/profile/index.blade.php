@@ -1,6 +1,6 @@
 @extends('frontend.layouts.member_panel')
 @section('panel_content')
-<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-member-reference-v2.css') }}?v=1">
+<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-member-reference-v2.css') }}?v=f20261202">
 <div class="hm-profile-ref hm-profile-fixed-rails">
 <div class="hm-profile-ref-hero">
  <img class="hm-profile-ref-avatar" src="{{ $member->photo ? uploaded_asset($member->photo) : static_asset('assets/img/avatar-place.png') }}" alt="Profile photo">

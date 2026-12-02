@@ -5,7 +5,7 @@
 .hm-member-topbar-brand .hm-member-heart-pair{width:39px!important;height:39px!important;display:inline-flex;align-items:center;justify-content:center;background:none!important;border:0!important;box-shadow:none!important}.hm-member-heart-pair img{width:100%;height:100%;object-fit:contain;display:block}.hm-member-topbar-brand .hm-member-heart-pair:before,.hm-member-topbar-brand .hm-member-heart-pair:after{display:none!important}
 
 /* Shortlist page overrides: design consistency, independent layout and responsive cards. */
-.hm-shortlist-2026{width:100%;max-width:100%;min-width:0;font-family:Poppins,Arial,sans-serif;color:#263049}
+.hm-shortlist-2026{width:100%;max-width:100%;min-width:0;font-family:Plus Jakarta Sans,Arial,sans-serif;color:#263049}
 .hm-shortlist-2026 *{box-sizing:border-box}
 .hm-shortlist-2026 .hm-sl-hero{padding:12px 18px;background:linear-gradient(100deg,#fff,#f8f6f7);border-radius:14px;min-height:100px}
 .hm-shortlist-2026 .hm-sl-hero h1{font-size:clamp(26px,3vw,35px)!important}

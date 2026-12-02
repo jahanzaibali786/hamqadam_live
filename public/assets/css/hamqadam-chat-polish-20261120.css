@@ -40,7 +40,7 @@
 .hm-member-app .hm-messages-reference #single_chat .call-log-card .call-log-heading{display:flex!important;justify-content:space-between!important;align-items:center!important;flex-wrap:wrap!important;gap:6px}
 .hm-member-app .hm-messages-reference #single_chat .call-log-card .call-log-title{display:inline-flex;align-items:center;gap:7px;min-width:0;font-weight:750;font-size:12px;color:#69324e}
 .hm-member-app .hm-messages-reference #single_chat .call-log-card .call-log-title i{font-size:16px;color:#ae4b76}
-.hm-member-app .hm-messages-reference #single_chat .call-log-card .call-log-status{font:700 9px/1.25 Poppins,Arial,sans-serif;letter-spacing:.025em;border-radius:99px;padding:5px 8px;background:#f6e5eb;color:#94405e;max-width:100%;overflow-wrap:anywhere}
+.hm-member-app .hm-messages-reference #single_chat .call-log-card .call-log-status{font:700 9px/1.25 Plus Jakarta Sans,Arial,sans-serif;letter-spacing:.025em;border-radius:99px;padding:5px 8px;background:#f6e5eb;color:#94405e;max-width:100%;overflow-wrap:anywhere}
 .hm-member-app .hm-messages-reference #single_chat .call-log-card .call-log-duration{display:flex;align-items:center;gap:6px;font-size:10px;color:#8e7182;line-height:1.3}
 .hm-member-app .hm-messages-reference #single_chat .call-log-item .call-log-icon{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#fae7ef;color:#a84469}
 .hm-member-app .hm-messages-reference #single_chat .call-log-item .call-log-avatar{background:transparent!important}

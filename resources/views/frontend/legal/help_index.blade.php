@@ -3,7 +3,7 @@
 @section('meta_description', 'Hamqadam Help Center: answers to questions about accounts, safety, subscriptions and payments.')
 @section('meta')
 <link rel="canonical" href="{{ url('/help-center') }}">
-<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-legal-pages-20261120.css') }}?v=1">
+<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-legal-pages-20261120.css') }}?v=f20261202">
 @endsection
 @section('content')
 <main class="hql-legal-page">

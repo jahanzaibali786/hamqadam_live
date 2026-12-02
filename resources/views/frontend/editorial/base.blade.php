@@ -3,7 +3,7 @@
 @section('meta_description', $data['seo']['description'])
 @section('meta')
 @if(!empty($preview))<meta name="robots" content="noindex,nofollow">@endif
-<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-editorial.css') }}?v=20261023">
+<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-editorial.css') }}?v=f20261202">
 @endsection
 @section('content')
 <div class="hqed hqed-{{ $pageKey }}">

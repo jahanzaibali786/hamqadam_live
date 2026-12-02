@@ -15,7 +15,7 @@
 .hq-site {
     background: var(--hq-paper);
     color: var(--hq-ink);
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
 .hq-site h1,
@@ -23,7 +23,7 @@
 .hq-site .section-title h2,
 .hq-page-heading h1 {
     color: var(--hq-wine) !important;
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: 'Playfair Display', Georgia, serif;
     font-weight: 600 !important;
     letter-spacing: 0;
 }
@@ -128,7 +128,7 @@
 .hq-home-hero .home-slider-text h2 {
     margin-bottom: 24px;
     color: var(--hq-wine) !important;
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: 'Playfair Display', Georgia, serif;
     font-size: clamp(48px, 5.2vw, 82px) !important;
     font-weight: 600 !important;
     line-height: .98;
@@ -155,7 +155,7 @@
 }
 
 .hq-home-hero .account-btn .big-title {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: 'Playfair Display', Georgia, serif;
     font-size: 32px;
     font-weight: 700;
 }
@@ -289,7 +289,7 @@
 
 .hq-how-it-works .h1 {
     color: var(--hq-rose) !important;
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: 'Playfair Display', Georgia, serif;
 }
 
 .hq-how-it-works .text-secondary {
@@ -430,7 +430,7 @@
 
 .hq-reviews .font-italic {
     color: #46343b;
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: 'Playfair Display', Georgia, serif;
     font-size: 28px !important;
 }
 
@@ -581,7 +581,7 @@
 .hq-route-login .form-control,
 .hq-route-register .form-control { min-height: 50px; border: 1px solid rgba(103,5,31,.22); border-radius: 8px; background-color: rgba(255,255,255,.94); }
 .hq-route-login .h3,
-.hq-route-register .h3 { font-family: 'Cormorant Garamond',Georgia,serif; font-size: 43px; color: var(--hq-wine) !important; }
+.hq-route-register .h3 { font-family: 'Playfair Display',Georgia,serif; font-size: 43px; color: var(--hq-wine) !important; }
 
 /* Member listing and user panels */
 .hq-route-member-listing .aiz-main-wrapper > section,
@@ -589,7 +589,7 @@
 .hq-route-profile-settings .aiz-main-wrapper > section { background: #fffdfa url('../img/hamqadam-luxury/watercolor-frame.png') center top / cover fixed no-repeat !important; }
 .hq-route-member-listing .col-xl-9 > .mb-5 > .row { overflow: hidden; padding: 14px; border: 1px solid rgba(126,25,57,.17) !important; border-radius: 18px !important; background: rgba(255,255,255,.90); box-shadow: 0 12px 34px rgba(94,17,42,.08); }
 .hq-route-member-listing .member-listing-md-img { border-radius: 14px !important; }
-.hq-route-member-listing .col-xl-9 h1 { color: var(--hq-wine) !important; font-family: 'Cormorant Garamond',Georgia,serif; font-size: 38px !important; }
+.hq-route-member-listing .col-xl-9 h1 { color: var(--hq-wine) !important; font-family: 'Playfair Display',Georgia,serif; font-size: 38px !important; }
 .hq-route-member-listing .aiz-filter-sidebar,
 .aiz-user-sidenav,
 .aiz-user-panel .card { border: 1px solid rgba(126,25,57,.14) !important; border-radius: 16px !important; background: rgba(255,255,255,.92) !important; box-shadow: 0 12px 32px rgba(94,17,42,.07); }
@@ -824,7 +824,7 @@
 }
 .hq-login-modal .modal-title {
   color: var(--hq-wine);
-  font-family: 'Cormorant Garamond',Georgia,serif;
+  font-family: 'Playfair Display',Georgia,serif;
   font-size: 38px;
   font-weight: 700;
   line-height: 1;
@@ -901,7 +901,7 @@
 .hq-route-user-login .card-body { padding: 42px; }
 .hq-route-user-login .h3 {
   color: var(--hq-wine) !important;
-  font-family: 'Cormorant Garamond',Georgia,serif;
+  font-family: 'Playfair Display',Georgia,serif;
   font-size: 43px;
 }
 .hq-route-user-login label { color: #552033; font-weight: 600; }
@@ -990,7 +990,7 @@
 }
 #manual-review-modal .manual-review-head h5 {
   color: var(--hq-wine) !important;
-  font-family: 'Cormorant Garamond',Georgia,serif;
+  font-family: 'Playfair Display',Georgia,serif;
   font-size: 28px;
 }
 #manual-review-modal .manual-review-head .small {
@@ -1002,7 +1002,7 @@
 }
 #manual-review-modal .manual-review-time {
   color: #be3f69 !important;
-  font-family: 'Cormorant Garamond',Georgia,serif;
+  font-family: 'Playfair Display',Georgia,serif;
   font-size: 36px !important;
 }
 #manual-review-modal .manual-review-continue,
@@ -1339,7 +1339,7 @@
 .hq-reference-navbar-inner { display: flex; min-height: 80px; align-items: center; justify-content: space-between; gap: 28px; }
 .hq-reference-brand { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 9px; color: #231a1e !important; text-decoration: none !important; }
 .hq-reference-brand-mark { display: inline-flex; width: 41px; height: 41px; align-items: center; justify-content: center; border: 1px solid #efbdd0; border-radius: 50%; background: #fff0f5; color: #bd4e79; font-size: 23px; }
-.hq-reference-brand strong { display: block; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 27px; font-weight: 700; line-height: .82; }
+.hq-reference-brand strong { display: block; font-family: 'Playfair Display', Georgia, serif; font-size: 27px; font-weight: 700; line-height: .82; }
 .hq-reference-brand small { display: block; margin-top: 6px; color: #bb8b24; font-size: 9px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; }
 .hq-reference-menu { height: 80px; flex: 1 1 auto; align-items: stretch; justify-content: center; gap: 4px; }
 .hq-reference-menu a { position: relative; display: inline-flex; align-items: center; padding: 0 17px; color: #4b3d43; font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap; }
@@ -1367,8 +1367,8 @@
 .hq-footer-grid h4 { margin: 1px 0 15px; color: #281e22; font-size: 16px; font-weight: 600; }
 .hq-footer-grid > div:not(.hq-footer-about) > a { display: block; margin: 0 0 10px; color: #5e5055; font-size: 14px; text-decoration: none; }
 .hq-footer-grid > div:not(.hq-footer-about) > a:hover { color: #ad3e69; }
-.hq-footer-brand { display: inline-flex; align-items: center; gap: 9px; color: #251c21 !important; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 27px; font-weight: 700; text-decoration: none !important; }
-.hq-footer-brand span { display: inline-flex; width: 37px; height: 37px; align-items: center; justify-content: center; border: 1px solid #efbdd0; border-radius: 50%; background: #fff0f5; color: #bd4e79; font-family: Poppins, sans-serif; font-size: 20px; }
+.hq-footer-brand { display: inline-flex; align-items: center; gap: 9px; color: #251c21 !important; font-family: 'Playfair Display', Georgia, serif; font-size: 27px; font-weight: 700; text-decoration: none !important; }
+.hq-footer-brand span { display: inline-flex; width: 37px; height: 37px; align-items: center; justify-content: center; border: 1px solid #efbdd0; border-radius: 50%; background: #fff0f5; color: #bd4e79; font-family: Plus Jakarta Sans, sans-serif; font-size: 20px; }
 .hq-footer-about p { max-width: 400px; margin: 19px 0 17px; color: #594a51; font-size: 14px; line-height: 1.65; }
 .hq-footer-trust { display: flex; flex-wrap: wrap; gap: 10px; }
 .hq-footer-trust span { display: inline-flex; align-items: center; gap: 4px; padding: 5px 9px; border: 1px solid #d9eee5; border-radius: 999px; background: #f2fbf7; color: #148163; font-size: 12px; font-weight: 600; }
@@ -1531,7 +1531,7 @@
 }
 .hq-reference-page-hero .container { position: relative; z-index: 1; }
 .hq-reference-page-hero h1 {
-  max-width: 830px; margin: 12px auto 12px; color: var(--hq-wine); font-family: 'Cormorant Garamond', Georgia, serif;
+  max-width: 830px; margin: 12px auto 12px; color: var(--hq-wine); font-family: 'Playfair Display', Georgia, serif;
   font-size: clamp(40px, 5vw, 67px); font-weight: 700; line-height: .98;
 }
 .hq-reference-page-hero p { max-width: 760px; margin: 0 auto; color: #6f5b63; font-size: 16px; line-height: 1.55; }
@@ -1549,9 +1549,9 @@
 .hq-reference-package-page .hq-package-card .card-body { display: flex; height: 100%; min-height: 585px; flex-direction: column; padding: 25px !important; }
 .hq-reference-package-page .hq-package-card .card-body > .text-center:last-child { margin-top: auto; }
 .hq-reference-package-page .hq-package-card img { width: 100%; max-width: 205px !important; height: 106px !important; border-radius: 8px; object-fit: cover; }
-.hq-reference-package-page .hq-package-card h5 { color: var(--hq-wine); font-family: 'Cormorant Garamond', Georgia, serif; font-size: 29px; }
+.hq-reference-package-page .hq-package-card h5 { color: var(--hq-wine); font-family: 'Playfair Display', Georgia, serif; font-size: 29px; }
 .hq-reference-package-page .hq-package-card .list-group-item { border: 0; background: transparent; color: #5f5258; font-size: 13px; }
-.hq-reference-package-page .hq-package-card .display-4 { color: var(--hq-wine); font-family: 'Cormorant Garamond', Georgia, serif; font-size: 47px; }
+.hq-reference-package-page .hq-package-card .display-4 { color: var(--hq-wine); font-family: 'Playfair Display', Georgia, serif; font-size: 47px; }
 .hq-reference-package-page .hq-package-card .btn { min-width: 100%; border-radius: 7px; }
 
 .hq-ticket-reference-hero { padding-bottom: 38px; }
@@ -1564,7 +1564,7 @@
 .hq-reference-ticket-page .hq-ticket-content { margin-top: 22px !important; }
 .hq-ticket-heading { display: flex; gap: 14px; align-items: center; margin: 0 0 18px; }
 .hq-ticket-heading > span { display: inline-flex; width: 43px; height: 43px; flex: 0 0 43px; align-items: center; justify-content: center; border-radius: 50%; background: #fde5ed; color: #bf517a; font-size: 21px; }
-.hq-ticket-heading h2 { margin: 0 0 3px; color: var(--hq-wine); font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; font-weight: 700; }
+.hq-ticket-heading h2 { margin: 0 0 3px; color: var(--hq-wine); font-family: 'Playfair Display', Georgia, serif; font-size: 30px; font-weight: 700; }
 .hq-ticket-heading p { margin: 0; color: #806b74; font-size: 13px; }
 .hq-reference-ticket-page .hq-ticket-card { border: 1px solid #f0dfe6; box-shadow: var(--hq-shadow); }
 .hq-reference-ticket-page .hq-ticket-card .card-body { padding: 28px !important; }
@@ -1581,7 +1581,7 @@
 .hq-reference-story-page .hq-story-card:hover { box-shadow: 0 16px 34px rgba(96,16,43,.14); transform: translateY(-3px); }
 .hq-reference-story-page .hq-story-card > a { margin: 0 !important; }
 .hq-reference-story-page .hq-story-card img { width: 100%; height: 225px; object-fit: cover; }
-.hq-reference-story-page .hq-story-card h2 { color: var(--hq-wine); font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; font-weight: 700; }
+.hq-reference-story-page .hq-story-card h2 { color: var(--hq-wine); font-family: 'Playfair Display', Georgia, serif; font-size: 24px; font-weight: 700; }
 
 .hq-discovery-reference-hero { padding: 34px 0 29px; text-align: left; }
 .hq-discovery-reference-hero h1, .hq-discovery-reference-hero p { max-width: none; margin-right: 0; margin-left: 0; }
@@ -1707,7 +1707,7 @@
 .hq-design-home-hero .hq-hero-copy { max-width: 620px; }
 .hq-home-kicker { display:inline-flex; align-items:center; gap:6px; margin-bottom:18px; padding:6px 14px; border:1px solid #efcbd8; border-radius:999px; background:#fff8fb; color:#92506a; font-size:11px; font-weight:600; }
 .hq-home-kicker i { color:#c2557c; font-size:13px; }
-.hq-design-home-hero .hq-hero-copy h1 { margin:0 0 19px; color:#24191d !important; font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(47px,5vw,72px) !important; font-weight:700; line-height:.98; letter-spacing:-1.1px; }
+.hq-design-home-hero .hq-hero-copy h1 { margin:0 0 19px; color:#24191d !important; font-family:'Playfair Display',Georgia,serif; font-size:clamp(47px,5vw,72px) !important; font-weight:700; line-height:.98; letter-spacing:-1.1px; }
 .hq-design-home-hero .hq-hero-copy h1 em { color:#a84469; font-weight:600; }
 .hq-design-home-hero .hq-hero-copy p { max-width:560px; margin-bottom:22px; color:#6b5c61; font-size:14px; line-height:1.65; }
 .hq-design-home-hero .hq-hero-actions { display:flex; gap:12px; margin-bottom:27px; }
@@ -1721,7 +1721,7 @@
 .hq-hero-visual { position:relative; min-height:365px; margin-left:15px; border-radius:13px; background:url('../img/hamqadam-rebrand/home-hero-couple.jpg') center / cover no-repeat, url('../img/hamqadam-luxury/hero-jewelry.jpg') center / cover no-repeat; box-shadow:0 16px 35px rgba(78,27,44,.13); }
 .hq-hero-photo-caption { position:absolute; right:0; bottom:0; left:0; padding:58px 22px 18px; border-radius:0 0 13px 13px; background:linear-gradient(transparent,rgba(38,20,26,.78)); color:#fff; }
 .hq-hero-photo-caption span { display:block; margin-bottom:4px; color:#f1b8ca; font-size:9px; font-weight:700; text-transform:uppercase; }
-.hq-hero-photo-caption strong { display:block; max-width:360px; font-family:'Cormorant Garamond',Georgia,serif; font-size:22px; line-height:1.05; }
+.hq-hero-photo-caption strong { display:block; max-width:360px; font-family:'Playfair Display',Georgia,serif; font-size:22px; line-height:1.05; }
 .hq-match-float { position:absolute !important; z-index:5 !important; min-width:210px !important; padding:12px 16px !important; border:1px solid rgba(212,179,190,.75) !important; border-radius:12px !important; background:rgba(255,255,255,.97) !important; box-shadow:0 14px 30px rgba(69,31,44,.15) !important; color:#4b3940 !important; }
 .hq-match-float-top { top:-20px !important; left:-22px !important; }
 .hq-match-float-bottom { right:-18px !important; bottom:18px !important; }
@@ -1742,7 +1742,7 @@
 
 .hq-home-registration { padding:92px 0 48px; background:#fdfbfb; }
 .hq-register-shell { display:grid; grid-template-columns:.9fr 1.25fr; gap:40px; align-items:center; padding:42px 42px; border:1px solid #e5e7eb; border-radius:16px; background:linear-gradient(110deg,#f8fafc 0%,#ffffff 100%); box-shadow:0 12px 35px rgba(0,0,0,.04); }
-.hq-register-intro h2 { margin:13px 0 8px; color:#1e293b; font-family:'Cormorant Garamond',Georgia,serif; font-size:42px; font-weight:700; }
+.hq-register-intro h2 { margin:13px 0 8px; color:#1e293b; font-family:'Playfair Display',Georgia,serif; font-size:42px; font-weight:700; }
 .hq-register-intro p { max-width:470px; color:#64748b; font-size:13px; line-height:1.6; }
 .hq-register-steps { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:27px; }
 .hq-register-steps span { position:relative; padding-top:10px; color:#94a3b8; font-size:11px; font-weight:600; transition:all .3s ease; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:block; }
@@ -1767,7 +1767,7 @@
 .hq-discovery-grid > [id^="block_id_"] > .col-md { display:block !important; }
 .hq-discovery-grid > [id^="block_id_"] .absolute-top-right { top:8px; right:7px; z-index:3; padding:0 !important; }
 .hq-discovery-grid > [id^="block_id_"] .px-md-4 { padding:15px 15px 13px !important; }
-.hq-discovery-grid > [id^="block_id_"] h2 { color:#3d2931; font-family:'Cormorant Garamond',Georgia,serif; font-size:22px !important; }
+.hq-discovery-grid > [id^="block_id_"] h2 { color:#3d2931; font-family:'Playfair Display',Georgia,serif; font-size:22px !important; }
 .hq-discovery-grid > [id^="block_id_"] table { font-size:9px !important; }
 .hq-discovery-grid > [id^="block_id_"] table td { padding:2px 2px !important; }
 .hq-discovery-grid > [id^="block_id_"] .row.gutters-5.text-center { padding-top:10px; border-top:1px solid #f0e3e8; }
@@ -1778,10 +1778,10 @@
 .hq-design-section-alt { background:#fff1f5; }
 .hq-design-section-title { max-width:760px; margin:0 auto 28px; text-align:center; }
 .hq-design-section-title .eyebrow { color:#9d4868; font-size:9px; font-weight:700; letter-spacing:.35px; text-transform:uppercase; }
-.hq-design-section-title h2 { margin:5px 0 7px; color:#752443; font-family:'Cormorant Garamond',Georgia,serif; font-size:36px; font-weight:700; line-height:1.05; }
+.hq-design-section-title h2 { margin:5px 0 7px; color:#752443; font-family:'Playfair Display',Georgia,serif; font-size:36px; font-weight:700; line-height:1.05; }
 .hq-design-section-title p { margin:0; color:#806c74; font-size:11px; }
 .hq-coins-panel { display:grid; grid-template-columns:1.15fr .85fr; gap:35px; padding:30px 34px; border:1px solid #efd6df; border-radius:12px; background:#fdebef; }
-.hq-coins-panel h2 { margin:7px 0 12px; color:#862f52; font-family:'Cormorant Garamond',Georgia,serif; font-size:34px; font-weight:700; }
+.hq-coins-panel h2 { margin:7px 0 12px; color:#862f52; font-family:'Playfair Display',Georgia,serif; font-size:34px; font-weight:700; }
 .hq-coin-benefits { display:grid; grid-template-columns:1fr 1fr; gap:13px 18px; }
 .hq-coin-benefits strong { display:block; color:#4c3940; font-size:11px; }
 .hq-coin-benefits small { display:block; color:#806f75; font-size:9px; line-height:1.4; }
@@ -1800,7 +1800,7 @@
 .hq-faq summary { padding:15px 12px; color:#4a363e; font-size:11px; font-weight:600; cursor:pointer; }
 .hq-faq details p { padding:0 12px 15px; color:#7d6971; font-size:10px; line-height:1.55; }
 .hq-support-cta { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:23px 28px; border:1px solid #ecd5de; border-radius:10px; background:linear-gradient(90deg,#fde9ef,#fff7f8); }
-.hq-support-cta h3 { margin:0 0 3px; color:#6a2540; font-family:'Cormorant Garamond',Georgia,serif; font-size:24px; }
+.hq-support-cta h3 { margin:0 0 3px; color:#6a2540; font-family:'Playfair Display',Georgia,serif; font-size:24px; }
 .hq-support-cta p { margin:0; color:#806c73; font-size:10px; }
 .hq-support-cta-actions { display:flex; gap:8px; flex:0 0 auto; }
 .hq-support-cta-actions .btn { border-radius:6px; font-size:10px; }
@@ -1810,12 +1810,12 @@
 .hq-feature-story-media img { width:100%; height:100%; min-height:385px; object-fit:cover; }
 .hq-feature-story-copy { padding:30px 30px; align-self:center; }
 .hq-feature-story-copy .badge { margin-bottom:13px; border-radius:999px; }
-.hq-feature-story-copy blockquote { margin:0 0 20px; color:#4a343c; font-family:'Cormorant Garamond',Georgia,serif; font-size:23px; font-style:italic; font-weight:600; line-height:1.3; }
+.hq-feature-story-copy blockquote { margin:0 0 20px; color:#4a343c; font-family:'Playfair Display',Georgia,serif; font-size:23px; font-style:italic; font-weight:600; line-height:1.3; }
 .hq-story-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
 .hq-story-grid .hq-story-card { margin:0 !important; }
 .hq-story-grid .hq-story-card img { height:210px !important; }
 .hq-story-success-cta { display:grid; grid-template-columns:1.4fr .6fr; gap:30px; align-items:center; margin-top:45px; padding:32px 34px; border-radius:11px; background:linear-gradient(110deg,#a53e68,#c96389); color:#fff; box-shadow:0 12px 26px rgba(103,28,55,.17); }
-.hq-story-success-cta h2 { margin:5px 0 8px; color:#fff; font-family:'Cormorant Garamond',Georgia,serif; font-size:34px; }
+.hq-story-success-cta h2 { margin:5px 0 8px; color:#fff; font-family:'Playfair Display',Georgia,serif; font-size:34px; }
 .hq-story-success-cta p { margin:0 0 15px; color:#f7e7ed; font-size:11px; }
 .hq-story-hamper { padding:22px; border:1px solid rgba(255,255,255,.18); border-radius:10px; background:rgba(255,255,255,.09); text-align:center; }
 .hq-safety-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
@@ -1829,7 +1829,7 @@
 .hq-ticket-main { padding:25px; }
 .hq-ticket-side { display:grid; gap:13px; }
 .hq-ticket-side-card { padding:18px; }
-.hq-ticket-side-card h4 { margin:0 0 10px; color:#633047; font-family:'Cormorant Garamond',Georgia,serif; font-size:20px; }
+.hq-ticket-side-card h4 { margin:0 0 10px; color:#633047; font-family:'Playfair Display',Georgia,serif; font-size:20px; }
 .hq-ticket-side-card p,.hq-ticket-side-card li { color:#7b6970; font-size:10px; line-height:1.5; }
 .hq-ticket-side-card ul { margin:0; padding-left:17px; }
 .hq-ticket-upload { padding:24px; border:1px dashed #e2cbd4; border-radius:8px; background:#fff2f6; text-align:center; }
@@ -1955,7 +1955,7 @@
   min-height:42px;
   margin:0 0 12px;
   color:#54263a;
-  font-family:'Cormorant Garamond',Georgia,serif;
+  font-family:'Playfair Display',Georgia,serif;
   font-size:27px;
   font-weight:700;
   line-height:1.05;
@@ -1970,7 +1970,7 @@
 .hq-plan-price-box strong {
   display:block;
   color:#913554;
-  font-family:'Cormorant Garamond',Georgia,serif;
+  font-family:'Playfair Display',Georgia,serif;
   font-size:31px;
   font-weight:700;
   line-height:1;
@@ -2108,7 +2108,7 @@
 .hq-discovery-photo-overlay h2 {
   margin:0;
   color:#fff !important;
-  font-family:'Cormorant Garamond',Georgia,serif;
+  font-family:'Playfair Display',Georgia,serif;
   font-size:25px !important;
   font-weight:700;
   line-height:1;

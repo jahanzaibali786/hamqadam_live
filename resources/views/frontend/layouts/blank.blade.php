@@ -30,11 +30,11 @@
     <title>@yield('meta_title', get_setting('website_name').' | '.get_setting('site_motto'))</title>
 
     <!-- google font -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap">
 
     <!-- aiz core css -->
-    <link rel="stylesheet" href="{{ static_asset('assets/css/vendors.css') }}">
-    <link rel="stylesheet" href="{{ static_asset('assets/css/aiz-core.css') }}">
+    <link rel="stylesheet" href="{{ static_asset('assets/css/vendors.css') }}?v=f20261202">
+    <link rel="stylesheet" href="{{ static_asset('assets/css/aiz-core.css') }}?v=f20261202">
 
     <script>
         var AIZ = AIZ || {};

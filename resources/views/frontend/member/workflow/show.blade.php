@@ -1,6 +1,6 @@
 @extends('frontend.layouts.member_panel')
 @section('panel_content')
-<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-connection-workflow.css') }}?v=1">
+<link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-connection-workflow.css') }}?v=f20261202">
 @php
 $stage=$proposal?->status==='accepted'?'family':($proposal?->status==='pending'?'proposal':($unlocked?'connected':($interest?'interest':'discover')));
 $sender=(int)$interest?->interested_by===(int)auth()->id();
