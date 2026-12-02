@@ -82,30 +82,31 @@
             </div>
         </div>
 
-        <div class="hq-footer-bottom">
-            <span></span>
-            <div>
-                @foreach(\App\Support\PublicNavigation::items('footer_bottom') as $item)
-                  <a href="{{ \App\Support\PublicNavigation::link($item['url']) }}">{{ $item['label'] }}</a>
-                @endforeach
+        {{-- One bottom bar: company / copyright on the left, policy links on the right.
+             Contact details and page links already sit in the columns above. --}}
+        <div class="hq-footer-bar">
+            <div class="hq-footer-bar-left">
+                <strong>&copy; {{ date('Y') }} Hamqadam App (Private) Limited. All rights reserved.</strong>
+                <small>SECP CUIN 0354378 &middot; NTN J858270 &middot; Lahore, Pakistan</small>
             </div>
+            <nav class="hq-footer-bar-links" aria-label="Policies">
+                <a href="{{ url('/terms-conditions') }}">Terms</a>
+                <a href="{{ url('/privacy-policy') }}">Privacy</a>
+                <a href="{{ url('/refund-policy') }}">Refunds</a>
+                <a href="{{ url('/complaints-policy') }}">Complaints</a>
+                <a href="{{ url('/delivery-cancellation-policy') }}">Delivery &amp; Cancellation</a>
+                <a href="{{ url('/help-center') }}">Help Center</a>
+            </nav>
         </div>
-        {{-- Fixed company & policy line (payment-gateway checklist): always shown, whatever the admin menu holds. --}}
-        <div class="hq-footer-legal" style="border-top:1px solid rgba(155,98,122,.18);margin-top:14px;padding:14px 0 6px;font-size:13px;line-height:1.9;text-align:center">
-            <div>Hamqadam App (Private) Limited (SECP CUIN 0354378 · NTN J858270) · Office # 2B, Jamshed Market, Pakistani Bazar, Baghbanpura, Lahore, Pakistan · <a href="tel:+923075298715">0307-5298715</a> · <a href="mailto:info@hamqadam.com">info@hamqadam.com</a></div>
-            <div>
-                <a href="{{ url('/about-us') }}">About Us</a> ·
-                <a href="{{ url('/our-team') }}">Our Team</a> ·
-                <a href="{{ url('/contact-us') }}">Contact Us</a> ·
-                <a href="{{ url('/terms-conditions') }}">Terms &amp; Conditions</a> ·
-                <a href="{{ url('/privacy-policy') }}">Privacy Policy</a> ·
-                <a href="{{ url('/refund-policy') }}">Refund Policy</a> ·
-                <a href="{{ url('/complaints-policy') }}">Complaints</a> ·
-                <a href="{{ url('/delivery-cancellation-policy') }}">Delivery &amp; Cancellation</a> ·
-                <a href="{{ url('/packages') }}">Packages &amp; Prices</a>
-            </div>
-            <div style="margin-top:8px;opacity:.85">{{ get_setting('footer_copyright_text') ? strip_tags(get_setting('footer_copyright_text')) : '© ' . date('Y') . ' Hamqadam App (Private) Limited. All rights reserved.' }}</div>
-        </div>
+        <style>
+            .hq-footer-bar{display:flex;justify-content:space-between;align-items:center;gap:18px 30px;flex-wrap:wrap;border-top:1px solid rgba(155,98,122,.18);margin-top:28px;padding:20px 0 8px}
+            .hq-footer-bar-left strong{display:block;font-size:13.5px;font-weight:600;color:#3c3137}
+            .hq-footer-bar-left small{display:block;margin-top:3px;font-size:12px;color:#8a7a82}
+            .hq-footer-bar-links{display:flex;flex-wrap:wrap;gap:6px 22px}
+            .hq-footer-bar-links a{font-size:13px;color:#5d4f57;text-decoration:none}
+            .hq-footer-bar-links a:hover{color:#B25C82}
+            @media(max-width:760px){.hq-footer-bar{flex-direction:column;align-items:flex-start}.hq-footer-bar-links{gap:6px 16px}}
+        </style>
     </div>
 </footer>
 
