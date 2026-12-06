@@ -955,3 +955,6 @@ body.hq-member-shell .hm-dash26-recommend { padding: 20px !important; }
   body.hq-member-shell .hm-dash26-welcome { grid-template-columns: 1fr !important; padding: 16px; }
   body.hq-member-shell .hm-dash26-welcome h1 { font-size: 21px !important; }
 }
+body.hq-member-shell .hm-dash26-stats span strong,
+body.hq-member-shell .hm-dash26-stats span small { text-transform: none !important; letter-spacing: normal; }
+body.hq-member-shell .hm-dash26-stats span strong { letter-spacing: -.02em; }
