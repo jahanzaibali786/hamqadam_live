@@ -958,3 +958,74 @@ body.hq-member-shell .hm-dash26-recommend { padding: 20px !important; }
 body.hq-member-shell .hm-dash26-stats span strong,
 body.hq-member-shell .hm-dash26-stats span small { text-transform: none !important; letter-spacing: normal; }
 body.hq-member-shell .hm-dash26-stats span strong { letter-spacing: -.02em; }
+
+/* ==========================================================================
+   v6 — Match cards: full face photos + compact, tidy action buttons
+   ========================================================================== */
+/* Task 1: show faces, not crops */
+body.hq-site #hamqadam-main-content .hm-member-app .hm-unified-profile-card .hm-dash26-photo,
+body.hq-site #hamqadam-main-content .hm-member-app .hm-unified-profile-card .hm-four-photo {
+  height: auto !important;
+  aspect-ratio: 1 / 1;
+  max-height: none !important;
+}
+body.hq-site #hamqadam-main-content .hm-member-app .hm-unified-profile-card .hm-dash26-photo img,
+body.hq-site #hamqadam-main-content .hm-member-app .hm-unified-profile-card .hm-four-photo img {
+  width: 100% !important; height: 100% !important;
+  object-fit: cover !important;
+  object-position: 50% 18% !important;
+}
+
+/* Task 2: compact action grid
+   row 1: View Profile (primary) | like | menu
+   row 2: Send Interest | Send Proposal
+   row 3: Send Gift | Why This Match?            */
+body.hq-site #hamqadam-main-content .hm-member-app .hm-unified-profile-card .hm-appreciation-card-actions {
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+  padding: 0 !important;
+  margin-top: 12px !important;
+}
+body.hq-site #hamqadam-main-content .hm-member-app .hm-unified-profile-card .hm-appreciation-card-actions > .hm-match-send {
+  min-height: 36px !important; height: 36px !important;
+  padding: 0 8px !important;
+  font-size: 12px !important; font-weight: 700 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  overflow: hidden; text-overflow: ellipsis;
+  border-radius: 10px !important;
+  gap: 5px !important;
+  box-shadow: none !important;
+  grid-row: auto !important;
+}
+body.hq-site #hamqadam-main-content .hm-member-app .hm-unified-profile-card .hm-appreciation-card-actions > .hm-match-send i { font-size: 14px !important; }
+body.hq-site #hamqadam-main-content .hm-member-app .hm-unified-profile-card .hm-appreciation-card-actions > .hm-card-action--profile { grid-column: 1 / 5 !important; grid-row: 1 !important; }
+body.hq-site #hamqadam-main-content .hm-member-app .hm-unified-profile-card .hm-appreciation-card-actions > .hm-profile-appreciations {
+  grid-column: 5 / 7 !important; grid-row: 1 !important;
+  display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 6px !important;
+  margin: 0 !important;
+}
+body.hq-site #hamqadam-main-content .hm-member-app .hm-unified-profile-card .hm-profile-appreciations .hm-appreciate-like,
+body.hq-site #hamqadam-main-content .hm-member-app .hm-unified-profile-card .hm-profile-appreciations .hm-match-menu-toggle {
+  width: 100% !important; height: 36px !important; min-height: 36px !important;
+  padding: 0 !important;
+  display: inline-flex !important; align-items: center; justify-content: center;
+}
+body.hq-site #hamqadam-main-content .hm-member-app .hm-unified-profile-card .hm-appreciation-card-actions > .hm-card-action--interest { grid-column: 1 / 4 !important; grid-row: 2 !important; }
+body.hq-site #hamqadam-main-content .hm-member-app .hm-unified-profile-card .hm-appreciation-card-actions > .hm-card-action--proposal { grid-column: 4 / 7 !important; grid-row: 2 !important; }
+body.hq-site #hamqadam-main-content .hm-member-app .hm-unified-profile-card .hm-appreciation-card-actions > .hm-card-action--gift { grid-column: 1 / 4 !important; grid-row: 3 !important; }
+body.hq-site #hamqadam-main-content .hm-member-app .hm-unified-profile-card .hm-appreciation-card-actions > .hm-card-action--why { grid-column: 4 / 7 !important; grid-row: 3 !important; }
+body.hq-site #hamqadam-main-content .hm-member-app .hm-unified-profile-card .hm-appreciation-card-actions > .hm-card-action--chat { grid-column: 1 / -1 !important; grid-row: 4 !important; }
+
+/* Hierarchy: primary filled, secondary outlined */
+body.hq-site #hamqadam-main-content .hm-member-app .hm-unified-profile-card .hm-appreciation-card-actions > .hm-card-action--gift,
+body.hq-site #hamqadam-main-content .hm-member-app .hm-unified-profile-card .hm-appreciation-card-actions > .hm-card-action--why {
+  background: #fff !important;
+  border: 1px solid rgba(168, 68, 105, .20) !important;
+}
+body.hq-site #hamqadam-main-content .hm-member-app .hm-unified-profile-card .hm-appreciation-card-actions > .hm-match-send:hover { transform: none !important; filter: brightness(.97); }
+
+/* Card body tighter */
+body.hq-site #hamqadam-main-content .hm-member-app .hm-unified-profile-card .hm-card-body { padding: 12px 12px 14px !important; }
+body.hq-site #hamqadam-main-content .hm-member-app .hm-unified-profile-card .hm-card-meta { margin: 3px 0 !important; font-size: 12px !important; }
