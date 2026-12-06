@@ -19,7 +19,7 @@
     <i class="hm-badge-frame__spark"></i><i class="hm-badge-frame__spark"></i><i class="hm-badge-frame__spark"></i><i class="hm-badge-frame__spark"></i>
 </span>
 @if($bfVerified)
-    <span class="hm-badge-verified-icon" title="{{ translate('Identity verified') }}"><i class="las la-certificate" aria-hidden="true"></i><i class="las la-check" aria-hidden="true"></i><span class="sr-only">{{ translate('Verified') }}</span></span>
+    <span class="hm-badge-verified-icon" title="{{ translate('Identity verified') }}"><i class="las la-check" aria-hidden="true"></i><span class="sr-only">{{ translate('Verified') }}</span></span>
 @endif
 @if($bfExtra > 0)
     <span class="hm-badge-photos" title="{{ $bfExtra }} {{ translate('more photos') }}"><i class="las la-images" aria-hidden="true"></i>{{ $bfExtra }}</span>
