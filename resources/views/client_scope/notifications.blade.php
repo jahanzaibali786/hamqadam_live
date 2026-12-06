@@ -2,7 +2,7 @@
 @section('panel_content')
 @include('frontend.member.partials.design_header', ['title' => "Notification Preferences", 'subtitle' => "Manage delivery preferences and activity.", 'icon' => "la-bell"])
 
-<main class="container py-5" style="max-width:900px"><h1 class="h3">Notification Preferences &amp; History</h1>
+<div class="hm-cs-page">
 @if(session('success'))<div class="alert alert-success" role="status">{{ session('success') }}</div>@endif
 @if($errors->any())<div class="alert alert-danger">{{ $errors->first() }}</div>@endif
 <div class="card mb-4"><div class="card-body"><h2 class="h5">Your delivery settings</h2>
@@ -25,5 +25,5 @@
 <h2 class="h5">Delivery history</h2><div class="card"><div class="card-body table-responsive"><table class="table"><thead><tr><th>Channel</th><th>Status</th><th>Delivered</th><th>Read</th><th>Reminders</th></tr></thead><tbody>
 @forelse($history as $log)<tr><td>{{ strtoupper($log->channel) }}</td><td>{{ $log->status }}</td><td>{{ $log->delivered_at ?? '—' }}</td><td>{{ $log->read_at ?? '—' }}</td><td>{{ $log->reminder_count }}</td></tr>
 @empty<tr><td colspan="5">No delivery events found.</td></tr>@endforelse
-</tbody></table>{{ $history->links() }}</div></div></main>
+</tbody></table>{{ $history->links() }}</div></div></div>
 @endsection

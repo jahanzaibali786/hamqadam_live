@@ -1,5 +1,6 @@
 @extends('frontend.layouts.member_panel')
 @section('panel_content')
+@include('frontend.member.partials.design_header', ['title' => "Ignored Members", 'subtitle' => "Profiles you have hidden from your matches and search.", 'icon' => "la-ban"])
     <div class="card">
         <div class="card-header">
             <h5 class="mb-0 h6">{{ translate('Ignored Members') }}</h5>

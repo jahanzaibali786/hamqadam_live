@@ -1,5 +1,6 @@
 @extends('frontend.layouts.member_panel')
 @section('panel_content')
+@include('frontend.member.partials.design_header', ['title' => "Horoscope Match", 'subtitle' => "Profiles matched with your horoscope details.", 'icon' => "la-moon"])
     <div class="card">
         @php
           $canRefresh = true;

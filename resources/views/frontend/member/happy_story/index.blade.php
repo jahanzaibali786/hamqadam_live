@@ -1,5 +1,6 @@
 @extends('frontend.layouts.member_panel')
 @section('panel_content')
+@include('frontend.member.partials.design_header', ['title' => "My Submitted Stories", 'subtitle' => "Share your journey and inspire other families.", 'icon' => "la-edit"])
   @if (Auth::user()->membership == 2)
       @php $happy_story = \App\Models\HappyStory::where('user_id', Auth::user()->id)->first(); @endphp
       @if (empty($happy_story))

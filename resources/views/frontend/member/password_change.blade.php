@@ -1,5 +1,6 @@
 @extends('frontend.layouts.member_panel')
 @section('panel_content')
+@include('frontend.member.partials.design_header', ['title' => "Change Password", 'subtitle' => "Keep your account secure with a strong password.", 'icon' => "la-key"])
     <div class="card">
       <div class="card-header">
           <h5 class="mb-0 h6">{{ translate('Change Password') }}</h5>

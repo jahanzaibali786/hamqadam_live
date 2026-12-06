@@ -706,3 +706,137 @@ body.hq-member-shell .hm-dash26-upgrade .hm-ref26-primary { display: inline-flex
   body.hq-member-shell .hm-dash26-compat { flex-direction: column; }
   body.hq-member-shell .hm-dash26-blogs { grid-template-columns: 1fr; }
 }
+
+/* ==========================================================================
+   v4 — Full member-area audit fixes (2026-12-06)
+   ========================================================================== */
+
+/* Keep card styling inside the workspace only (not the header's accessibility menu) */
+body.hq-member-shell .hm-member-topbar .card { overflow: visible; }
+
+/* Client-scope pages (Support, Notification Preferences, Rate) use full workspace width */
+body.hq-member-shell .hm-cs-page { width: 100%; max-width: none; padding: 0; }
+body.hq-member-shell .hm-cs-page > .card,
+body.hq-member-shell .hm-cs-page .card { margin-bottom: 20px; }
+body.hq-member-shell .hm-satisfaction-page .hm-satisfaction-card { max-width: 760px; }
+
+/* Sub-page hero: one consistent header across all pages */
+body.hq-member-shell .hm-subpage-header {
+  border-radius: 20px !important;
+  border: 1px solid var(--pp-line) !important;
+  box-shadow: var(--pp-shadow-sm) !important;
+  margin-bottom: 22px !important;
+}
+body.hq-member-shell .hm-subpage-header .hm-title-icon {
+  box-shadow: 0 6px 16px rgba(168, 68, 105, .25);
+  border-radius: 12px !important;
+}
+body.hq-member-shell .hm-subpage-header .hm-subpage-discover {
+  border-radius: 999px !important;
+  transition: transform .15s var(--pp-ease), box-shadow .2s;
+}
+body.hq-member-shell .hm-subpage-header .hm-subpage-discover:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(168, 68, 105, .18);
+}
+
+/* Workspace cards: comfortable padding & heading scale */
+body.hq-member-shell .hm-member-workspace .card-body { padding: 22px !important; }
+body.hq-member-shell .hm-member-workspace .card-header h5,
+body.hq-member-shell .hm-member-workspace .card-header .h6 { font-size: 16px !important; }
+body.hq-member-shell .hm-member-workspace .card.p-3 { padding: 18px !important; }
+body.hq-member-shell .hm-member-workspace .card.p-3:hover,
+body.hq-member-shell .hm-gifts .card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--pp-shadow-md) !important;
+  border-color: rgba(168, 68, 105, .24) !important;
+}
+body.hq-member-shell .hm-member-workspace .card.p-3 { transition: transform .25s var(--pp-ease), box-shadow .25s var(--pp-ease), border-color .25s; }
+body.hq-member-shell .hm-gifts .la-gift {
+  width: 44px; height: 44px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 12px; background: var(--pp-tint); color: var(--pp-wine);
+  font-size: 22px;
+}
+
+/* Table "Nothing Found" (FooTable) → friendly empty state */
+body.hq-member-shell .footable-empty td,
+body.hq-member-shell .footable-empty > td {
+  padding: 46px 20px !important;
+  text-align: center;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--pp-ink);
+  background: radial-gradient(circle at 50% 0, var(--pp-tint), #fff 70%) !important;
+  border: 0 !important;
+}
+body.hq-member-shell .footable-empty .fooicon { display: none !important; }
+body.hq-member-shell .footable-empty td::before {
+  content: "\f4ad";
+  font-family: "Line Awesome Free"; font-weight: 900;
+  display: block; margin: 0 auto 12px;
+  width: 54px; height: 54px; line-height: 54px;
+  border-radius: 50%;
+  background: #fff; color: var(--pp-wine);
+  font-size: 24px;
+  box-shadow: var(--pp-shadow-md);
+}
+body.hq-member-shell .footable-empty td::after {
+  content: "Nothing here yet — items will appear as soon as there is activity.";
+  display: block; margin-top: 6px;
+  font-size: 12.5px; font-weight: 500;
+  color: var(--hq-muted, #76676d);
+}
+
+/* Primary buttons: same pink, but readable and clearly clickable (not "disabled-looking") */
+body.hq-member-shell .hm-member-workspace .btn-primary:not(:disabled):not(.disabled) {
+  font-weight: 800 !important;
+  border: 1px solid rgba(168, 68, 105, .22) !important;
+}
+body.hq-member-shell .hm-member-workspace .btn-primary:disabled,
+body.hq-member-shell .hm-member-workspace .btn-primary.disabled { opacity: .55; box-shadow: none !important; }
+body.hq-member-shell .hm-member-workspace form .btn[type="submit"] { min-width: 150px; padding: 10px 22px !important; }
+
+/* File inputs: brand-tinted "Browse" instead of off-brand red */
+body.hq-member-shell .hm-member-workspace .input-group-text,
+body.hq-member-shell .hm-member-workspace [data-toggle="aizuploader"] .input-group-prepend .input-group-text,
+body.hq-member-shell .hm-member-workspace .custom-file-label::after {
+  background: var(--pp-wine) !important;
+  border-color: var(--pp-wine) !important;
+  color: #fff !important;
+  font-weight: 700;
+  border-radius: 12px 0 0 12px !important;
+}
+body.hq-member-shell .hm-member-workspace [data-toggle="aizuploader"] .form-control { border-radius: 0 12px 12px 0 !important; }
+
+/* Form fields: consistent height, soft fill */
+body.hq-member-shell .hm-member-workspace .form-control:not(textarea) { min-height: 44px; }
+body.hq-member-shell .hm-member-workspace .form-control {
+  background: #fff;
+  border: 1px solid rgba(168, 68, 105, .18) !important;
+}
+body.hq-member-shell .hm-member-workspace .form-control::placeholder { color: #a8999f; }
+body.hq-member-shell .hm-member-workspace .form-group > label,
+body.hq-member-shell .hm-member-workspace .col-form-label { font-size: 13px; margin-bottom: 6px; }
+
+/* Alerts */
+body.hq-member-shell .hm-member-workspace .alert {
+  border: 0 !important;
+  border-radius: 14px !important;
+  padding: 14px 18px !important;
+  font-weight: 600;
+  box-shadow: var(--pp-shadow-sm);
+}
+
+/* Loading spinner placeholders: centred with breathing room */
+body.hq-member-shell .hm-member-workspace .la-spinner,
+body.hq-member-shell .hm-member-workspace .spinner-border { color: var(--pp-wine) !important; }
+
+/* Stat tiles used across pages (usage, notifications, gallery, wallet) */
+body.hq-member-shell .hm-member-workspace [class*="stat"] > div,
+body.hq-member-shell .hm-member-workspace [class*="-stats"] > * {
+  border-radius: var(--pp-radius) !important;
+}
+
+/* Long pages: back-to-top breathing room */
+body.hq-member-shell .hm-member-workspace { padding-bottom: 40px; }

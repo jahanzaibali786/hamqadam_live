@@ -1,5 +1,6 @@
 @extends('frontend.layouts.member_panel')
 @section('panel_content')
+@include('frontend.member.partials.design_header', ['title' => "Purchase History", 'subtitle' => "Your package purchases and payment records.", 'icon' => "la-receipt"])
     <div class="card">
         <div class="card-header">
             <h5 class="mb-0 h6">{{ translate('Package History') }}</h5>

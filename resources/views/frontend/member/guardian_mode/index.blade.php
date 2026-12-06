@@ -4,7 +4,7 @@
 @include('frontend.member.partials.design_header', ['title' => "Guardian Mode & Family", 'subtitle' => "Manage family permissions and safe introductions.", 'icon' => "la-user-shield"])
 
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="fs-20 fw-700 mb-0">{{ translate('Guardian Mode & Family') }}</h1>
+        <p class="mb-0 text-muted fw-600">{{ translate('Turn Guardian Mode on to let trusted family members help with your search.') }}</p>
         <form method="POST" action="{{ route('guardian_mode.toggle') }}">
             @csrf
             <input type="hidden" name="enabled" value="{{ $guardianModeEnabled ? '0' : '1' }}">
