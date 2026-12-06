@@ -241,3 +241,7 @@ html body.hq-site .hm-member-account .hm-badge-ring { margin: 0 8px 0 4px; }
 html body.hq-site .hq-dashboard-pill .hm-badge-ring { margin-right: 8px; }
 html body.hq-site .hm-dash26-profile .hm-badge-ring { margin: 14px auto 6px; }
 html body.hq-site .hm-profile-ref-hero .hm-badge-ring { margin: 10px 14px 10px 6px; }
+/* Topbar account chip: let the ring extend past the chip */
+html body.hq-site .hm-member-account,
+html body.hq-site .hq-dashboard-pill { overflow: visible !important; }
+html body.hq-site .hm-member-account .hm-badge-ring > img:not(.hm-badge-ring__art) { width: 34px !important; height: 34px !important; }

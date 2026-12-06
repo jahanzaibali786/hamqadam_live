@@ -179,7 +179,7 @@ if (! $lang) {
     {{-- Final mobile overflow constraints after navbar + homepage theme CSS. --}}
     <link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-public-overflow-fix-20261117.css') }}?v=f20261202">
     <link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-about-home-privacy-20261117.css') }}?v=f20261202">
-    <link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-badge-frames-20261206.css') }}?v=b20261206d">
+    <link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-badge-frames-20261206.css') }}?v=b20261206e">
     <script src="{{ static_asset('assets/js/hamqadam-public-hamburger-20261117.js') }}?v=20261117-1" defer></script>
 
     {!! get_setting('header_script') !!}
