@@ -14,6 +14,7 @@
 <article class="{{ $cardContext === 'dashboard' ? 'hm-dash26-person' : 'hm-four-profile hm-matched-card' }} hm-unified-profile-card">
     <a href="{{ $detailUrl }}" class="{{ $cardContext === 'dashboard' ? 'hm-dash26-photo' : 'hm-four-photo' }}" aria-label="View {{ $person->first_name }} profile">
         <img src="{{ $photo }}" onerror="this.onerror=null;this.src='{{ $fallback }}'" loading="lazy" alt="{{ $person->first_name }} profile">
+        @include('frontend.member.partials.badge_frame', ['person' => $person])
         <span class="hm-card-presence {{ $cardOnline ? 'is-online' : 'is-offline' }}" title="{{ $cardOnline ? 'Online now' : 'Not currently online' }}" aria-label="{{ $cardOnline ? 'Online now' : 'Not currently online' }}"></span>
         <b class="hm-card-match">{{ $cardMatchPercentage }}% Match</b>
         @if($cardVerified)

@@ -51,6 +51,7 @@
               @if ($hasPhoto)
                 <img src="{{ $photoUrl }}" alt="{{ $person->first_name }} {{ $person->last_name }}" loading="lazy" decoding="async" onerror="this.hidden=true">
               @endif
+              @include('frontend.member.partials.badge_frame', ['person' => $person])
               <span class="hm-sl-online {{ $online?'is-online':'' }}" title="{{ $online?'Online':'Offline' }}"></span>
               <button type="button" class="hm-sl-favorite" onclick="remove_shortlist({{ $person->id }})" aria-label="Remove {{ $person->first_name }} from shortlist"><i class="las la-heart"></i></button>
               @if($score > 0)<span class="hm-sl-score">{{ round($score) }}% Match</span>@endif

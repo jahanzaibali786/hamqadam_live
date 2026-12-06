@@ -34,6 +34,7 @@
                      alt="{{ $fullName }} — public profile photo"
                      onerror="this.hidden=true;">
             @endif
+            @include('frontend.member.partials.badge_frame', ['person' => $member])
         </div>
 
         <div class="hq-member-info w-100 p-3 z-1">

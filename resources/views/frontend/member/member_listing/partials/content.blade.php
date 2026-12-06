@@ -160,6 +160,7 @@
                                                     decoding="async"
                                                     onerror="this.remove();">
                                             @endif
+                                            @include('frontend.member.partials.badge_frame', ['person' => $user])
 
                                             <div class="hq-profile-badges">
                                                 @if($isVerified)

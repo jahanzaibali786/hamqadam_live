@@ -1,0 +1,162 @@
+/* ==========================================================================
+   Hamqadam — Profile badge frames (mirrors the mobile app's BadgeFrame)
+   Verified: blue frame + blue check. Everyone else: pink "basic" frame.
+   Glow pulses behind the frame, a white light sweeps around it and four
+   sparkles orbit the rim. Photo sits inside the frame's measured opening.
+   ========================================================================== */
+
+/* Host = any photo container that holds a .hm-badge-frame */
+html body.hq-site #hamqadam-main-content :is(div, a, span):has(> .hm-badge-frame.hm-badge-frame) {
+  position: relative !important;
+  aspect-ratio: 1 / 1;
+  height: auto !important;
+  overflow: visible !important;
+  background: #fff !important;
+  isolation: isolate;
+}
+
+/* Photo inside the opening (per-asset measurements from the app) */
+html body.hq-site #hamqadam-main-content :is(div, a, span):has(> .hm-badge-frame.hm-badge-frame--basic) > img:not(.hm-badge-frame__art) {
+  position: absolute !important;
+  left: 13.5% !important; top: 14.8% !important;
+  width: 72.7% !important; height: 70.1% !important;
+  border-radius: 14% / 14% !important;
+  object-fit: cover !important; object-position: 50% 18% !important;
+  z-index: 1;
+  transform: none !important;
+}
+html body.hq-site #hamqadam-main-content :is(div, a, span):has(> .hm-badge-frame.hm-badge-frame--verified) > img:not(.hm-badge-frame__art) {
+  position: absolute !important;
+  left: 13% !important; top: 14.8% !important;
+  width: 73.8% !important; height: 71% !important;
+  border-radius: 14% / 14% !important;
+  object-fit: cover !important; object-position: 50% 18% !important;
+  z-index: 1;
+  transform: none !important;
+}
+/* Placeholders used when a photo is hidden sit in the same opening */
+html body.hq-site #hamqadam-main-content :is(div, a, span):has(> .hm-badge-frame.hm-badge-frame) > :is(.hq24-photo-fallback, .hm-sl-photo-placeholder, .hq-member-photo-placeholder) {
+  position: absolute !important;
+  inset: 15% 13.5% 15% 13.5% !important;
+  width: auto !important; height: auto !important;
+  border-radius: 14% !important;
+  z-index: 0;
+}
+
+.hm-badge-frame {
+  position: absolute; inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.hm-badge-frame__art {
+  position: absolute !important; inset: 0 !important;
+  width: 100% !important; height: 100% !important;
+  object-fit: contain !important;
+  border-radius: 0 !important;
+  animation: hmBfBright 1.4s ease-in-out infinite;
+}
+.hm-badge-frame__glow {
+  position: absolute; inset: 4%;
+  border-radius: 22%;
+  z-index: -1;
+  animation: hmBfGlow 1.4s ease-in-out infinite;
+}
+.hm-badge-frame--verified .hm-badge-frame__glow { --bf-glow: 142, 194, 255; }
+.hm-badge-frame--basic .hm-badge-frame__glow { --bf-glow: 244, 191, 209; }
+
+/* White light sweeping round the frame, only where the frame art is opaque */
+.hm-badge-frame__sweep {
+  position: absolute; inset: 0;
+  -webkit-mask-size: contain; mask-size: contain;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: center; mask-position: center;
+  background: conic-gradient(from var(--bf-angle, 0deg),
+      transparent 0deg, transparent 288deg,
+      rgba(255, 255, 255, .85) 317deg,
+      transparent 346deg, transparent 360deg);
+  animation: hmBfSweep 2.8s linear infinite;
+}
+@property --bf-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+/* Sparkles orbiting the rim */
+.hm-badge-frame__spark {
+  position: absolute; left: 50%; top: 50%;
+  width: 3.5%; height: 3.5%;
+  margin: -1.75% 0 0 -1.75%;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px 2px rgba(255, 255, 255, .85);
+  animation: hmBfOrbit 2.8s linear infinite, hmBfTwinkle .93s ease-in-out infinite;
+}
+.hm-badge-frame__spark:nth-of-type(2) { animation-delay: -.7s, -.3s; }
+.hm-badge-frame__spark:nth-of-type(3) { animation-delay: -1.4s, -.6s; }
+.hm-badge-frame__spark:nth-of-type(4) { animation-delay: -2.1s, -.15s; }
+
+@keyframes hmBfGlow {
+  0%, 100% { box-shadow: 0 0 12px 0 rgba(var(--bf-glow), .30); }
+  50% { box-shadow: 0 0 22px 2px rgba(var(--bf-glow), .60); }
+}
+@keyframes hmBfBright { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.08); } }
+@keyframes hmBfSweep { to { --bf-angle: 360deg; } }
+@keyframes hmBfOrbit {
+  from { transform: rotate(0deg) translateX(47cqw) ; }
+  to { transform: rotate(360deg) translateX(47cqw); }
+}
+@keyframes hmBfTwinkle { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+.hm-badge-frame { container-type: inline-size; }
+
+/* Blue verified check — top-left, inside the frame */
+.hm-badge-verified-icon {
+  position: absolute; z-index: 3;
+  top: 17%; left: 16%;
+  width: 24px; height: 24px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .95);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .12);
+}
+.hm-badge-verified-icon .la-certificate { color: #1D9BF0; font-size: 20px; line-height: 1; }
+.hm-badge-verified-icon .la-check {
+  position: absolute; color: #fff; font-size: 10px; font-weight: 900; line-height: 1;
+}
+
+/* Extra-photos pill — bottom-left, inside the frame */
+.hm-badge-photos {
+  position: absolute; z-index: 3;
+  bottom: 17%; left: 16%;
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, .55);
+  color: #fff;
+  font-size: 11px; font-weight: 700; line-height: 1.2;
+}
+.hm-badge-photos i { font-size: 12px; }
+
+/* Keep the site's own photo overlays inside the frame opening, and drop the
+   duplicate text "Verified" tags (the app shows the icon only). */
+html body.hq-site #hamqadam-main-content :is(div, a, span):has(> .hm-badge-frame.hm-badge-frame) > :is(.hm-card-verified, .hq-verified-tag) { display: none !important; }
+html body.hq-site #hamqadam-main-content :is(div, a, span):has(> .hm-badge-frame.hm-badge-frame) .hq-profile-badges .hq-verified-tag { display: none !important; }
+html body.hq-site #hamqadam-main-content :is(div, a, span):has(> .hm-badge-frame.hm-badge-frame) > :is(.hm-card-presence, .hm-sl-online) {
+  z-index: 3 !important; top: 17% !important; right: 16% !important; left: auto !important;
+}
+html body.hq-site #hamqadam-main-content :is(div, a, span):has(> .hm-badge-frame.hm-badge-frame) > :is(.hm-card-match, .hm-sl-score, .hm-sl-favorite, .hq-card-heart, .hq-profile-badges, .hq-discovery-photo-overlay) {
+  z-index: 3 !important;
+}
+html body.hq-site #hamqadam-main-content :is(div, a, span):has(> .hm-badge-frame.hm-badge-frame) > :is(.hm-sl-favorite, .hq-card-heart) { bottom: 17% !important; right: 16% !important; top: auto !important; }
+html body.hq-site #hamqadam-main-content :is(div, a, span):has(> .hm-badge-frame.hm-badge-frame) > .hq-profile-badges { top: 17% !important; left: 16% !important; right: 16% !important; }
+#hamqadam-main-content :is(div, a, span):has(> .hm-badge-verified-icon.hm-badge-verified-icon) > .hq-profile-badges { left: calc(16% + 30px) !important; }
+html body.hq-site #hamqadam-main-content :is(div, a, span):has(> .hm-badge-frame.hm-badge-frame)::after { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-badge-frame *, .hm-badge-frame__art { animation: none !important; }
+}
+
+/* Frame art must never inherit the card photo's hover zoom / crop rules */
+html body.hq-site #hamqadam-main-content .hm-badge-frame.hm-badge-frame img.hm-badge-frame__art {
+  position: absolute !important; inset: 0 !important;
+  width: 100% !important; height: 100% !important;
+  object-fit: contain !important; object-position: center !important;
+  transform: none !important; border-radius: 0 !important;
+  max-width: none !important; opacity: 1 !important;
+}
