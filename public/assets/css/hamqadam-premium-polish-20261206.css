@@ -1,0 +1,253 @@
+/* ==========================================================================
+   Hamqadam — Premium polish layer (2026-12-06)
+   Loaded LAST in the member panel. Adds depth, motion, hierarchy and
+   accessibility only. Brand colours are NOT changed: every colour here is
+   an existing brand token (wine #a84469, pinks #e98eab / #F4BFD1 / #FBE0E9,
+   tint #F7E6EE, ink #302934) used at different opacities.
+   ========================================================================== */
+
+body.hq-member-shell {
+  --pp-wine: #a84469;
+  --pp-ink: #302934;
+  --pp-tint: #F7E6EE;
+  --pp-line: rgba(168, 68, 105, .10);
+  --pp-shadow-sm: 0 1px 2px rgba(48, 41, 52, .04), 0 2px 8px rgba(168, 68, 105, .05);
+  --pp-shadow-md: 0 2px 4px rgba(48, 41, 52, .04), 0 10px 28px rgba(168, 68, 105, .10);
+  --pp-shadow-lg: 0 4px 8px rgba(48, 41, 52, .05), 0 20px 44px rgba(168, 68, 105, .16);
+  --pp-radius: 16px;
+  --pp-ease: cubic-bezier(.2, .7, .2, 1);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- Top bar: frosted glass, sticky depth ---------- */
+body.hq-member-shell .hm-member-topbar {
+  background: rgba(255, 255, 255, .86) !important;
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  backdrop-filter: saturate(160%) blur(14px);
+  border-bottom: 1px solid var(--pp-line) !important;
+  box-shadow: 0 6px 24px rgba(168, 68, 105, .06) !important;
+}
+body.hq-member-shell .hm-member-topbar a,
+body.hq-member-shell .hm-member-topbar button {
+  transition: color .2s var(--pp-ease), background-color .2s var(--pp-ease), transform .2s var(--pp-ease);
+}
+
+/* ---------- Sidebar: card feel + clear active indicator ---------- */
+body.hq-member-shell .aiz-user-sidenav {
+  border: 1px solid var(--pp-line) !important;
+  border-radius: var(--pp-radius) !important;
+  box-shadow: var(--pp-shadow-sm) !important;
+}
+body.hq-member-shell .aiz-side-nav-link {
+  position: relative;
+  border-radius: 12px !important;
+  transition: background-color .2s var(--pp-ease), color .2s var(--pp-ease), padding-left .2s var(--pp-ease);
+}
+body.hq-member-shell .aiz-side-nav-link:not(.active):hover {
+  background: var(--pp-tint) !important;
+  padding-left: 1.15rem;
+}
+body.hq-member-shell .aiz-side-nav-link.active {
+  font-weight: 700 !important;
+  box-shadow: inset 0 0 0 1px rgba(168, 68, 105, .10);
+}
+body.hq-member-shell .aiz-side-nav-link.active::before {
+  content: "";
+  position: absolute;
+  left: -6px; top: 22%; bottom: 22%;
+  width: 4px;
+  border-radius: 4px;
+  background: var(--pp-wine);
+}
+body.hq-member-shell .aiz-side-nav-link i,
+body.hq-member-shell .aiz-side-nav-link svg { transition: transform .2s var(--pp-ease); }
+body.hq-member-shell .aiz-side-nav-link:hover i,
+body.hq-member-shell .aiz-side-nav-link:hover svg { transform: scale(1.12); }
+
+/* ---------- Cards: soft elevation, rounder corners ---------- */
+body.hq-member-shell .hm-ref26-card,
+body.hq-member-shell .hm-dash26-stats > *,
+body.hq-member-shell .hm-unified-profile-card {
+  border: 1px solid var(--pp-line) !important;
+  border-radius: var(--pp-radius) !important;
+  box-shadow: var(--pp-shadow-sm) !important;
+  transition: box-shadow .25s var(--pp-ease), transform .25s var(--pp-ease), border-color .25s var(--pp-ease);
+}
+body.hq-member-shell .hm-dash26-stats > *:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--pp-shadow-md) !important;
+  border-color: rgba(168, 68, 105, .22) !important;
+}
+
+/* Section headings: stronger hierarchy */
+body.hq-member-shell .hm-ref26-section-head h2,
+body.hq-member-shell .hm-ref26-section-head h3 {
+  font-weight: 800 !important;
+  letter-spacing: -.015em;
+  color: var(--pp-ink);
+}
+body.hq-member-shell .hm-ref26-section-head a {
+  font-weight: 700;
+  transition: gap .2s var(--pp-ease), opacity .2s;
+}
+body.hq-member-shell .hm-ref26-section-head a:hover { opacity: .8; }
+
+/* ---------- Welcome hero ---------- */
+body.hq-member-shell .hm-dash26-welcome h1 {
+  font-weight: 800 !important;
+  letter-spacing: -.025em;
+  line-height: 1.15;
+}
+body.hq-member-shell .hm-dash26-quote {
+  border-radius: var(--pp-radius) !important;
+  overflow: hidden;
+  box-shadow: var(--pp-shadow-md) !important;
+}
+
+/* ---------- Profile match cards ---------- */
+body.hq-member-shell .hm-unified-profile-card { overflow: hidden; }
+body.hq-member-shell .hm-unified-profile-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--pp-shadow-lg) !important;
+  border-color: rgba(168, 68, 105, .24) !important;
+}
+body.hq-member-shell .hm-unified-profile-card .hm-dash26-photo { overflow: hidden; }
+body.hq-member-shell .hm-unified-profile-card .hm-dash26-photo img {
+  transition: transform .6s var(--pp-ease);
+}
+body.hq-member-shell .hm-unified-profile-card:hover .hm-dash26-photo img { transform: scale(1.05); }
+body.hq-member-shell .hm-unified-profile-card .hm-dash26-photo::after {
+  content: "";
+  position: absolute; inset: auto 0 0 0; height: 40%;
+  background: linear-gradient(to top, rgba(48, 41, 52, .18), transparent);
+  pointer-events: none;
+}
+body.hq-member-shell .hm-unified-profile-card .hm-dash26-photo { position: relative; }
+
+/* Card action buttons: tactile, consistent */
+body.hq-member-shell .hm-match-send,
+body.hq-member-shell .hm-appreciate-like,
+body.hq-member-shell .hm-match-menu-toggle {
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  transition: transform .15s var(--pp-ease), box-shadow .2s var(--pp-ease), filter .2s var(--pp-ease);
+}
+body.hq-member-shell .hm-match-send:hover,
+body.hq-member-shell .hm-appreciate-like:hover,
+body.hq-member-shell .hm-match-menu-toggle:hover {
+  transform: translateY(-1px);
+  filter: brightness(.97);
+  box-shadow: 0 6px 14px rgba(168, 68, 105, .14);
+}
+body.hq-member-shell .hm-match-send:active,
+body.hq-member-shell .hm-appreciate-like:active { transform: translateY(0) scale(.98); }
+body.hq-member-shell .hm-match-menu-toggle,
+body.hq-member-shell .hm-appreciate-like { border: 1px solid var(--pp-line) !important; }
+
+/* ---------- Primary buttons (incl. Logout, Edit Profile) ---------- */
+body.hq-member-shell .btn-primary,
+body.hq-member-shell .hm-ref26-primary {
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: .01em;
+  box-shadow: 0 6px 16px rgba(168, 68, 105, .14) !important;
+  transition: transform .15s var(--pp-ease), box-shadow .2s var(--pp-ease), filter .2s;
+}
+body.hq-member-shell .btn-primary:hover,
+body.hq-member-shell .hm-ref26-primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(.97);
+  box-shadow: 0 10px 22px rgba(168, 68, 105, .20) !important;
+}
+
+/* ---------- Profile side card ---------- */
+body.hq-member-shell .hm-dash26-avatar img {
+  box-shadow: 0 0 0 4px #fff, 0 0 0 6px rgba(168, 68, 105, .18), var(--pp-shadow-md);
+}
+body.hq-member-shell .hm-dash26-profile { position: sticky; top: 90px; align-self: start; }
+
+/* ---------- Quick actions & activity ---------- */
+body.hq-member-shell .hm-dash26-actions a,
+body.hq-member-shell .hm-dash26-actions button {
+  border-radius: 14px !important;
+  transition: transform .2s var(--pp-ease), box-shadow .2s var(--pp-ease), background-color .2s;
+}
+body.hq-member-shell .hm-dash26-actions a:hover,
+body.hq-member-shell .hm-dash26-actions button:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--pp-shadow-md);
+}
+body.hq-member-shell .hm-dash26-activity li,
+body.hq-member-shell .hm-dash26-activity > div > a {
+  border-radius: 12px;
+  transition: background-color .2s var(--pp-ease);
+}
+body.hq-member-shell .hm-dash26-activity li:hover { background: var(--pp-tint); }
+
+/* ---------- Ad slider / hero ---------- */
+body.hq-member-shell .hm-ad-slider {
+  border-radius: 20px !important;
+  overflow: hidden;
+  box-shadow: var(--pp-shadow-md) !important;
+}
+
+/* ---------- Forms (all member pages) ---------- */
+body.hq-member-shell .form-control,
+body.hq-member-shell .aiz-selectpicker .btn {
+  border-radius: 12px !important;
+  transition: border-color .2s, box-shadow .2s;
+}
+body.hq-member-shell .form-control:focus {
+  border-color: rgba(168, 68, 105, .45) !important;
+  box-shadow: 0 0 0 4px rgba(168, 68, 105, .12) !important;
+}
+
+/* ---------- Generic member-page cards ---------- */
+body.hq-member-shell .aiz-main-content .card,
+body.hq-member-shell .aiz-user-panel .card {
+  border: 1px solid var(--pp-line) !important;
+  border-radius: var(--pp-radius) !important;
+  box-shadow: var(--pp-shadow-sm) !important;
+}
+
+/* ---------- Accessibility: visible keyboard focus ---------- */
+body.hq-member-shell a:focus-visible,
+body.hq-member-shell button:focus-visible,
+body.hq-member-shell [tabindex]:focus-visible {
+  outline: 3px solid rgba(168, 68, 105, .45) !important;
+  outline-offset: 2px;
+}
+
+/* ---------- Refined scrollbars ---------- */
+body.hq-member-shell ::-webkit-scrollbar { width: 10px; height: 10px; }
+body.hq-member-shell ::-webkit-scrollbar-thumb {
+  background: rgba(168, 68, 105, .22);
+  border-radius: 10px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+body.hq-member-shell ::-webkit-scrollbar-thumb:hover { background-color: rgba(168, 68, 105, .38); }
+
+/* ---------- Entrance motion ---------- */
+@keyframes ppRise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+body.hq-member-shell .hm-dash26-welcome,
+body.hq-member-shell .hm-dash26-stats > *,
+body.hq-member-shell .hm-ref26-card { animation: ppRise .5s var(--pp-ease) both; }
+body.hq-member-shell .hm-dash26-stats > *:nth-child(2) { animation-delay: .04s; }
+body.hq-member-shell .hm-dash26-stats > *:nth-child(3) { animation-delay: .08s; }
+body.hq-member-shell .hm-dash26-stats > *:nth-child(4) { animation-delay: .12s; }
+body.hq-member-shell .hm-dash26-stats > *:nth-child(5) { animation-delay: .16s; }
+
+/* Mobile: no hover lifts or sticky side card */
+@media (max-width: 991px) {
+  body.hq-member-shell .hm-dash26-profile { position: static; }
+  body.hq-member-shell .hm-unified-profile-card:hover,
+  body.hq-member-shell .hm-dash26-stats > *:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.hq-member-shell *, body.hq-member-shell *::before, body.hq-member-shell *::after {
+    animation: none !important; transition: none !important;
+  }
+}
