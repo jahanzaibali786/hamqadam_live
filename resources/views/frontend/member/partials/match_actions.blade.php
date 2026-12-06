@@ -7,10 +7,10 @@
      Keep every existing destination and the chat-acceptance gate. --}}
 <div class="hm-match-controls hm-appreciation-card-actions" aria-label="Actions for {{ $person->first_name }}">
     <a class="hm-match-send hm-card-action--profile" href="{{ $detailUrl }}"><i class="las la-eye" aria-hidden="true"></i> View Profile</a>
-    <a class="hm-match-send hm-card-action--why" href="{{ route('member.match.why', $targetId) }}"><i class="las la-magic" aria-hidden="true"></i> Why This Match?</a>
-    <a class="hm-match-send hm-card-action--interest" href="{{ route('member.workflow.show', $targetId) }}"><i class="las la-heart" aria-hidden="true"></i> Send Interest</a>
-    <a class="hm-match-send hm-card-action--proposal" href="{{ route('member.workflow.show', $targetId) }}"><i class="las la-envelope-open" aria-hidden="true"></i> Send Proposal</a>
-    <a class="hm-match-send hm-card-action--gift" href="{{ route('member.gifts.compose', $targetId) }}"><i class="las la-gift" aria-hidden="true"></i> Send Gift</a>
+    <a class="hm-match-send hm-card-action--why" href="{{ route('member.match.why', $targetId) }}" title="Why This Match?" aria-label="Why This Match?"><i class="las la-magic" aria-hidden="true"></i> <span class="hm-act-label">Why This Match?</span></a>
+    <a class="hm-match-send hm-card-action--interest" href="{{ route('member.workflow.show', $targetId) }}" title="Send Interest" aria-label="Send Interest"><i class="las la-heart" aria-hidden="true"></i> <span class="hm-act-label">Send Interest</span></a>
+    <a class="hm-match-send hm-card-action--proposal" href="{{ route('member.workflow.show', $targetId) }}" title="Send Proposal" aria-label="Send Proposal"><i class="las la-envelope-open" aria-hidden="true"></i> <span class="hm-act-label">Send Proposal</span></a>
+    <a class="hm-match-send hm-card-action--gift" href="{{ route('member.gifts.compose', $targetId) }}" title="Send Gift" aria-label="Send Gift"><i class="las la-gift" aria-hidden="true"></i> <span class="hm-act-label">Send Gift</span></a>
     @if ($status === 1)
         <a class="hm-match-send hm-card-action--chat" href="{{ $thread ? route('chat_view', $thread->id) : route('all.messages') }}"><i class="las la-comment-dots" aria-hidden="true"></i> Chat</a>
     @endif

@@ -1029,3 +1029,60 @@ body.hq-site #hamqadam-main-content .hm-member-app .hm-unified-profile-card .hm-
 /* Card body tighter */
 body.hq-site #hamqadam-main-content .hm-member-app .hm-unified-profile-card .hm-card-body { padding: 12px 12px 14px !important; }
 body.hq-site #hamqadam-main-content .hm-member-app .hm-unified-profile-card .hm-card-meta { margin: 3px 0 !important; font-size: 12px !important; }
+
+/* ==========================================================================
+   v7 — Match card actions in 2 lines
+   row 1: View Profile | like | menu      row 2: 4 equal icon buttons
+   ========================================================================== */
+body.hq-site #hamqadam-main-content .hm-member-app .hm-unified-profile-card .hm-appreciation-card-actions {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+}
+body.hq-site #hamqadam-main-content .hm-member-app .hm-unified-profile-card .hm-appreciation-card-actions > .hm-card-action--profile { grid-column: 1 / 3 !important; grid-row: 1 !important; }
+body.hq-site #hamqadam-main-content .hm-member-app .hm-unified-profile-card .hm-appreciation-card-actions > .hm-profile-appreciations { grid-column: 3 / 5 !important; grid-row: 1 !important; }
+body.hq-site #hamqadam-main-content .hm-member-app .hm-unified-profile-card .hm-appreciation-card-actions > .hm-card-action--interest { grid-column: 1 !important; grid-row: 2 !important; }
+body.hq-site #hamqadam-main-content .hm-member-app .hm-unified-profile-card .hm-appreciation-card-actions > .hm-card-action--proposal { grid-column: 2 !important; grid-row: 2 !important; }
+body.hq-site #hamqadam-main-content .hm-member-app .hm-unified-profile-card .hm-appreciation-card-actions > .hm-card-action--gift { grid-column: 3 !important; grid-row: 2 !important; }
+body.hq-site #hamqadam-main-content .hm-member-app .hm-unified-profile-card .hm-appreciation-card-actions > .hm-card-action--why { grid-column: 4 !important; grid-row: 2 !important; }
+body.hq-site #hamqadam-main-content .hm-member-app .hm-unified-profile-card .hm-appreciation-card-actions > .hm-card-action--chat { grid-column: 1 / -1 !important; grid-row: 3 !important; }
+
+/* Row 2: icon-only, same calm style for all four */
+body.hq-site #hamqadam-main-content .hm-member-app .hm-unified-profile-card .hm-appreciation-card-actions > :is(.hm-card-action--interest, .hm-card-action--proposal, .hm-card-action--gift, .hm-card-action--why) {
+  height: 36px !important; min-height: 36px !important;
+  padding: 0 !important;
+  background: #fff !important;
+  border: 1px solid rgba(168, 68, 105, .18) !important;
+  color: var(--pp-wine) !important;
+  position: relative; overflow: visible;
+}
+body.hq-site #hamqadam-main-content .hm-member-app .hm-unified-profile-card .hm-appreciation-card-actions > :is(.hm-card-action--interest, .hm-card-action--proposal, .hm-card-action--gift, .hm-card-action--why) i {
+  font-size: 17px !important; margin: 0 !important;
+}
+body.hq-site #hamqadam-main-content .hm-member-app .hm-unified-profile-card .hm-appreciation-card-actions > :is(.hm-card-action--interest, .hm-card-action--proposal, .hm-card-action--gift, .hm-card-action--why):hover {
+  background: var(--pp-tint) !important;
+  border-color: rgba(168, 68, 105, .35) !important;
+  filter: none;
+}
+body.hq-site #hamqadam-main-content .hm-member-app .hm-unified-profile-card .hm-act-label {
+  position: absolute; bottom: calc(100% + 6px); left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 5px 9px; border-radius: 8px;
+  background: var(--pp-ink); color: #fff;
+  font-size: 11px; font-weight: 600; white-space: nowrap;
+  opacity: 0; pointer-events: none; z-index: 5;
+  transition: opacity .15s, transform .15s;
+}
+body.hq-site #hamqadam-main-content .hm-member-app .hm-unified-profile-card .hm-match-send:is(:hover, :focus-visible) .hm-act-label {
+  opacity: 1; transform: translateX(-50%) translateY(0);
+}
+
+/* Row 1: like + menu match the icon style */
+body.hq-site #hamqadam-main-content .hm-member-app .hm-unified-profile-card .hm-profile-appreciations .hm-appreciate-like,
+body.hq-site #hamqadam-main-content .hm-member-app .hm-unified-profile-card .hm-profile-appreciations .hm-match-menu-toggle {
+  border: 1px solid rgba(168, 68, 105, .18) !important;
+  box-shadow: none !important;
+  color: var(--pp-wine) !important;
+}
+body.hq-site #hamqadam-main-content .hm-member-app .hm-unified-profile-card .hm-appreciation-card-actions > .hm-card-action--profile {
+  font-size: 12.5px !important;
+}
