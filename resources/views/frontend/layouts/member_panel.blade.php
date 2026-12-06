@@ -85,7 +85,7 @@
       <a href="{{ route('all.messages') }}" title="Messages" aria-label="Messages"><i class="las la-comment-dots"></i></a>
       <a href="{{ route('frontend.notifications') }}" title="Notifications" aria-label="Notifications"><i class="las la-bell"></i></a>
       <a class="hm-member-account" href="{{ route('profile_settings') }}">
-        <img src="{{ $memberShellAvatar }}" alt="My profile photo">
+        @include('frontend.member.partials.badge_ring_open')<img src="{{ $memberShellAvatar }}" alt="My profile photo">@include('frontend.member.partials.badge_ring_close')
         <span>{{ $memberShellUser?->first_name }} {{ $memberShellUser?->last_name }}</span>
         <i class="las la-angle-down"></i>
       </a>

@@ -190,3 +190,54 @@ html body.hq-site .hm-badge-photos { bottom: 13.5%; left: 12.5%; }
 html body.hq-site #hamqadam-main-content :is(div, a, span):has(> .hm-badge-frame.hm-badge-frame) > :is(.hm-card-presence, .hm-sl-online) { top: 13.5% !important; right: 12.5% !important; }
 html body.hq-site #hamqadam-main-content :is(div, a, span):has(> .hm-badge-frame.hm-badge-frame) > :is(.hm-sl-favorite, .hq-card-heart) { bottom: 13.5% !important; right: 12.5% !important; }
 html body.hq-site #hamqadam-main-content :is(div, a, span):has(> .hm-badge-frame.hm-badge-frame) > .hq-profile-badges { top: 13.5% !important; left: 12.5% !important; right: 12.5% !important; }
+
+/* ==========================================================================
+   Round badge ring around the signed-in member's own circular photo
+   (app: profile ring). Photo keeps its size; the ring art extends outward,
+   sized from each ring's measured opening (left, top, right, bottom):
+   verified .155/.16/.84/.835 · trusted .18/.18/.815/.81 · basic .135/.145/.855/.85
+   ========================================================================== */
+html body.hq-site .hm-badge-ring {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+  vertical-align: middle;
+  flex: 0 0 auto;
+  isolation: isolate;
+}
+html body.hq-site .hm-badge-ring > img:not(.hm-badge-ring__art) {
+  position: relative; z-index: 1;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  border-radius: 50% !important;
+  object-fit: cover;
+}
+html body.hq-site .hm-badge-ring .hm-badge-ring__art {
+  position: absolute !important;
+  z-index: 2;
+  max-width: none !important;
+  pointer-events: none;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  object-fit: contain !important;
+  animation: hmBfBright 1.4s ease-in-out infinite;
+}
+html body.hq-site .hm-badge-ring--basic .hm-badge-ring__art { left: -18.75%; top: -20.57%; width: 138.9%; height: 141.8%; }
+html body.hq-site .hm-badge-ring--verified .hm-badge-ring__art { left: -22.63%; top: -23.7%; width: 146%; height: 148.1%; }
+html body.hq-site .hm-badge-ring--trusted .hm-badge-ring__art { left: -28.35%; top: -28.57%; width: 157.5%; height: 158.7%; }
+html body.hq-site .hm-badge-ring__glow {
+  position: absolute; inset: -6%;
+  border-radius: 50%;
+  z-index: 0;
+  animation: hmBfGlow 1.4s ease-in-out infinite;
+}
+html body.hq-site .hm-badge-ring--verified .hm-badge-ring__glow { --bf-glow: 142, 194, 255; }
+html body.hq-site .hm-badge-ring--trusted .hm-badge-ring__glow { --bf-glow: 242, 207, 133; }
+html body.hq-site .hm-badge-ring--basic .hm-badge-ring__glow { --bf-glow: 244, 191, 209; }
+
+/* Room for the ring where the photo sits in tight layouts */
+html body.hq-site .hm-member-account .hm-badge-ring { margin: 0 8px 0 4px; }
+html body.hq-site .hq-dashboard-pill .hm-badge-ring { margin-right: 8px; }
+html body.hq-site .hm-dash26-profile .hm-badge-ring { margin: 14px auto 6px; }
+html body.hq-site .hm-profile-ref-hero .hm-badge-ring { margin: 10px 14px 10px 6px; }

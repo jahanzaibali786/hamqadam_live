@@ -34,7 +34,7 @@
                             @endif
                         </a>
                         <a class="hq-dashboard-pill" href="{{ route('dashboard') }}">
-                            <img src="{{ uploaded_asset(auth()->user()->photo) }}" onerror="this.onerror=null;this.src='{{ static_asset('assets/img/avatar-place.png') }}';" class="hq-nav-avatar rounded-circle">
+                            @include('frontend.member.partials.badge_ring_open')<img src="{{ uploaded_asset(auth()->user()->photo) }}" onerror="this.onerror=null;this.src='{{ static_asset('assets/img/avatar-place.png') }}';" class="hq-nav-avatar rounded-circle">@include('frontend.member.partials.badge_ring_close')
                             <span class="hq-nav-user-name">{{ auth()->user()->first_name ?: translate('Dashboard') }}</span>
                             <i class="las la-angle-right ml-1 opacity-60"></i>
                         </a>
