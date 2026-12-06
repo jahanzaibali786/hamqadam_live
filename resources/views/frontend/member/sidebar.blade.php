@@ -145,86 +145,91 @@
                         </a>
                     </li>
                 @else
-                    {{-- Curated reference menu: one visible destination per feature. --}}
+                    {{-- Grouped member menu: every feature stays visible, organised into labelled sections. --}}
                     @php
-                      $memberNav = [
-                        ['dashboard','Dashboard','la-home'],
-                        ['profile_settings','My Profile','la-user'],
-                        ['__public_profile__','Public Profile','la-id-card'],
-                        ['my_interests.index','My Interest','la-heart'],
-                        ['my_shortlists','Shortlist','la-bookmark'],
-                        ['all.messages','Messaging','la-comment-dots'],
-                      ];
-                      if(auth()->user()->member?->auto_profile_match == 1) $memberNav[] = ['my_matched_profiles','Matched Profiles','la-user-friends'];
-                      $memberNav[] = ['interest_requests','Proposals','la-ring'];
-                      if(auth()->user()->member?->auto_horoscope_profile_match == 1) $memberNav[] = ['horoscope_matched_profiles','Horoscope Match','la-moon'];
-                      $memberNav = array_merge($memberNav, [
-                        ['member.listing','Advanced Search','la-search'],
-                        ['profile-viewers.index','Profile Viewers','la-eye'],
-                      ]);
-                      if(get_setting('wallet_system')) $memberNav[] = ['wallet.index','My Wallet','la-wallet'];
-                      $memberNav = array_merge($memberNav, [
-                        ['member.reference.packages','Packages & Plans','la-crown'],
-                        ['member.referrals.index','Referral Program','la-user-plus'],
-                        ['member.reference.stories','Happy Stories','la-heart'],
-                        ['member.reference.blogs','Blogs & Articles','la-book-open'],
-                         ['member.expert.index','Ask an Expert','la-user-md'],
-                         ['member.superlikes.history','Super Likes','la-star'],
-                         ['member.gifts.index','Virtual Gifts','la-gift'],
-                        ['client.scope.support','Support & Feedback','la-headset'],
-                        ['member.verification','Verification','la-shield-alt'],
-                        ['member.reference.meetings','Meeting Scheduling','la-calendar-alt'],
-                        ['member.reference.assistant','AI Assistant','la-robot'],
-                        ['frontend.notifications','Notifications','la-bell'],
-                        ['member.reference.settings','Settings','la-cog'],
-                      ]);
-                      $extraMenu = [
-                        ['member.v1_dashboard','AI Dashboard','la-brain'],
-                        ['guardian_mode.index','Guardian Mode','la-users'],
-                        ['guardian_panel.index','Guardian Panel','la-user-shield'],
-                        ['gallery-image.index','Gallery & Photos','la-images'],
-                        ['happy_story.member','My Submitted Stories','la-edit'],
-                        ['member.payment_refunds.index','Payments & Refunds','la-file-invoice-dollar'],
-                        ['package_purchase_history','Purchase History','la-receipt'],
-                        ['package_usage_history','Package Usage History','la-history'],
-                        ['my_ignored_list','Ignored Members','la-ban'],
-                        ['client.scope.notifications','Notification Preferences','la-sliders-h'],
-                        ['client.scope.satisfaction','Rate Hamqadam','la-star'],
-                        ['member.change_password','Change Password','la-key'],
+                      $m = auth()->user()->member;
+                      $navGroups = [
+                        'Overview' => [
+                          ['dashboard','Dashboard','la-home'],
+                          ['member.v1_dashboard','AI Dashboard','la-brain'],
+                          ['frontend.notifications','Notifications','la-bell'],
+                        ],
+                        'Profile' => [
+                          ['profile_settings','My Profile','la-user'],
+                          ['__public_profile__','Public Profile','la-id-card'],
+                          ['gallery-image.index','Gallery & Photos','la-images'],
+                          ['member.verification','Verification','la-shield-alt'],
+                        ],
+                        'Matches' => array_values(array_filter([
+                          ($m?->auto_profile_match == 1) ? ['my_matched_profiles','Matched Profiles','la-user-friends'] : null,
+                          ['member.listing','Advanced Search','la-search'],
+                          ($m?->auto_horoscope_profile_match == 1) ? ['horoscope_matched_profiles','Horoscope Match','la-moon'] : null,
+                          ['profile-viewers.index','Profile Viewers','la-eye'],
+                          ['my_shortlists','Shortlist','la-bookmark'],
+                          ['my_ignored_list','Ignored Members','la-ban'],
+                        ])),
+                        'Connections' => [
+                          ['all.messages','Messaging','la-comment-dots'],
+                          ['my_interests.index','My Interest','la-heart'],
+                          ['interest_requests','Proposals','la-ring'],
+                          ['member.superlikes.history','Super Likes','la-star'],
+                          ['member.gifts.index','Virtual Gifts','la-gift'],
+                          ['member.reference.meetings','Meeting Scheduling','la-calendar-alt'],
+                        ],
+                        'Family' => [
+                          ['guardian_mode.index','Guardian Mode','la-users'],
+                          ['guardian_panel.index','Guardian Panel','la-user-shield'],
+                        ],
+                        'Plans & Billing' => array_values(array_filter([
+                          ['member.reference.packages','Packages & Plans','la-crown'],
+                          get_setting('wallet_system') ? ['wallet.index','My Wallet','la-wallet'] : null,
+                          ['package_purchase_history','Purchase History','la-receipt'],
+                          ['package_usage_history','Package Usage History','la-history'],
+                          ['member.payment_refunds.index','Payments & Refunds','la-file-invoice-dollar'],
+                          ['member.referrals.index','Referral Program','la-user-plus'],
+                        ])),
+                        'Community' => [
+                          ['member.reference.stories','Happy Stories','la-heart'],
+                          ['happy_story.member','My Submitted Stories','la-edit'],
+                          ['member.reference.blogs','Blogs & Articles','la-book-open'],
+                        ],
+                        'Help' => [
+                          ['member.reference.assistant','AI Assistant','la-robot'],
+                          ['member.expert.index','Ask an Expert','la-user-md'],
+                          ['client.scope.support','Support & Feedback','la-headset'],
+                          ['client.scope.satisfaction','Rate Hamqadam','la-star'],
+                        ],
+                        'Settings' => [
+                          ['member.reference.settings','Settings','la-cog'],
+                          ['client.scope.notifications','Notification Preferences','la-sliders-h'],
+                          ['member.change_password','Change Password','la-key'],
+                        ],
                       ];
                     @endphp
 
-                    @foreach($memberNav as $navItem)
-                      @php
-                        $targetRoute = $navItem[0];
-                        $isActiveNav = $targetRoute==='__public_profile__' ? request()->routeIs('member_profile') : request()->routeIs($targetRoute);
-                        $navUrl = $targetRoute==='__public_profile__' ? route('member_profile', Auth::id()) : route($targetRoute);
-                      @endphp
-                      <li class="aiz-side-nav-item">
-                        <a href="{{ $navUrl }}" class="aiz-side-nav-link {{ $isActiveNav?'active':'' }}"
-                          @if($isActiveNav) aria-current="page" @endif>
-                          <i class="las {{ $navItem[2] }} aiz-side-nav-icon" aria-hidden="true"></i>
-                          <span class="aiz-side-nav-text">{{ $navItem[1] }}</span>
-                          @if($targetRoute==='member.expert.index')
-                            @php($advisorUnread = app(\App\Services\AdvisorReplyUnreadService::class)->unread((int)Auth::id()))
-                            @if($advisorUnread > 0)<span class="badge badge-primary ml-auto" aria-label="{{ $advisorUnread }} unread advisor replies">{{ $advisorUnread > 99 ? '99+' : $advisorUnread }}</span>@endif
-                          @endif
-                          @if($targetRoute==='all.messages')
-                            <span class="badge badge-primary badge-circle ml-auto unseen-chat-badge-sidebar" style="display:none">0</span>
-                          @endif
-                        </a>
-                      </li>
-                    @endforeach
-                    {{-- Every permitted feature is visible as a normal navigation link; no hidden "More Features" accordion. --}}
-                    @foreach($extraMenu as $navItem)
-                      <li class="aiz-side-nav-item">
-                        <a href="{{ route($navItem[0]) }}"
-                           class="aiz-side-nav-link {{ request()->routeIs($navItem[0])?'active':'' }}"
-                           @if(request()->routeIs($navItem[0])) aria-current="page" @endif>
-                          <i class="las {{ $navItem[2] }} aiz-side-nav-icon" aria-hidden="true"></i>
-                          <span class="aiz-side-nav-text">{{ $navItem[1] }}</span>
-                        </a>
-                      </li>
+                    @foreach($navGroups as $groupLabel => $groupItems)
+                      <li class="hm-nav-group" role="presentation"><span>{{ translate($groupLabel) }}</span></li>
+                      @foreach($groupItems as $navItem)
+                        @php
+                          $targetRoute = $navItem[0];
+                          $isActiveNav = $targetRoute==='__public_profile__' ? request()->routeIs('member_profile') : request()->routeIs($targetRoute);
+                          $navUrl = $targetRoute==='__public_profile__' ? route('member_profile', Auth::id()) : route($targetRoute);
+                        @endphp
+                        <li class="aiz-side-nav-item">
+                          <a href="{{ $navUrl }}" class="aiz-side-nav-link {{ $isActiveNav?'active':'' }}"
+                            @if($isActiveNav) aria-current="page" @endif>
+                            <i class="las {{ $navItem[2] }} aiz-side-nav-icon" aria-hidden="true"></i>
+                            <span class="aiz-side-nav-text">{{ translate($navItem[1]) }}</span>
+                            @if($targetRoute==='member.expert.index')
+                              @php($advisorUnread = app(\App\Services\AdvisorReplyUnreadService::class)->unread((int)Auth::id()))
+                              @if($advisorUnread > 0)<span class="badge badge-primary ml-auto" aria-label="{{ $advisorUnread }} unread advisor replies">{{ $advisorUnread > 99 ? '99+' : $advisorUnread }}</span>@endif
+                            @endif
+                            @if($targetRoute==='all.messages')
+                              <span class="badge badge-primary badge-circle ml-auto unseen-chat-badge-sidebar" style="display:none">0</span>
+                            @endif
+                          </a>
+                        </li>
+                      @endforeach
                     @endforeach
                     @if (get_setting('profile_picture_privacy') == 'only_me')
                       <li class="aiz-side-nav-item">
