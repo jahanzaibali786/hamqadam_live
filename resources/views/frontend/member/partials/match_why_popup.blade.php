@@ -33,7 +33,9 @@
 .hm-why-list li em{font-style:normal;font-size:11px;color:#8a7a82}
 .hm-why-note{margin:12px 0 8px;font-size:11px;color:#8a7a82;line-height:1.5}
 .hm-why-more{font-size:12.5px;font-weight:700;color:#B25C82;text-decoration:none}
-/* Compact match card v2 */
+/* Compact match card v2 (ID selector: older palette CSS pins the pill with #hamqadam-main-content) */
+html body.hq-site #hamqadam-main-content .hm-unified-profile-card .hm-card-match.hm-card-match--v2,
+html body #hamqadam-main-content .hm-member-app .hm-unified-profile-card .hm-card-match.hm-card-match--v2{position:absolute!important;top:10px!important;right:10px!important;left:auto!important;bottom:auto!important;margin:0!important;z-index:3!important}
 html body .hm-unified-profile-card .hm-card-match.hm-card-match--v2{position:absolute!important;top:10px!important;right:10px!important;left:auto!important;bottom:auto!important;z-index:3;display:inline-flex!important;align-items:center;gap:4px;padding:5px 10px!important;border-radius:999px!important;background:rgba(255,255,255,.95)!important;color:#9B627A!important;font-size:13px!important;font-weight:800!important;line-height:1!important;box-shadow:0 6px 16px -6px rgba(90,40,65,.45)!important;width:auto!important;height:auto!important}
 html body .hm-unified-profile-card .hm-card-match--v2 i{color:#d64f86;font-size:13px}
 html body .hm-unified-profile-card .hm-card-match--v2 small{font-size:10px;font-weight:700;color:#B25C82;margin-left:1px}
