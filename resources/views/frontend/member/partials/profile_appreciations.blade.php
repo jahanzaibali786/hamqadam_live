@@ -5,7 +5,7 @@
 {{-- Reference card: View Profile + one Like icon + a three-dot menu.
      Super Like and Shortlist remain functional inside the flyout. --}}
 <div class="hm-profile-appreciations hm-card-icons" data-member-name="{{ trim($person->first_name.' '.$person->last_name) }}">
-    <button type="button" class="hm-appreciate-like {{ $liked ? 'is-active' : '' }}" data-tip="{{ $liked ? 'Unlike' : 'Like' }}"
+    <button type="button" class="hm-appreciate-like {{ $liked ? 'is-active' : '' }}"
         data-like-url="{{ route('member.profile.like', $profileId) }}"
         aria-pressed="{{ $liked ? 'true' : 'false' }}"
         title="{{ $liked ? 'Unlike' : 'Like' }}"
