@@ -25,8 +25,8 @@
     </a>
     <div class="hm-card-body hm-card-body--v2">
         <dl class="hm-card-facts">
-            <div><dt><i class="las la-briefcase" aria-hidden="true"></i></dt><dd>{{ $cardMember?->job_title ?: 'Profession not shared' }}</dd></div>
-            <div><dt><i class="las la-graduation-cap" aria-hidden="true"></i></dt><dd>{{ $cardEducation ?: 'Education not shared' }}</dd></div>
+            <div style="display:flex;flex-direction:row;align-items:center;gap:8px;margin:0"><dt style="margin:0;flex:none;display:grid;place-items:center"><i class="las la-briefcase" aria-hidden="true"></i></dt><dd style="margin:0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ $cardMember?->job_title ?: 'Profession not shared' }}</dd></div>
+            <div style="display:flex;flex-direction:row;align-items:center;gap:8px;margin:0"><dt style="margin:0;flex:none;display:grid;place-items:center"><i class="las la-graduation-cap" aria-hidden="true"></i></dt><dd style="margin:0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ $cardEducation ?: 'Education not shared' }}</dd></div>
         </dl>
         @include('frontend.member.partials.match_actions', ['person' => $person, 'detailUrl' => $detailUrl, 'matchActions' => $matchActions])
     </div>

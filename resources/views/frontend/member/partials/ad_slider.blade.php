@@ -4,7 +4,7 @@
     $isTop = $placement === 'top';
 @endphp
 @if(count($slides))
-<section class="hm-ad-slider hm-ad-slider--{{ $placement }}" data-hm-ad-slider data-interval="3500"
+<section class="hm-ad-slider hm-ad-slider--{{ $placement }}" data-hm-ad-slider data-interval="1000"
     aria-label="{{ $isTop?'Matchmaking promotions':'HamQadam promotions' }}">
     <div class="hm-ad-slider-track">
         @foreach($slides as $index=>$ad)
