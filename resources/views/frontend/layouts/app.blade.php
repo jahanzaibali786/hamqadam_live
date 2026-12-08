@@ -1505,6 +1505,7 @@ if (! $lang) {
         }());
     </script>
 @endif
+@include('frontend.member.partials.verify_popup')
 </body>
 
 </html>
