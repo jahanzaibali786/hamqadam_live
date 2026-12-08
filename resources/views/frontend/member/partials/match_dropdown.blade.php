@@ -7,7 +7,7 @@
     $shortlisted = \App\Models\Shortlist::where('user_id', $targetId)->where('shortlisted_by', auth()->id())->exists();
 @endphp
 <div class="hm-match-menu">
-    <button type="button" class="hm-match-menu-toggle" aria-haspopup="true"
+    <button type="button" class="hm-match-menu-toggle" data-tip="More options" aria-haspopup="true"
         aria-expanded="false" aria-label="More actions for {{ $matchActions['display_name'] }}"
         title="More actions">
         <i class="las la-ellipsis-v" aria-hidden="true"></i>

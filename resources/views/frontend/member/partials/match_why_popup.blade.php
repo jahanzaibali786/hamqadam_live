@@ -112,3 +112,10 @@ html body.hq-site #hamqadam-main-content .hm-unified-profile-card.hm-card-v3.hm-
   }, true);
 })();
 </script>
+<style>
+html body.hq-site #hamqadam-main-content .hm-card-v3 [data-tip]{position:relative!important;overflow:visible!important}
+html body.hq-site #hamqadam-main-content .hm-card-v3 [data-tip]::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translate(-50%,4px);background:#3d2230;color:#fff;font:600 11.5px/1 'Inter',sans-serif;white-space:nowrap;padding:7px 10px;border-radius:8px;box-shadow:0 6px 16px rgba(61,34,48,.25);opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:30}
+html body.hq-site #hamqadam-main-content .hm-card-v3 [data-tip]::before{content:"";position:absolute;bottom:calc(100% + 3px);left:50%;transform:translate(-50%,4px);border:5px solid transparent;border-top-color:#3d2230;border-bottom:0;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:30}
+html body.hq-site #hamqadam-main-content .hm-card-v3 [data-tip]:hover::after,html body.hq-site #hamqadam-main-content .hm-card-v3 [data-tip]:hover::before,html body.hq-site #hamqadam-main-content .hm-card-v3 [data-tip]:focus-visible::after,html body.hq-site #hamqadam-main-content .hm-card-v3 [data-tip]:focus-visible::before{opacity:1;transform:translate(-50%,0)}
+html body.hq-site #hamqadam-main-content .hm-card-v3 .hm-card-body,html body.hq-site #hamqadam-main-content .hm-card-v3 .hm-match-controls{overflow:visible!important}
+</style>
