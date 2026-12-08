@@ -12,12 +12,7 @@
     $bfExtra = is_array($bfGallery) ? count($bfGallery) : 0;
     $bfTier = $bfVerified ? 'verified' : 'basic';
 @endphp
-<span class="hm-badge-frame hm-badge-frame--{{ $bfTier }}" aria-hidden="true">
-    <span class="hm-badge-frame__glow"></span>
-    <img class="hm-badge-frame__art" src="{{ static_asset('assets/img/badges/square_'.$bfTier.'.png') }}" alt="" loading="lazy">
-    <span class="hm-badge-frame__sweep" style="-webkit-mask-image:url('{{ static_asset('assets/img/badges/square_'.$bfTier.'.png') }}');mask-image:url('{{ static_asset('assets/img/badges/square_'.$bfTier.'.png') }}')"></span>
-    <i class="hm-badge-frame__spark"></i><i class="hm-badge-frame__spark"></i><i class="hm-badge-frame__spark"></i><i class="hm-badge-frame__spark"></i>
-</span>
+{{-- Photo frames removed from the website (2026-12-08): plain photo, badges only. --}}
 @if($bfVerified)
     <span class="hm-badge-verified-icon" title="{{ translate('Identity verified') }}"><i class="las la-check" aria-hidden="true"></i><span class="sr-only">{{ translate('Verified') }}</span></span>
 @endif
