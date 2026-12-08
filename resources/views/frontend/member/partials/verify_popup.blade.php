@@ -33,9 +33,16 @@
   function close(){pop.hidden=true;}
   pop.addEventListener('click',function(e){ if(e.target===pop||e.target.closest('.hm-verify-close')) close(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
-  document.addEventListener('click',function(e){
-    var t=e.target.closest('.hm-verify-trigger'); if(!t) return;
-    e.preventDefault(); e.stopPropagation();
+  // Member cards sit inside links and carousels that react to raw pointer events,
+  // so swallow those on the tick before anything else (window, capture phase).
+  ['pointerdown','mousedown','touchstart','pointerup','mouseup','touchend'].forEach(function(type){
+    window.addEventListener(type,function(e){
+      if(e.target.closest && e.target.closest('.hm-verify-trigger')){ e.stopPropagation(); e.stopImmediatePropagation(); }
+    },{capture:true,passive:false});
+  });
+  window.addEventListener('click',function(e){
+    var t=e.target.closest && e.target.closest('.hm-verify-trigger'); if(!t) return;
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
     var d={}; try{ d=JSON.parse(t.getAttribute('data-verify')||'{}'); }catch(_){}
     pop.querySelector('.hm-verify-name').textContent=(d.name||'')+(d.since?' · verified since '+d.since:'');
     var ul=pop.querySelector('.hm-verify-list'); ul.innerHTML='';
