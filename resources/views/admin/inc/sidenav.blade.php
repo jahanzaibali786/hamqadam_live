@@ -7,15 +7,17 @@
             </a>
         </div>
         <div class="aiz-side-nav-wrap">
-            <div class="px-20px mb-3">
-                <input class="form-control bg-soft-secondary border-0 form-control-sm text-white" type="text"
-                    name="" placeholder="{{ translate('Search in menu') }}" id="menu-search"
-                    onkeyup="menuSearch()">
+            <div class="hq-nav-search">
+                <i class="las la-search" aria-hidden="true"></i>
+                <input class="form-control form-control-sm" type="search" autocomplete="off"
+                    placeholder="{{ translate('Search in menu') }}" aria-label="{{ translate('Search in menu') }}" id="menu-search"
+                    oninput="menuSearch()">
             </div>
             <ul class="aiz-side-nav-list" id="search-menu">
             </ul>
             <ul class="aiz-side-nav-list" id="main-menu" data-toggle="aiz-side-menu">
 
+                <li class="hq-nav-label" role="presentation">{{ translate('Overview') }}</li>
                 <li class="aiz-side-nav-item">
                     <a href="{{ route('admin.dashboard') }}" class="aiz-side-nav-link">
                         <i class="las la-home aiz-side-nav-icon"></i>
@@ -24,70 +26,28 @@
                 </li>
 
                 <li class="aiz-side-nav-item">
-                    <a href="{{ route('admin.workflow.templates') }}" class="aiz-side-nav-link {{ request()->routeIs('admin.workflow.templates*') ? 'active' : '' }}">
-                        <i class="las la-envelope-open-text aiz-side-nav-icon"></i>
-                        <span class="aiz-side-nav-text">Interest & Proposal Templates</span>
+                    <a href="{{ route('admin.completion.index') }}" class="aiz-side-nav-link {{ areActiveRoutes(['admin.completion.index']) }}">
+                        <i class="las la-chart-line aiz-side-nav-icon"></i>
+                        <span class="aiz-side-nav-text">{{ translate('Completion & Analytics') }}</span>
                     </a>
                 </li>
 
+                {{-- Client scope feature navigation: existing named, protected admin routes. --}}
                 <li class="aiz-side-nav-item">
-                    <a href="{{ route('admin.v1_platform') }}" class="aiz-side-nav-link {{ areActiveRoutes(['admin.v1_platform']) }}">
-                        <i class="las la-robot aiz-side-nav-icon"></i>
-                        <span class="aiz-side-nav-text">{{ translate('AI Platform') }}</span>
-                    </a>
-                </li>
-
-                <li class="aiz-side-nav-item">
-                    <a href="{{ route('admin.v1_platform.matchmaking_settings') }}" class="aiz-side-nav-link {{ areActiveRoutes(['admin.v1_platform.matchmaking_settings']) }}">
-                        <i class="las la-sliders-h aiz-side-nav-icon"></i>
-                        <span class="aiz-side-nav-text">{{ translate('AI Matchmaking Settings') }}</span>
-                    </a>
-                </li>
-
-                <li class="aiz-side-nav-item">
-                    <a href="{{ route('admin.matchmaking_logs.index') }}" class="aiz-side-nav-link {{ areActiveRoutes(['admin.matchmaking_logs.index','admin.matchmaking_logs.show']) }}">
-                        <i class="las la-file-code aiz-side-nav-icon"></i>
-                        <span class="aiz-side-nav-text">{{ translate('AI Matchmaking API Logs') }}</span>
-                    </a>
-                </li>
-                <li class="aiz-side-nav-item">
-                    <a href="#" class="aiz-side-nav-link">
+                    <a href="javascript:void(0);" class="aiz-side-nav-link">
                         <i class="las la-tasks aiz-side-nav-icon"></i>
-                        <span class="aiz-side-nav-text">{{ translate('MVP Operations') }}</span>
+                        <span class="aiz-side-nav-text">{{ translate('Client Features & Reporting') }}</span>
                         <span class="aiz-side-nav-arrow"></span>
                     </a>
                     <ul class="aiz-side-nav-list level-2">
-                        <li class="aiz-side-nav-item">
-                            <a href="{{ route('admin.mvp.payments') }}" class="aiz-side-nav-link {{ areActiveRoutes(['admin.mvp.payments']) }}">
-                                <span class="aiz-side-nav-text">{{ translate('Payment Approvals') }}</span>
-                            </a>
-                        </li>
-                        <li class="aiz-side-nav-item">
-                            <a href="{{ route('admin.mvp.relationship_statuses') }}" class="aiz-side-nav-link {{ areActiveRoutes(['admin.mvp.relationship_statuses']) }}">
-                                <span class="aiz-side-nav-text">{{ translate('Relationship Statuses') }}</span>
-                            </a>
-                        </li>
-                        <li class="aiz-side-nav-item">
-                            <a href="{{ route('admin.mvp.proposal_meetings') }}" class="aiz-side-nav-link {{ areActiveRoutes(['admin.mvp.proposal_meetings']) }}">
-                                <span class="aiz-side-nav-text">{{ translate('Proposal Meetings') }}</span>
-                            </a>
-                        </li>
-
-                        <li class="aiz-side-nav-item">
-                            <a href="{{ route('admin.mvp.community') }}" class="aiz-side-nav-link {{ areActiveRoutes(['admin.mvp.community']) }}">
-                                <span class="aiz-side-nav-text">{{ translate('Community Moderation') }}</span>
-                            </a>
-                        </li>
-                        <li class="aiz-side-nav-item">
-                            <a href="{{ route('admin.mvp.content') }}" class="aiz-side-nav-link {{ areActiveRoutes(['admin.mvp.content']) }}">
-                                <span class="aiz-side-nav-text">{{ translate('Content Manager') }}</span>
-                            </a>
-                        </li>
+                        <li class="aiz-side-nav-item"><a href="{{ route('admin.client.scope.dashboard') }}" class="aiz-side-nav-link"><span class="aiz-side-nav-text">{{ translate('Analytics, Rewards & Sponsored Ads') }}</span></a></li>
+                        <li class="aiz-side-nav-item"><a href="{{ route('admin.client.scope.profiles') }}" class="aiz-side-nav-link"><span class="aiz-side-nav-text">{{ translate('Advanced Profile Search') }}</span></a></li>
+                        <li class="aiz-side-nav-item"><a href="{{ route('admin.client.scope.outcomes.index') }}" class="aiz-side-nav-link"><span class="aiz-side-nav-text">{{ translate('Got Match Outcome Reviews') }}</span></a></li>
+                        {{-- Support ticket management is in Customer Support. --}}
                     </ul>
                 </li>
 
-
-
+                <li class="hq-nav-label" role="presentation">{{ translate('Members') }}</li>
                 <!-- Member Manage -->
                 <li class="aiz-side-nav-item">
                     <a href="#" class="aiz-side-nav-link">
@@ -312,12 +272,89 @@
                     </ul>
                 </li>
 
+                <li class="aiz-side-nav-item">
+                    <a href="#" class="aiz-side-nav-link">
+                        <i class="las la-tasks aiz-side-nav-icon"></i>
+                        <span class="aiz-side-nav-text">{{ translate('MVP Operations') }}</span>
+                        <span class="aiz-side-nav-arrow"></span>
+                    </a>
+                    <ul class="aiz-side-nav-list level-2">
+                        <li class="aiz-side-nav-item">
+                            <a href="{{ route('admin.mvp.payments') }}" class="aiz-side-nav-link {{ areActiveRoutes(['admin.mvp.payments']) }}">
+                                <span class="aiz-side-nav-text">{{ translate('Payment Approvals') }}</span>
+                            </a>
+                        </li>
+                        <li class="aiz-side-nav-item">
+                            <a href="{{ route('admin.mvp.relationship_statuses') }}" class="aiz-side-nav-link {{ areActiveRoutes(['admin.mvp.relationship_statuses']) }}">
+                                <span class="aiz-side-nav-text">{{ translate('Relationship Statuses') }}</span>
+                            </a>
+                        </li>
+                        <li class="aiz-side-nav-item">
+                            <a href="{{ route('admin.mvp.proposal_meetings') }}" class="aiz-side-nav-link {{ areActiveRoutes(['admin.mvp.proposal_meetings']) }}">
+                                <span class="aiz-side-nav-text">{{ translate('Proposal Meetings') }}</span>
+                            </a>
+                        </li>
+
+                        <li class="aiz-side-nav-item">
+                            <a href="{{ route('admin.mvp.community') }}" class="aiz-side-nav-link {{ areActiveRoutes(['admin.mvp.community']) }}">
+                                <span class="aiz-side-nav-text">{{ translate('Community Moderation') }}</span>
+                            </a>
+                        </li>
+                        <li class="aiz-side-nav-item">
+                            <a href="{{ route('admin.mvp.content') }}" class="aiz-side-nav-link {{ areActiveRoutes(['admin.mvp.content']) }}">
+                                <span class="aiz-side-nav-text">{{ translate('Content Manager') }}</span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+
+
+                <li class="hq-nav-label" role="presentation">{{ translate('Matchmaking') }}</li>
+                <li class="aiz-side-nav-item">
+                    <a href="{{ route('admin.v1_platform') }}" class="aiz-side-nav-link {{ areActiveRoutes(['admin.v1_platform']) }}">
+                        <i class="las la-robot aiz-side-nav-icon"></i>
+                        <span class="aiz-side-nav-text">{{ translate('AI Platform') }}</span>
+                    </a>
+                </li>
+
+                <li class="aiz-side-nav-item">
+                    <a href="{{ route('admin.v1_platform.matchmaking_settings') }}" class="aiz-side-nav-link {{ areActiveRoutes(['admin.v1_platform.matchmaking_settings']) }}">
+                        <i class="las la-sliders-h aiz-side-nav-icon"></i>
+                        <span class="aiz-side-nav-text">{{ translate('AI Matchmaking Settings') }}</span>
+                    </a>
+                </li>
+
+                <li class="aiz-side-nav-item">
+                    <a href="{{ route('admin.matchmaking_logs.index') }}" class="aiz-side-nav-link {{ areActiveRoutes(['admin.matchmaking_logs.index','admin.matchmaking_logs.show']) }}">
+                        <i class="las la-file-code aiz-side-nav-icon"></i>
+                        <span class="aiz-side-nav-text">{{ translate('AI Matchmaking API Logs') }}</span>
+                    </a>
+                </li>
+                <li class="aiz-side-nav-item">
+                    <a href="{{ route('admin.workflow.templates') }}" class="aiz-side-nav-link {{ request()->routeIs('admin.workflow.templates*') ? 'active' : '' }}">
+                        <i class="las la-envelope-open-text aiz-side-nav-icon"></i>
+                        <span class="aiz-side-nav-text">Interest & Proposal Templates</span>
+                    </a>
+                </li>
+
+                <li class="hq-nav-label" role="presentation">{{ translate('Payments') }}</li>
+                <!-- Earnings -->
+                @can('show_package_payments')
+                <li class="aiz-side-nav-item ">
+                    <a href="{{ route('package-payments.index') }}" class="aiz-side-nav-link">
+                        <i class="las la-money-bill-alt aiz-side-nav-icon"></i>
+                        <span class="aiz-side-nav-text">{{ translate('Package Payments') }}</span>
+                    </a>
+                </li>
+                @endcan
+
                 <!-- Premium Packages -->
                 @can('show_packages')
                 <li class="aiz-side-nav-item">
                     <a href="{{ route('packages.index') }}"
                         class="aiz-side-nav-link {{ areActiveRoutes(['packages.create', 'packages.edit']) }}">
-                        <i class="las la-home aiz-side-nav-icon"></i>
+                        <i class="las la-crown aiz-side-nav-icon"></i>
                         <span class="aiz-side-nav-text">{{ translate('Premium Packages') }}</span>
                     </a>
                 </li>
@@ -348,23 +385,6 @@
                     </a>
                 </li>
                 @endcan
-                {{-- Recorded notification deliveries; does not imply gateway-confirmed receipt. --}}
-                <li class="aiz-side-nav-item">
-                    <a href="{{ route('admin.notification_audit.index') }}" class="aiz-side-nav-link {{ areActiveRoutes(['admin.notification_audit.index']) }}">
-                        <i class="las la-bell aiz-side-nav-icon"></i>
-                        <span class="aiz-side-nav-text">{{ translate('Notification Delivery Audit') }}</span>
-                    </a>
-                </li>
-                <!-- Earnings -->
-                @can('show_package_payments')
-                <li class="aiz-side-nav-item ">
-                    <a href="{{ route('package-payments.index') }}" class="aiz-side-nav-link">
-                        <i class="las la-money-bill-alt aiz-side-nav-icon"></i>
-                        <span class="aiz-side-nav-text">{{ translate('Package Payments') }}</span>
-                    </a>
-                </li>
-                @endcan
-
                 @if (get_setting('wallet_system'))
                 @if (auth()->user()->can('wallet_transaction_history') ||
                 auth()->user()->can('offline_wallet_recharge_requests'))
@@ -399,92 +419,78 @@
                 @endif
 
 
-                <li class="aiz-side-nav-item">
-                    <a href="{{ route('admin.completion.index') }}" class="aiz-side-nav-link {{ areActiveRoutes(['admin.completion.index']) }}">
-                        <i class="las la-chart-line aiz-side-nav-icon"></i>
-                        <span class="aiz-side-nav-text">{{ translate('Completion & Analytics') }}</span>
-                    </a>
-                </li>
+                <!-- Uploader Manage -->
 
-                {{-- Client scope feature navigation: existing named, protected admin routes. --}}
                 <li class="aiz-side-nav-item">
-                    <a href="javascript:void(0);" class="aiz-side-nav-link">
-                        <i class="las la-tasks aiz-side-nav-icon"></i>
-                        <span class="aiz-side-nav-text">{{ translate('Client Features & Reporting') }}</span>
+                    <a href="#" class="aiz-side-nav-link">
+                        <i class="las la-donate aiz-side-nav-icon"></i>
+                        <span class="aiz-side-nav-text">{{ translate('Offline Payment System') }}</span>
+
                         <span class="aiz-side-nav-arrow"></span>
                     </a>
                     <ul class="aiz-side-nav-list level-2">
-                        <li class="aiz-side-nav-item"><a href="{{ route('admin.client.scope.dashboard') }}" class="aiz-side-nav-link"><span class="aiz-side-nav-text">{{ translate('Analytics, Rewards & Sponsored Ads') }}</span></a></li>
-                        <li class="aiz-side-nav-item"><a href="{{ route('admin.client.scope.profiles') }}" class="aiz-side-nav-link"><span class="aiz-side-nav-text">{{ translate('Advanced Profile Search') }}</span></a></li>
-                        <li class="aiz-side-nav-item"><a href="{{ route('admin.client.scope.outcomes.index') }}" class="aiz-side-nav-link"><span class="aiz-side-nav-text">{{ translate('Got Match Outcome Reviews') }}</span></a></li>
-                        {{-- Support ticket management is in Customer Support. --}}
+                        <li class="aiz-side-nav-item">
+                            <a href="{{ route('manual_payment_methods.index') }}"
+                                class="aiz-side-nav-link {{ areActiveRoutes(['manual_payment_methods.index', 'manual_payment_methods.create', 'manual_payment_methods.edit']) }}">
+                                <span class="aiz-side-nav-text">{{ translate('Manual Payment Methods') }}</span>
+                            </a>
+                        </li>
                     </ul>
                 </li>
 
-                {{-- Happy Stories --}}
-                @can('show_happy_stories')
-                <li class="aiz-side-nav-item ">
-                    <a href="{{ route('happy-story.index') }}"
-                        class="aiz-side-nav-link {{ areActiveRoutes(['happy-story.edit', 'happy-story.show']) }}">
-                        <i class="las la-handshake aiz-side-nav-icon"></i>
-                        <span class="aiz-side-nav-text">{{ translate('Happy Stories') }}</span>
-                    </a>
-                </li>
-                @endcan
-
-                @can('edit_pages')
-                <li class="aiz-side-nav-item"><a href="{{ route('website.public_editorial.edit','blogs') }}" class="aiz-side-nav-link"><i class="las la-newspaper aiz-side-nav-icon"></i><span class="aiz-side-nav-text">Blog Page Design</span></a></li>
-                <li class="aiz-side-nav-item"><a href="{{ route('website.public_editorial.edit','stories') }}" class="aiz-side-nav-link"><i class="las la-heart aiz-side-nav-icon"></i><span class="aiz-side-nav-text">Success Stories Design</span></a></li>
-                @endcan
-
-                <!--Blog System-->
-                @if (auth()->user()->can('show_blog_categories') ||
-                auth()->user()->can('show_blogs'))
+                @if (addon_activation('referral_system'))
+                @if (auth()->user()->can('view_refferal_users') ||
+                auth()->user()->can('view_refferal_earnings') ||
+                auth()->user()->can('manage_wallet_withdraw_requests'))
                 <li class="aiz-side-nav-item">
                     <a href="#" class="aiz-side-nav-link">
-                        <i class="las la-blog aiz-side-nav-icon"></i>
-                        <span class="aiz-side-nav-text">{{ translate('Blog System') }}</span>
+                        <i class="las la-money-bill aiz-side-nav-icon"></i>
+                        <span class="aiz-side-nav-text">{{ translate('Referral') }}</span>
+                        @if (env('DEMO_MODE') == 'On')
+                        <span class="badge badge-inline badge-danger">{{ translate('Addon') }}</span>
+                        @endif
                         <span class="aiz-side-nav-arrow"></span>
                     </a>
                     <ul class="aiz-side-nav-list level-2">
-                        @can('show_blogs')
+                        @can('view_refferal_users')
                         <li class="aiz-side-nav-item">
-                            <a href="{{ route('blog.index') }}"
-                                class="aiz-side-nav-link {{ areActiveRoutes(['blog.create', 'blog.edit']) }}">
-                                <span class="aiz-side-nav-text">{{ translate('All Posts') }}</span>
+                            <a href="{{ route('referals.users') }}" class="aiz-side-nav-link">
+                                <span class="aiz-side-nav-text">{{ translate('Referral Users') }}</span>
                             </a>
                         </li>
                         @endcan
-                        @can('show_blog_categories')
+                        @can('view_refferal_earnings')
                         <li class="aiz-side-nav-item">
-                            <a href="{{ route('blog-category.index') }}"
-                                class="aiz-side-nav-link {{ areActiveRoutes(['blog-category.create', 'blog-category.edit']) }}">
-                                <span class="aiz-side-nav-text">{{ translate('Categories') }}</span>
+                            <a href="{{ route('referal.earnings_admin') }}" class="aiz-side-nav-link">
+                                <span class="aiz-side-nav-text">{{ translate('Referral Earnings') }}</span>
+                            </a>
+                        </li>
+                        @endcan
+                        @can('manage_wallet_withdraw_requests')
+                        <li class="aiz-side-nav-item">
+                            <a href="{{ route('wallet-withdraw-requests.index') }}"
+                                class="aiz-side-nav-link">
+                                <span
+                                    class="aiz-side-nav-text">{{ translate('Wallet Withdraw Request') }}</span>
                             </a>
                         </li>
                         @endcan
                     </ul>
                 </li>
                 @endif
+                @endif
 
-                <!-- Messaging -->
-                @can('newsletter')
+                <!-- Gifts -->
+                @if(in_array(auth()->user()->user_type,['admin','staff'],true))
                 <li class="aiz-side-nav-item">
-                    <a href="#" class="aiz-side-nav-link">
-                        <i class="las la-bullhorn aiz-side-nav-icon"></i>
-                        <span class="aiz-side-nav-text">{{ translate('Marketing') }}</span>
-                        <span class="aiz-side-nav-arrow"></span>
+                    <a href="{{ route('admin.gifts.index') }}" class="aiz-side-nav-link {{ request()->routeIs('admin.gifts.*') ? 'active' : '' }}">
+                        <i class="las la-gift aiz-side-nav-icon"></i>
+                        <span class="aiz-side-nav-text">{{ translate('Gifts') }}</span>
                     </a>
-                    <ul class="aiz-side-nav-list level-2">
-                        <li class="aiz-side-nav-item">
-                            <a href="{{ route('newsletters.index') }}" class="aiz-side-nav-link">
-                                <span class="aiz-side-nav-text">{{ translate('Newsletter') }}</span>
-                            </a>
-                        </li>
-                    </ul>
                 </li>
-                @endcan
+                @endif
 
+                <li class="hq-nav-label" role="presentation">{{ translate('Support & messages') }}</li>
                 <!-- Customer Support -->
                 <li class="aiz-side-nav-item">
                     <a href="javascript:void(0);" class="aiz-side-nav-link">
@@ -528,48 +534,6 @@
                     </ul>
                 </li>
 
-
-                @if (addon_activation('referral_system'))
-                @if (auth()->user()->can('view_refferal_users') ||
-                auth()->user()->can('view_refferal_earnings') ||
-                auth()->user()->can('manage_wallet_withdraw_requests'))
-                <li class="aiz-side-nav-item">
-                    <a href="#" class="aiz-side-nav-link">
-                        <i class="las la-money-bill aiz-side-nav-icon"></i>
-                        <span class="aiz-side-nav-text">{{ translate('Referral') }}</span>
-                        @if (env('DEMO_MODE') == 'On')
-                        <span class="badge badge-inline badge-danger">{{ translate('Addon') }}</span>
-                        @endif
-                        <span class="aiz-side-nav-arrow"></span>
-                    </a>
-                    <ul class="aiz-side-nav-list level-2">
-                        @can('view_refferal_users')
-                        <li class="aiz-side-nav-item">
-                            <a href="{{ route('referals.users') }}" class="aiz-side-nav-link">
-                                <span class="aiz-side-nav-text">{{ translate('Referral Users') }}</span>
-                            </a>
-                        </li>
-                        @endcan
-                        @can('view_refferal_earnings')
-                        <li class="aiz-side-nav-item">
-                            <a href="{{ route('referal.earnings_admin') }}" class="aiz-side-nav-link">
-                                <span class="aiz-side-nav-text">{{ translate('Referral Earnings') }}</span>
-                            </a>
-                        </li>
-                        @endcan
-                        @can('manage_wallet_withdraw_requests')
-                        <li class="aiz-side-nav-item">
-                            <a href="{{ route('wallet-withdraw-requests.index') }}"
-                                class="aiz-side-nav-link">
-                                <span
-                                    class="aiz-side-nav-text">{{ translate('Wallet Withdraw Request') }}</span>
-                            </a>
-                        </li>
-                        @endcan
-                    </ul>
-                </li>
-                @endif
-                @endif
 
                 <!-- Support Ticket Addon -->
                 @if (addon_activation('support_tickets'))
@@ -645,6 +609,31 @@
                 @endif
                 @endif
 
+                <!-- Messaging -->
+                @can('newsletter')
+                <li class="aiz-side-nav-item">
+                    <a href="#" class="aiz-side-nav-link">
+                        <i class="las la-bullhorn aiz-side-nav-icon"></i>
+                        <span class="aiz-side-nav-text">{{ translate('Marketing') }}</span>
+                        <span class="aiz-side-nav-arrow"></span>
+                    </a>
+                    <ul class="aiz-side-nav-list level-2">
+                        <li class="aiz-side-nav-item">
+                            <a href="{{ route('newsletters.index') }}" class="aiz-side-nav-link">
+                                <span class="aiz-side-nav-text">{{ translate('Newsletter') }}</span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                @endcan
+
+                {{-- Recorded notification deliveries; does not imply gateway-confirmed receipt. --}}
+                <li class="aiz-side-nav-item">
+                    <a href="{{ route('admin.notification_audit.index') }}" class="aiz-side-nav-link {{ areActiveRoutes(['admin.notification_audit.index']) }}">
+                        <i class="las la-bell aiz-side-nav-icon"></i>
+                        <span class="aiz-side-nav-text">{{ translate('Notification Delivery Audit') }}</span>
+                    </a>
+                </li>
                 {{-- OTP addon --}}
                 @if (addon_activation('otp_system'))
                 @if (auth()->user()->can('manage_sms_templates') ||
@@ -686,25 +675,56 @@
                 @endif
                 @endif
 
-                <!-- Uploader Manage -->
+                <li class="hq-nav-label" role="presentation">{{ translate('Website content') }}</li>
+                {{-- Happy Stories --}}
+                @can('show_happy_stories')
+                <li class="aiz-side-nav-item ">
+                    <a href="{{ route('happy-story.index') }}"
+                        class="aiz-side-nav-link {{ areActiveRoutes(['happy-story.edit', 'happy-story.show']) }}">
+                        <i class="las la-handshake aiz-side-nav-icon"></i>
+                        <span class="aiz-side-nav-text">{{ translate('Happy Stories') }}</span>
+                    </a>
+                </li>
+                @endcan
 
+                <!--Blog System-->
+                @if (auth()->user()->can('show_blog_categories') ||
+                auth()->user()->can('show_blogs'))
                 <li class="aiz-side-nav-item">
                     <a href="#" class="aiz-side-nav-link">
-                        <i class="las la-donate aiz-side-nav-icon"></i>
-                        <span class="aiz-side-nav-text">{{ translate('Offline Payment System') }}</span>
-
+                        <i class="las la-blog aiz-side-nav-icon"></i>
+                        <span class="aiz-side-nav-text">{{ translate('Blog System') }}</span>
                         <span class="aiz-side-nav-arrow"></span>
                     </a>
                     <ul class="aiz-side-nav-list level-2">
+                        @can('show_blogs')
                         <li class="aiz-side-nav-item">
-                            <a href="{{ route('manual_payment_methods.index') }}"
-                                class="aiz-side-nav-link {{ areActiveRoutes(['manual_payment_methods.index', 'manual_payment_methods.create', 'manual_payment_methods.edit']) }}">
-                                <span class="aiz-side-nav-text">{{ translate('Manual Payment Methods') }}</span>
+                            <a href="{{ route('blog.index') }}"
+                                class="aiz-side-nav-link {{ areActiveRoutes(['blog.create', 'blog.edit']) }}">
+                                <span class="aiz-side-nav-text">{{ translate('All Posts') }}</span>
                             </a>
                         </li>
+                        @endcan
+                        @can('show_blog_categories')
+                        <li class="aiz-side-nav-item">
+                            <a href="{{ route('blog-category.index') }}"
+                                class="aiz-side-nav-link {{ areActiveRoutes(['blog-category.create', 'blog-category.edit']) }}">
+                                <span class="aiz-side-nav-text">{{ translate('Categories') }}</span>
+                            </a>
+                        </li>
+                        @endcan
                     </ul>
                 </li>
+                @endif
 
+                @can('edit_pages')
+                <li class="aiz-side-nav-item"><a href="{{ route('website.public_editorial.edit','blogs') }}" class="aiz-side-nav-link"><i class="las la-newspaper aiz-side-nav-icon"></i><span class="aiz-side-nav-text">Blog Page Design</span></a></li>
+                <li class="aiz-side-nav-item"><a href="{{ route('website.public_editorial.edit','stories') }}" class="aiz-side-nav-link"><i class="las la-heart aiz-side-nav-icon"></i><span class="aiz-side-nav-text">Success Stories Design</span></a></li>
+                @endcan
+
+                @can('edit_pages')
+                <li class="aiz-side-nav-item"><a href="{{ route('website.team_members.index') }}" class="aiz-side-nav-link {{ areActiveRoutes(['website.team_members.index']) }}"><i class="las la-users aiz-side-nav-icon"></i><span class="aiz-side-nav-text">Our Team Members</span></a></li>
+                @endcan
                 <!-- Uploader Manage -->
                 @can('show_uploaded_files')
                 <li class="aiz-side-nav-item">
@@ -716,9 +736,6 @@
                 </li>
                 @endcan
 
-                @can('edit_pages')
-                <li class="aiz-side-nav-item"><a href="{{ route('website.team_members.index') }}" class="aiz-side-nav-link {{ areActiveRoutes(['website.team_members.index']) }}"><i class="las la-users aiz-side-nav-icon"></i><span class="aiz-side-nav-text">Our Team Members</span></a></li>
-                @endcan
                 <!-- Website Setup -->
                 @if (auth()->user()->can('header') ||
                 auth()->user()->can('footer') ||
@@ -779,6 +796,7 @@
                 @endif
 
 
+                <li class="hq-nav-label" role="presentation">{{ translate('System') }}</li>
                 <!-- General settings -->
                 @if (in_array(auth()->user()->user_type, ['admin', 'staff'], true) ||
                 auth()->user()->can('general_settings') ||
@@ -956,29 +974,8 @@
                 </li>
                 @endcan
 
-                <!-- Gifts -->
-                @if(in_array(auth()->user()->user_type,['admin','staff'],true))
-                <li class="aiz-side-nav-item">
-                    <a href="{{ route('admin.gifts.index') }}" class="aiz-side-nav-link {{ request()->routeIs('admin.gifts.*') ? 'active' : '' }}">
-                        <i class="las la-gift aiz-side-nav-icon"></i>
-                        <span class="aiz-side-nav-text">{{ translate('Gifts') }}</span>
-                    </a>
-                </li>
-                @endif
-
             </ul><!-- .aiz-side-nav -->
         </div><!-- .aiz-side-nav-wrap -->
     </div><!-- .aiz-sidebar -->
     <div class="aiz-sidebar-overlay"></div>
 </div><!-- .aiz-sidebar -->
-
-
-
-
-
-
-
-
-
-
-

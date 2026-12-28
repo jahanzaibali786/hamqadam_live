@@ -20,7 +20,7 @@
     <link rel="icon" type="image/svg+xml" href="{{ static_asset('favicon.svg') }}?v=20261023">
 
     <!-- google font -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 
     <!-- vendors css -->
     <link rel="stylesheet" href="{{ static_asset('assets/css/vendors.css') }}">
@@ -33,6 +33,7 @@
     @if (\App\Models\Language::where('code', Session::get('locale', Config::get('app.locale')))->first()->rtl == 1)
         <link rel="stylesheet" href="{{ static_asset('assets/css/bootstrap-rtl.min.css') }}">
     @endif
+    <link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-admin-theme-20261229.css') }}?v=1">
 
 
     <script>
@@ -41,7 +42,7 @@
 
 </head>
 
-<body>
+<body class="hq-admin">
 
     <div class="aiz-main-wrapper">
 
@@ -58,8 +59,8 @@
                 </div>
 
                 <!-- Footer -->
-                <div class="bg-white text-center py-3 px-15px px-lg-25px mt-auto">
-                    <p class="mb-0">&copy; {{ env('APP_NAME') }}</p>
+                <div class="hq-admin-footer text-center py-3 px-15px px-lg-25px mt-auto">
+                    <p class="mb-0">&copy; {{ date('Y') }} {{ get_setting('website_name') ?: 'Hamqadam' }}</p>
                 </div>
             </div>
             <!-- Mian content end -->

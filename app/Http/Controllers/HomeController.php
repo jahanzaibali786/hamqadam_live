@@ -149,7 +149,48 @@ class HomeController extends Controller
                 : 0,
         ];
 
-        return view('admin.dashboard', compact('analytics'));
+        // Paid package revenue for each month of the current year, January first.
+        $paidThisYear = PackagePayment::where('payment_status', 'Paid')
+            ->whereYear('created_at', now()->year)
+            ->selectRaw('MONTH(created_at) as month, SUM(amount) as total')
+            ->groupBy('month')
+            ->pluck('total', 'month');
+        $monthlyEarnings = collect(range(1, 12))->map(fn ($month) => (float) ($paidThisYear[$month] ?? 0))->all();
+
+        $paidSince = fn ($from = null) => PackagePayment::where('payment_status', 'Paid')
+            ->when($from, fn ($query) => $query->whereBetween('created_at', [$from, now()]))
+            ->sum('amount');
+        $earnings = [
+            'total' => $paidSince(),
+            'last_30_days' => $paidSince(now()->subMonth()),
+            'last_6_months' => $paidSince(now()->subMonths(6)),
+            'last_12_months' => $paidSince(now()->subMonths(12)),
+        ];
+
+        $memberCounts = [
+            'premium' => User::where('user_type', 'member')->where('membership', 2)->count(),
+            'free' => User::where('user_type', 'member')->where('membership', 1)->count(),
+            'blocked' => User::where('user_type', 'member')->where('blocked', 1)->count(),
+        ];
+
+        // Work waiting for an admin; each count matches the list it links to.
+        $queues = [
+            'pending_members' => User::where('user_type', 'member')
+                ->where(fn ($query) => $query->where('approved', 0)
+                    ->orWhereHas('member', fn ($member) => $member
+                        ->whereIn('verification_status', ['manual_review', 'rejected'])
+                        ->orWhereIn('ai_verification_status', ['manual_review', 'rejected'])))
+                ->count(),
+            'pending_photos' => User::where('user_type', 'member')->where('photo_approved', 0)->count(),
+            'refund_requests' => Schema::hasTable('payment_refund_requests')
+                ? \App\Models\PaymentRefundRequest::where('status', 'requested')->count()
+                : 0,
+            'help_chats' => Schema::hasTable('help_chat_threads')
+                ? (int) \App\Models\HelpChatThread::sum('admin_unread_count')
+                : 0,
+        ];
+
+        return view('admin.dashboard', compact('analytics', 'monthlyEarnings', 'earnings', 'memberCounts', 'queues'));
     }
     
     // Manage Admin Profile

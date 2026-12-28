@@ -1,414 +1,186 @@
 @extends('admin.layouts.app')
 @section('content')
-@php
-    // dd(auth()->user()->getRoleNames(), auth()->user()->getAllPermissions());
-@endphp
     @can('admin_dashboard')
+        @php
+            $admin = auth()->user();
+            $hour = now()->hour;
+            $greeting = $hour < 12 ? translate('Good morning') : ($hour < 17 ? translate('Good afternoon') : translate('Good evening'));
+
+            $memberTiles = [
+                ['label' => translate('Total Members'), 'value' => $analytics['total_members'], 'icon' => 'la-users', 'tone' => 'plum', 'note' => number_format($analytics['new_members_this_month']).' '.translate('joined this month'), 'url' => null],
+                ['label' => translate('Premium Members'), 'value' => $memberCounts['premium'], 'icon' => 'la-crown', 'tone' => 'gold', 'note' => translate('On a paid or gifted package'), 'url' => $admin->can('show_members') ? route('premium.members.index') : null],
+                ['label' => translate('Free Members'), 'value' => $memberCounts['free'], 'icon' => 'la-user', 'tone' => 'teal', 'note' => translate('No premium package yet'), 'url' => $admin->can('show_members') ? route('free.members.index') : null],
+                ['label' => translate('Blocked Members'), 'value' => $memberCounts['blocked'], 'icon' => 'la-user-slash', 'tone' => 'slate', 'note' => translate('Cannot use their account'), 'url' => $admin->can('blocked_member_show') ? route('filterbyStatus', 'blocked') : null],
+            ];
+
+            $queueItems = collect([
+                ['can' => $admin->can('pending_member_show'), 'count' => $queues['pending_members'], 'label' => translate('Members to review'), 'icon' => 'la-user-check', 'url' => route('filterbyStatus', 'pending')],
+                ['can' => $admin->can('show_unapproved_profile_picrures'), 'count' => $queues['pending_photos'], 'label' => translate('Photos to approve'), 'icon' => 'la-image', 'url' => route('unapproved_profile_pictures')],
+                ['can' => $admin->can('view_reported_profile'), 'count' => $analytics['reports'], 'label' => translate('Profile reports'), 'icon' => 'la-flag', 'url' => route('reported_members', 'all')],
+                ['can' => $admin->can('show_package_payments'), 'count' => $queues['refund_requests'], 'label' => translate('Refund requests'), 'icon' => 'la-file-invoice-dollar', 'url' => route('admin.payment_refunds.index')],
+                ['can' => true, 'count' => $queues['help_chats'], 'label' => translate('Unread help messages'), 'icon' => 'la-comments', 'url' => route('admin.help-chat.index')],
+            ])->where('can', true);
+
+            $matchStats = [
+                [translate('Interests sent'), $analytics['total_interests'], number_format($analytics['interests_this_month']).' '.translate('sent this month')],
+                [translate('Pending requests'), $analytics['pending_interests'], translate('Waiting for a response')],
+                [translate('Accepted matches'), $analytics['accepted_matches'], translate('Successful proposal outcomes')],
+                [translate('Closed or rejected'), $analytics['rejected_or_closed_interests'], translate('Rejected, withdrawn, cancelled, or expired')],
+                [translate('Shortlisted profiles'), $analytics['shortlisted_profiles'], translate('Total shortlist actions')],
+                [translate('Profile views'), $analytics['profile_views'], translate('Discovery activity recorded')],
+                [translate('Active members'), $analytics['active_members_last_7_days'], translate('Logged in during the last 7 days')],
+                [translate('Paid subscriptions'), $analytics['paid_subscriptions'], translate('Successful package payments')],
+            ];
+
+            $months = collect(range(1, 12))->map(fn ($m) => \Carbon\Carbon::create(null, $m, 1)->translatedFormat('M'))->all();
+            $happy_stories = \App\Models\HappyStory::with('user')->where('approved', 1)->latest()->limit(4)->get();
+            $approvedStories = \App\Models\HappyStory::where('approved', 1)->count();
+            $pendingStories = \App\Models\HappyStory::where('approved', 0)->count();
+        @endphp
+
         @if(env('MAIL_USERNAME') == null && env('MAIL_PASSWORD') == null)
-            <div class="">
-                <div class="alert alert-danger d-flex align-items-center">
-                    {{translate('Please Configure SMTP Setting to work all email sending functionality')}},
-                    <a class="alert-link ml-2" href="{{ route('smtp_settings') }}">{{ translate('Configure Now') }}</a>
-                </div>
+            <div class="alert alert-danger">
+                {{ translate('Please Configure SMTP Setting to work all email sending functionality') }},
+                <a class="alert-link ml-1" href="{{ route('smtp_settings') }}">{{ translate('Configure Now') }}</a>
             </div>
         @endif
 
-        <div class="alert alert-info d-flex align-items-center justify-content-between">
+        <header class="hq-dash-head">
             <div>
-                <strong>{{ translate('AI Platform APIs are enabled.') }}</strong>
-                <span>{{ translate('Review verification, moderation, AI, payment, and API rollout status from the control center.') }}</span>
+                <h1>{{ $greeting }}, {{ $admin->first_name }}</h1>
+                <p>{{ now()->translatedFormat('l, j F Y') }}</p>
             </div>
-            <a href="{{ route('admin.v1_platform') }}" class="btn btn-sm btn-primary">{{ translate('Open Control Center') }}</a>
+            <div class="hq-dash-actions">
+                <a href="{{ route('admin.v1_platform') }}" class="btn btn-soft-primary">{{ translate('AI control center') }}</a>
+                @can('create_member')
+                    <a href="{{ route('members.create') }}" class="btn btn-primary"><i class="las la-plus mr-1"></i>{{ translate('Add New Member') }}</a>
+                @endcan
+            </div>
+        </header>
+
+        <section class="hq-grid hq-grid-4" aria-label="{{ translate('Members') }}">
+            @foreach ($memberTiles as $tile)
+                <{{ $tile['url'] ? 'a' : 'div' }} class="hq-tile hq-tone-{{ $tile['tone'] }}" @if($tile['url']) href="{{ $tile['url'] }}" @endif>
+                    <span class="hq-tile-icon"><i class="las {{ $tile['icon'] }}" aria-hidden="true"></i></span>
+                    <span class="hq-tile-label">{{ $tile['label'] }}</span>
+                    <strong class="hq-tile-value">{{ number_format($tile['value']) }}</strong>
+                    <span class="hq-tile-note">{{ $tile['note'] }}</span>
+                </{{ $tile['url'] ? 'a' : 'div' }}>
+            @endforeach
+        </section>
+
+        <div class="hq-grid hq-grid-main">
+            <section class="card">
+                <div class="card-header">
+                    <h2 class="h6 mb-0">{{ translate('Earnings') }} {{ now()->year }}</h2>
+                </div>
+                <div class="card-body">
+                    <div class="hq-earn">
+                        <div class="hq-earn-main"><span>{{ translate('Total earnings') }}</span><strong>{{ single_price($earnings['total']) }}</strong></div>
+                        <div><span>{{ translate('Last 30 days') }}</span><strong>{{ single_price($earnings['last_30_days']) }}</strong></div>
+                        <div><span>{{ translate('Last 6 months') }}</span><strong>{{ single_price($earnings['last_6_months']) }}</strong></div>
+                        <div><span>{{ translate('Last 12 months') }}</span><strong>{{ single_price($earnings['last_12_months']) }}</strong></div>
+                    </div>
+                    <div class="hq-chart"><canvas id="chart-1" role="img" aria-label="{{ translate('Monthly earnings') }} {{ now()->year }}"></canvas></div>
+                    <details class="hq-chart-table">
+                        <summary>{{ translate('View as table') }}</summary>
+                        <table class="table table-sm mb-0">
+                            <thead><tr><th>{{ translate('Month') }}</th><th class="text-right">{{ translate('Earnings') }}</th></tr></thead>
+                            <tbody>
+                                @foreach ($months as $i => $month)
+                                    <tr><td>{{ $month }}</td><td class="text-right">{{ single_price($monthlyEarnings[$i]) }}</td></tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </details>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-header"><h2 class="h6 mb-0">{{ translate('Needs your attention') }}</h2></div>
+                <div class="hq-queue">
+                    @foreach ($queueItems as $item)
+                        <a href="{{ $item['url'] }}" class="{{ $item['count'] > 0 ? 'has-work' : '' }}">
+                            <i class="las {{ $item['icon'] }}" aria-hidden="true"></i>
+                            <span>{{ $item['label'] }}</span>
+                            <strong>{{ number_format($item['count']) }}</strong>
+                            <i class="las la-angle-right" aria-hidden="true"></i>
+                        </a>
+                    @endforeach
+                </div>
+            </section>
         </div>
 
-        <div class="row gutters-10">
-            <div class="col-xl-3 col-md-6">
-                <div class="bg-grad-2 text-white rounded-lg mb-4 overflow-hidden">
-                    <div class="px-3 pt-3">
-                        <div class="opacity-90">
-                            <span class="fs-12 d-block">{{ translate('Total') }}</span>
-                            {{ translate('Members') }}
-                        </div>
-                        <div class="h3 fw-700 mb-0">{{ \App\Models\User::where('user_type','member')->count() }}</div>
-                    </div>
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
-                        <path fill="#c95792" d="M0,128L34.3,112C68.6,96,137,64,206,96C274.3,128,343,224,411,250.7C480,277,549,235,617,213.3C685.7,192,754,192,823,181.3C891.4,171,960,149,1029,117.3C1097.1,85,1166,43,1234,58.7C1302.9,75,1371,149,1406,186.7L1440,224L1440,320L1405.7,320C1371.4,320,1303,320,1234,320C1165.7,320,1097,320,1029,320C960,320,891,320,823,320C754.3,320,686,320,617,320C548.6,320,480,320,411,320C342.9,320,274,320,206,320C137.1,320,69,320,34,320L0,320Z"></path>
-                    </svg>
-                    
-                </div>
+        <section class="card">
+            <div class="card-header"><h2 class="h6 mb-0">{{ translate('Matchmaking activity') }}</h2></div>
+            <div class="hq-stats">
+                @foreach ($matchStats as [$label, $value, $note])
+                    <div><span>{{ $label }}</span><strong>{{ number_format($value) }}</strong><small>{{ $note }}</small></div>
+                @endforeach
             </div>
-            <div class="col-xl-3 col-md-6">
-                <div class="bg-grad-3 text-white rounded-lg mb-4 overflow-hidden">
-                    <div class="px-3 pt-3">
-                        <div class="opacity-90">
-                            <span class="fs-12 d-block">{{ translate('Premium') }}</span>
-                            {{ translate('Members') }}
-                        </div>
-                        <div class="h3 fw-700 mb-0">{{ \App\Models\User::where('user_type','member')->where('membership', 2 )->count() }}</div>
-                    </div>
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
-                        <path fill="#a084ca" fill-opacity="1" d="M0,128L34.3,112C68.6,96,137,64,206,96C274.3,128,343,224,411,250.7C480,277,549,235,617,213.3C685.7,192,754,192,823,181.3C891.4,171,960,149,1029,117.3C1097.1,85,1166,43,1234,58.7C1302.9,75,1371,149,1406,186.7L1440,224L1440,320L1405.7,320C1371.4,320,1303,320,1234,320C1165.7,320,1097,320,1029,320C960,320,891,320,823,320C754.3,320,686,320,617,320C548.6,320,480,320,411,320C342.9,320,274,320,206,320C137.1,320,69,320,34,320L0,320Z"></path>
-                    </svg>
-                </div>
-            </div>
-            <div class="col-xl-3 col-md-6">
-                <div class="bg-grad-1 text-white rounded-lg mb-4 overflow-hidden">
-                    <div class="px-3 pt-3">
-                        <div class="opacity-90">
-                            <span class="fs-12 d-block">{{ translate('Free') }}</span>
-                            {{ translate('Members') }}
-                        </div>
-                        <div class="h3 fw-700 mb-0">{{ \App\Models\User::where('user_type','member')->where('membership', 1)->count() }}</div>
-                    </div>
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
-                        <path fill="#a3d1c6" d="M0,128L34.3,112C68.6,96,137,64,206,96C274.3,128,343,224,411,250.7C480,277,549,235,617,213.3C685.7,192,754,192,823,181.3C891.4,171,960,149,1029,117.3C1097.1,85,1166,43,1234,58.7C1302.9,75,1371,149,1406,186.7L1440,224L1440,320L1405.7,320C1371.4,320,1303,320,1234,320C1165.7,320,1097,320,1029,320C960,320,891,320,823,320C754.3,320,686,320,617,320C548.6,320,480,320,411,320C342.9,320,274,320,206,320C137.1,320,69,320,34,320L0,320Z"></path>
-                    </svg>
-                    
-                </div>
-            </div>
-            <div class="col-xl-3 col-md-6">
-                <div class="bg-grad-4 text-white rounded-lg mb-4 overflow-hidden">
-                    <div class="px-3 pt-3">
-                        <div class="opacity-90">
-                            <span class="fs-12 d-block">{{ translate('Blocked') }}</span>
-                            {{ translate('Members') }}
-                        </div>
-                        <div class="h3 fw-700 mb-0">{{ \App\Models\User::where('user_type','member')->where('blocked', 1)->count() }}</div>
-                    </div>
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
-                        <path fill="#ffa955" d="M0,128L34.3,112C68.6,96,137,64,206,96C274.3,128,343,224,411,250.7C480,277,549,235,617,213.3C685.7,192,754,192,823,181.3C891.4,171,960,149,1029,117.3C1097.1,85,1166,43,1234,58.7C1302.9,75,1371,149,1406,186.7L1440,224L1440,320L1405.7,320C1371.4,320,1303,320,1234,320C1165.7,320,1097,320,1029,320C960,320,891,320,823,320C754.3,320,686,320,617,320C548.6,320,480,320,411,320C342.9,320,274,320,206,320C137.1,320,69,320,34,320L0,320Z"></path>
-                    </svg>
-                    
-                </div>
-            </div>
-        </div>
+        </section>
 
-        <div class="row gutters-10 mb-4">
-            <div class="col-12">
-                <div class="card shadow-sm border-0">
-                    <div class="card-header d-flex align-items-center justify-content-between">
-                        <div>
-                            <h6 class="mb-1 fs-14">{{ translate('Matchmaking Analytics') }}</h6>
-                            <small class="text-muted">{{ translate('Track discovery, interest, proposal, and conversion activity.') }}</small>
-                        </div>
-                        <span class="badge badge-soft-primary">{{ translate('Live totals') }}</span>
-                    </div>
-                    <div class="card-body pb-2">
-                        <div class="row gutters-10">
-                            <div class="col-xl-3 col-md-6 mb-3">
-                                <div class="border rounded p-3 h-100">
-                                    <div class="text-muted fs-12 mb-1">{{ translate('Total Interests / Proposals Sent') }}</div>
-                                    <div class="h3 mb-1 text-primary">{{ number_format($analytics['total_interests']) }}</div>
-                                    <small class="text-muted">{{ number_format($analytics['interests_this_month']) }} {{ translate('sent this month') }}</small>
-                                </div>
-                            </div>
-                            <div class="col-xl-3 col-md-6 mb-3">
-                                <div class="border rounded p-3 h-100">
-                                    <div class="text-muted fs-12 mb-1">{{ translate('Pending Requests') }}</div>
-                                    <div class="h3 mb-1 text-warning">{{ number_format($analytics['pending_interests']) }}</div>
-                                    <small class="text-muted">{{ translate('Waiting for a response') }}</small>
-                                </div>
-                            </div>
-                            <div class="col-xl-3 col-md-6 mb-3">
-                                <div class="border rounded p-3 h-100">
-                                    <div class="text-muted fs-12 mb-1">{{ translate('Accepted Matches') }}</div>
-                                    <div class="h3 mb-1 text-success">{{ number_format($analytics['accepted_matches']) }}</div>
-                                    <small class="text-muted">{{ translate('Successful proposal outcomes') }}</small>
-                                </div>
-                            </div>
-                            <div class="col-xl-3 col-md-6 mb-3">
-                                <div class="border rounded p-3 h-100">
-                                    <div class="text-muted fs-12 mb-1">{{ translate('Closed / Rejected') }}</div>
-                                    <div class="h3 mb-1 text-danger">{{ number_format($analytics['rejected_or_closed_interests']) }}</div>
-                                    <small class="text-muted">{{ translate('Rejected, withdrawn, cancelled, or expired') }}</small>
-                                </div>
-                            </div>
-                            <div class="col-xl-3 col-md-6 mb-3">
-                                <div class="border rounded p-3 h-100">
-                                    <div class="text-muted fs-12 mb-1">{{ translate('Shortlisted Profiles') }}</div>
-                                    <div class="h3 mb-1 text-info">{{ number_format($analytics['shortlisted_profiles']) }}</div>
-                                    <small class="text-muted">{{ translate('Total shortlist actions') }}</small>
-                                </div>
-                            </div>
-                            <div class="col-xl-3 col-md-6 mb-3">
-                                <div class="border rounded p-3 h-100">
-                                    <div class="text-muted fs-12 mb-1">{{ translate('Profile Views') }}</div>
-                                    <div class="h3 mb-1 text-info">{{ number_format($analytics['profile_views']) }}</div>
-                                    <small class="text-muted">{{ translate('Discovery activity recorded') }}</small>
-                                </div>
-                            </div>
-                            <div class="col-xl-3 col-md-6 mb-3">
-                                <div class="border rounded p-3 h-100">
-                                    <div class="text-muted fs-12 mb-1">{{ translate('Active Members') }}</div>
-                                    <div class="h3 mb-1 text-success">{{ number_format($analytics['active_members_last_7_days']) }}</div>
-                                    <small class="text-muted">{{ translate('Logged in during the last 7 days') }}</small>
-                                </div>
-                            </div>
-                            <div class="col-xl-3 col-md-6 mb-3">
-                                <div class="border rounded p-3 h-100">
-                                    <div class="text-muted fs-12 mb-1">{{ translate('New Members') }}</div>
-                                    <div class="h3 mb-1 text-primary">{{ number_format($analytics['new_members_this_month']) }}</div>
-                                    <small class="text-muted">{{ translate('Joined this month') }}</small>
-
-                        </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+        <section class="card">
+            <div class="card-header">
+                <h2 class="h6 mb-0">{{ translate('Happy Stories') }}</h2>
+                <span class="text-muted">{{ number_format($approvedStories) }} {{ translate('approved') }}, {{ number_format($pendingStories) }} {{ translate('pending') }}</span>
             </div>
-
-        <div class="row gutters-10 mb-4">
-            <div class="col-12">
-                <div class="card shadow-sm border-0">
-                    <div class="card-header">
-                        <h6 class="mb-1 fs-14">{{ translate('Business & Safety Overview') }}</h6>
-                        <small class="text-muted">{{ translate('Monitor subscriptions and moderation workload.') }}</small>
+            <div class="card-body">
+                @if ($happy_stories->isEmpty())
+                    <p class="text-muted mb-0">{{ translate('Approved stories will appear here.') }}</p>
+                @else
+                    <div class="hq-grid hq-grid-4 mb-0">
+                        @foreach ($happy_stories as $happy_story)
+                            <a href="{{ route('story_details', $happy_story->id) }}" class="hq-story">
+                                <img src="{{ uploaded_asset(explode(',', (string) $happy_story->photos)[0]) }}" alt="" loading="lazy" onerror="this.onerror=null;this.src='{{ static_asset('assets/img/placeholder.jpg') }}';">
+                                <strong>{{ trim(($happy_story->user?->first_name ?? '').' & '.$happy_story->partner_name, ' &') }}</strong>
+                                <span>{{ $happy_story->title }}</span>
+                            </a>
+                        @endforeach
                     </div>
-                    <div class="card-body">
-                        <div class="row gutters-10">
-                            <div class="col-lg-6 col-md-6 mb-0">
-                                <div class="border rounded p-3 h-100">
-                                    <div class="text-muted fs-12 mb-1">{{ translate('Paid Subscriptions') }}</div>
-                                    <div class="h3 mb-1 text-success">{{ number_format($analytics['paid_subscriptions']) }}</div>
-                                    <small class="text-muted">{{ translate('Successful package payments') }}</small>
-                                </div>
-                            </div>
-                            <div class="col-lg-6 col-md-6 mb-0">
-                                <div class="border rounded p-3 h-100">
-                                    <div class="text-muted fs-12 mb-1">{{ translate('User Reports') }}</div>
-                                    <div class="h3 mb-1 text-danger">{{ number_format($analytics['reports']) }}</div>
-                                    <small class="text-muted">{{ translate('Reports requiring moderation') }}</small>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                @endif
             </div>
-        </div>        </div>
-        <div class="row gutters-10">
-            <div class="col-xxl-8 col-xl-7">
-                <div class="card shadow-sm">
-                    <div class="card-header">
-                        <h6 class="mb-0 fs-14">{{ translate('This year earnings') }}</h6>
-                    </div>
-                    <div class="card-body">
-                        <canvas id="chart-1" class="w-100" height="300"></canvas>
-                    </div>
-                </div>
-            </div>
-            <div class="col-xxl-4 col-xl-5">
-                <div class="h-100 row gutters-10">
-                    <div class="col-6 mb-3">
-                        <div class="card bg-white h-100 px-3 py-4 rounded shadow-sm d-flex flex-column ">
-                            <span class="opacity-50 fs-12 mb-2">{{ translate('Total Earnings') }}</span>
-                            <div class="h2">{{ single_price(\App\Models\PackagePayment::where('payment_status','Paid')->get()->sum('amount')) }}</div>
-                        </div>
-                    </div>
-                    <div class="col-6 mb-3">
-                        <div class="card bg-white h-100 px-3 py-4 rounded shadow-sm d-flex flex-column ">
-                            <span class="opacity-50 fs-12 mb-2">{{ translate('Last Month Earnings') }}</span>
-                            @php
-                                $last_1_months_earning = \App\Models\PackagePayment::where('payment_status','Paid')
-                                                            ->whereBetween('created_at', [ Carbon\Carbon::now()->subMonth(1) , Carbon\Carbon::now() ])
-                                                            ->get()->sum('amount');
-                            @endphp
-                            <div class="h2">{{ single_price($last_1_months_earning) }}</div>
-                        </div>
-                    </div>
-                    <div class="col-6 mb-3">
-                        <div class="card bg-white h-100 px-3 py-4 rounded shadow-sm d-flex flex-column ">
-                            <span class="opacity-50 fs-12 mb-2">{{ translate('Last 6 Months Earnings') }}</span>
-                            @php
-                                $last_6_months_earning = \App\Models\PackagePayment::where('payment_status','Paid')
-                                            ->whereBetween('created_at', [ Carbon\Carbon::now()->subMonth(6) , Carbon\Carbon::now() ])
-                                            ->get()->sum('amount');
-                            @endphp
-                            <div class="h2">{{ single_price($last_6_months_earning) }}</div>
-                        </div>
-                    </div>
-                    <div class="col-6 mb-3">
-                        <div class="card bg-white h-100 px-3 py-4 rounded shadow-sm d-flex flex-column">
-                            <span class="opacity-50 fs-12 mb-2">{{ translate('Last 12 Months Earnings') }}</span>
-                            @php
-                                $last_12_months_earning = \App\Models\PackagePayment::where('payment_status','Paid')
-                                            ->whereBetween('created_at', [ Carbon\Carbon::now()->subMonth(12) , Carbon\Carbon::now() ])
-                                            ->get()->sum('amount');
-                            @endphp
-                            <div class="h2">{{ single_price($last_12_months_earning) }}</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="row gutters-10">
-            <div class="col-xxl-8 col-xl-7">
-                <div class="card shadow-sm">
-                    <div class="card-header">
-                        <h6 class="mb-0 fs-14">{{ translate('Happy stories') }}</h6>
-                    </div>
-                    <div class="card-body">
-                        <div class="aiz-carousel gutters-10" data-items='4' data-xl-items='3' data-lg-items='4' data-md-items='3' data-sm-items='2' data-xs-items='1'>
-                            @php $happy_stories = \App\Models\HappyStory::where('approved', '1')->latest()->limit(8)->get(); @endphp
-                            @foreach ($happy_stories as $key => $happy_story)
-                                @php
-                                    $photo = explode(',',$happy_story->photos);
-                                @endphp
-                                <div class="carousel-box">
-                                    <div class="card overflow-hidden mb-4">
-                                        <a href="{{ route('story_details', $happy_story->id) }}" class="text-reset d-block position-relative">
-                                            <img src="{{ uploaded_asset($photo[0]) }}" class="img-fit h-150px mw-100">
-                                        </a>
-                                        <div class="p-3">
-                                            <div class="fw-600 text-truncate mb-2">{{ $happy_story->user->first_name.' & '.$happy_story->partner_name }}</div>
-                                            <h2 class="h5 mb-0 fs-14 fw-400 lh-1-5 text-truncate-2">
-                                                <a href="{{ route('story_details', $happy_story->id) }}" class="text-reset d-block">
-                                                    {{ $happy_story->title }}
-                                                </a>
-                                            </h2>
-                                        </div>
-                                    </div>
-                                </div>
-                            @endforeach
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-xxl-4 col-xl-5">
-                <div class="card shadow-sm">
-                    <div class="card-header">
-                        <h6 class="mb-0 fs-14">{{ translate('Happy stories') }}</h6>
-                    </div>
-                    <div class="card-body">
-                        <canvas id="pie-1" class="w-100" height="275"></canvas>
-                    </div>
-                </div>
-            </div>
-        </div>
+        </section>
     @endcan
 @endsection
 
 @section('script')
+@can('admin_dashboard')
 <script type="text/javascript">
-    AIZ.plugins.chart('#pie-1',{
-        type: 'doughnut',
-        data: {
-            labels: [
-                '{{translate('Total Happy Stories')}}',
-                '{{translate('Approved Happy Stories')}}',
-                '{{translate('Pending Happy Stories')}}'
-            ],
-            datasets: [
-                {
-                    data: [
-                        {{ \App\Models\HappyStory::all()->count() }},
-                        {{ \App\Models\HappyStory::where('approved',1)->get()->count() }},
-                        {{ \App\Models\HappyStory::where('approved',0)->get()->count() }}
-                    ],
-                    backgroundColor: [
-                        "#fd3995",
-                        "#34bfa3",
-                        "#5d78ff"
-                    ]
-                }
-            ]
-        },
-        options: {
-            cutoutPercentage: 70,
-            legend: {
-                labels: {
-                    fontFamily: 'Poppins',
-                    boxWidth: 10,
-                    usePointStyle: true
-                },
-                onClick: function () {
-                    return '';
-                },
-                position: 'bottom'
-            }
-        }
-    });
-
-    AIZ.plugins.chart('#chart-1',{
-        type: 'line',
-        data: {
-            labels: [
-                '{{ translate('JAN') }}',
-                '{{ translate('FEB') }}',
-                '{{ translate('MAR') }}',
-                '{{ translate('APR') }}',
-                '{{ translate('MAY') }}',
-                '{{ translate('JUN') }}',
-                '{{ translate('JUL') }}',
-                '{{ translate('SEP') }}',
-                '{{ translate('OCT') }}',
-                '{{ translate('NOV') }}',
-                '{{ translate('DEC') }}'
-            ],
-            datasets: [{
-                label: '',
-                data: [
-                        {{ \App\Models\PackagePayment::where('payment_status','Paid')->whereMonth('created_at', '=', '01')->whereYear('created_at', '=', date('Y'))->sum('amount') }},
-                        {{ \App\Models\PackagePayment::where('payment_status','Paid')->whereMonth('created_at', '=', '02')->whereYear('created_at', '=', date('Y'))->sum('amount') }},
-                        {{ \App\Models\PackagePayment::where('payment_status','Paid')->whereMonth('created_at', '=', '03')->whereYear('created_at', '=', date('Y'))->sum('amount') }},
-                        {{ \App\Models\PackagePayment::where('payment_status','Paid')->whereMonth('created_at', '=', '04')->whereYear('created_at', '=', date('Y'))->sum('amount') }},
-                        {{ \App\Models\PackagePayment::where('payment_status','Paid')->whereMonth('created_at', '=', '05')->whereYear('created_at', '=', date('Y'))->sum('amount') }},
-                        {{ \App\Models\PackagePayment::where('payment_status','Paid')->whereMonth('created_at', '=', '06')->whereYear('created_at', '=', date('Y'))->sum('amount') }},
-                        {{ \App\Models\PackagePayment::where('payment_status','Paid')->whereMonth('created_at', '=', '07')->whereYear('created_at', '=', date('Y'))->sum('amount') }},
-                        {{ \App\Models\PackagePayment::where('payment_status','Paid')->whereMonth('created_at', '=', '08')->whereYear('created_at', '=', date('Y'))->sum('amount') }},
-                        {{ \App\Models\PackagePayment::where('payment_status','Paid')->whereMonth('created_at', '=', '09')->whereYear('created_at', '=', date('Y'))->sum('amount') }},
-                        {{ \App\Models\PackagePayment::where('payment_status','Paid')->whereMonth('created_at', '=', '10')->whereYear('created_at', '=', date('Y'))->sum('amount') }},
-                        {{ \App\Models\PackagePayment::where('payment_status','Paid')->whereMonth('created_at', '=', '11')->whereYear('created_at', '=', date('Y'))->sum('amount') }},
-                        {{ \App\Models\PackagePayment::where('payment_status','Paid')->whereMonth('created_at', '=', '12')->whereYear('created_at', '=', date('Y'))->sum('amount') }}
-                    ],
-                backgroundColor: 'rgba(55, 125, 255, 0)',
-                borderColor: '#377dff',
-                borderWidth: 2
-            }]
-        },
-        options: {
-            responsive: true,
-            legend: {
-                display: false
-            },
-            tooltips: {
-                mode: 'index',
-                intersect: false,
-            },
-            hover: {
-                mode: 'nearest',
-                intersect: true
-            },
-            scales: {
-                xAxes: [{
-                    gridLines: {
-                        color: '#e5e6e8',
-                    },
-                    display: true,
-                    ticks: {
-                        autoSkip: false,
-                        maxTicksLimit: 8,
-                        fontSize: 10,
-                        maxRotation: 0,
-                    }
-                }],
-                yAxes: [{
-                    gridLines: {
-                        color: '#e5e6e8',
-                    },
-                    display: true,
+    (function () {
+        var labels = @json($months), money = @json(array_map(fn ($v) => single_price($v), $monthlyEarnings));
+        var font = "'Plus Jakarta Sans', sans-serif";
+        AIZ.plugins.chart('#chart-1', {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    data: @json($monthlyEarnings),
+                    backgroundColor: '#a5134f',
+                    hoverBackgroundColor: '#7d0c3a'
                 }]
             },
-            elements: {
-                point:{
-                    radius: 0
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                legend: { display: false },
+                hover: { mode: 'index', intersect: false },
+                tooltips: {
+                    mode: 'index', intersect: false, displayColors: false,
+                    backgroundColor: '#2b1a22', titleFontFamily: font, bodyFontFamily: font, xPadding: 12, yPadding: 10, cornerRadius: 8,
+                    callbacks: { label: function (item) { return money[item.index]; } }
+                },
+                scales: {
+                    xAxes: [{ maxBarThickness: 24, gridLines: { display: false }, ticks: { fontFamily: font, fontColor: '#74636b', fontSize: 11, maxRotation: 0, autoSkip: true, autoSkipPadding: 8 } }],
+                    yAxes: [{
+                        gridLines: { color: '#f1e8ec', drawBorder: false, zeroLineColor: '#dccdd4' },
+                        ticks: { beginAtZero: true, maxTicksLimit: 5, padding: 8, fontFamily: font, fontColor: '#74636b', fontSize: 11,
+                            callback: function (v) { return Number(v).toLocaleString(); } }
+                    }]
                 }
             }
-        }
-    });
+        });
+    }());
 </script>
+@endcan
 @endsection
-
-
-
-
-
