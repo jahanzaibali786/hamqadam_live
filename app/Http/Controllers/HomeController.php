@@ -121,7 +121,7 @@ class HomeController extends Controller
                 ->where('created_at', '>=', now()->startOfMonth())
                 ->count(),
             'active_members_last_7_days' => User::where('user_type', 'member')
-                ->where('last_login_at', '>=', now()->subDays(7))
+                ->where('last_active_at', '>=', now()->subDays(7))
                 ->count(),
             'total_interests' => Schema::hasTable('express_interests') ? ExpressInterest::count() : 0,
             'pending_interests' => Schema::hasTable('express_interests')
