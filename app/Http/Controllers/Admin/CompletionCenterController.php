@@ -67,15 +67,30 @@ class CompletionCenterController extends Controller
         foreach(['ads_free_plan_enabled','ads_paid_plan_enabled'] as $key){ Setting::updateOrCreate(['type'=>$key],['value'=>$request->boolean($key)?1:0]); }
         return back()->with('success','Ad gating rules updated.');
     }
+    /**
+     * Members seen again at least 1, 7 and 30 days after registering, as
+     * [day => [returned, eligible]]. Only members registered long enough ago are
+     * eligible. "Seen" is app or chat activity, or a successful login.
+     */
     private function retention(): array
     {
-        if (!Schema::hasTable('users')) return ['d1'=>0,'d7'=>0,'d30'=>0];
-        $cohort=User::where('user_type','member')->where('created_at','>=',now()->subDays(30)); $total=(clone $cohort)->count();
-        if(!$total) return ['d1'=>0,'d7'=>0,'d30'=>0];
-        return [
-            'd1'=>round(((clone $cohort)->whereColumn('last_login_at','>=',DB::raw('DATE_ADD(created_at, INTERVAL 1 DAY)'))->count()/$total)*100,1),
-            'd7'=>round(((clone $cohort)->whereColumn('last_login_at','>=',DB::raw('DATE_ADD(created_at, INTERVAL 7 DAY)'))->count()/$total)*100,1),
-            'd30'=>round(((clone $cohort)->where('last_login_at','>=',now()->subDays(30))->count()/$total)*100,1),
-        ];
+        $hasLogs = Schema::hasTable('user_activity_logs');
+        $result = [];
+        foreach ([1, 7, 30] as $day) {
+            $eligible = User::where('user_type', 'member')->where('created_at', '<=', now()->subDays($day));
+            $since = DB::raw("DATE_ADD(users.created_at, INTERVAL {$day} DAY)");
+            $returned = (clone $eligible)->where(function ($query) use ($since, $hasLogs) {
+                $query->where('last_active_at', '>=', $since);
+                if ($hasLogs) {
+                    $query->orWhereExists(fn ($logs) => $logs->from('user_activity_logs')
+                        ->whereColumn('user_activity_logs.user_id', 'users.id')
+                        ->where('event_type', 'login')
+                        ->where('occurred_at', '>=', $since));
+                }
+            })->count();
+            $result[$day] = ['returned' => $returned, 'eligible' => $eligible->count()];
+        }
+
+        return $result;
     }
 }

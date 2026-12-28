@@ -3,8 +3,11 @@
 <div class="aiz-titlebar text-left mt-2 mb-3"><h5 class="mb-0 h6">{{ translate('Completion, Engagement & Analytics Center') }}</h5></div>
 @if(session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif
 <div class="row gutters-10">
-@foreach(['Funnel registrations'=>$funnel['registration_completed']??0,'Got Match confirmations'=>$successCount,'NPS'=>$nps===null?'No responses':$nps,'D7 retention'=>$retention['d7'].'%'] as $label=>$value)
-<div class="col-md-3"><div class="card"><div class="card-body"><div class="text-muted small">{{ $label }}</div><div class="h3 mb-0">{{ $value }}</div></div></div></div>
+@foreach(['Funnel registrations'=>$funnel['registration_completed']??0,'Got Match confirmations'=>$successCount,'NPS'=>$nps===null?'No responses':$nps] as $label=>$value)
+<div class="col-md-4"><div class="card"><div class="card-body"><div class="text-muted small">{{ $label }}</div><div class="h3 mb-0">{{ $value }}</div></div></div></div>
+@endforeach
+@foreach($retention as $day=>$row)
+<div class="col-md-4"><div class="card"><div class="card-body"><div class="text-muted small">Came back {{ $day }}+ {{ $day === 1 ? 'day' : 'days' }} after joining</div><div class="h3 mb-0">{{ $row['eligible'] ? round($row['returned'] / $row['eligible'] * 100, 1).'%' : 'No data yet' }}</div><div class="text-muted small">{{ $row['returned'] }} of {{ $row['eligible'] }} members</div></div></div></div>
 @endforeach
 </div>
 <div class="card"><div class="card-header"><h6 class="mb-0">{{ translate('Funnel Analytics') }}</h6></div><div class="card-body"><div class="row">
