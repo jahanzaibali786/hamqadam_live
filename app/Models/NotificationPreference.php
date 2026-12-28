@@ -25,6 +25,17 @@ class NotificationPreference extends Model
         'engagement_enabled',
     ];
 
+    /**
+     * Same defaults as the table. Without them a row made by firstOrCreate()
+     * reads as "everything off" until reloaded, which silently dropped each
+     * new member's first notification.
+     */
+    protected $attributes = [
+        'in_app_enabled' => true,
+        'push_enabled' => true,
+        'email_enabled' => true,
+    ];
+
     protected $casts = [
         'in_app_enabled' => 'boolean',
         'push_enabled' => 'boolean',

@@ -233,6 +233,7 @@ Route::middleware(['auth', 'member', 'verified', 'manual.review', 'activated'])-
 Route::middleware(['auth','member','verified','manual.review','activated'])->group(function(){
  Route::post('/member/profiles/{member}/like',[\App\Http\Controllers\MemberAppreciationController::class,'like'])->whereNumber('member')->middleware('throttle:30,1')->name('member.profile.like');
  Route::post('/member/profiles/{member}/super-like',[\App\Http\Controllers\MemberAppreciationController::class,'superLike'])->whereNumber('member')->middleware('throttle:10,1')->name('member.profile.superlike');
+ Route::post('/member/platinum-gift/claim',[\App\Http\Controllers\PlatinumGiftController::class,'claim'])->middleware('throttle:10,1')->name('member.platinum_gift.claim');
  Route::get('/member/super-likes',[\App\Http\Controllers\MemberAppreciationController::class,'history'])->name('member.superlikes.history');
 });
 

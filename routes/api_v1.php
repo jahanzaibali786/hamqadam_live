@@ -359,6 +359,8 @@ Route::middleware(['auth:sanctum', 'manual.review', 'member.activity'])->get('/m
 Route::middleware(['auth:sanctum', 'manual.review', 'member.activity'])->prefix('rewards')->name('api.v1.rewards.')->group(function () {
     Route::get('/welcome', [\App\Http\Controllers\Api\V1\Rewards\RewardsController::class, 'welcome'])->name('welcome');
     Route::post('/welcome/claim', [\App\Http\Controllers\Api\V1\Rewards\RewardsController::class, 'claimWelcome'])->middleware('throttle:10,1')->name('welcome.claim');
+    Route::get('/platinum-gift', [\App\Http\Controllers\Api\V1\Rewards\RewardsController::class, 'platinumGift'])->name('platinum_gift');
+    Route::post('/platinum-gift/claim', [\App\Http\Controllers\Api\V1\Rewards\RewardsController::class, 'claimPlatinumGift'])->middleware('throttle:10,1')->name('platinum_gift.claim');
 });
 
 Route::middleware(['auth:sanctum', 'manual.review', 'member.activity'])->prefix('notifications')->name('api.v1.notifications.')->group(function () {

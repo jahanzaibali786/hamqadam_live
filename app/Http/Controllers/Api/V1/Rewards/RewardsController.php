@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Api\V1\Rewards;
 
 use App\Http\Controllers\Api\V1\ApiController;
+use App\Services\Api\V1\Rewards\PlatinumGiftService;
 use App\Services\Api\V1\Rewards\WelcomeBonusService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -27,6 +28,21 @@ class RewardsController extends ApiController
         return $this->success(
             $this->bonus->claim($request->user()),
             'Congratulations! Your 25 free coins have been added.'
+        );
+    }
+
+    /** GET /rewards/platinum-gift — free Platinum offer for the first verified members. */
+    public function platinumGift(Request $request, PlatinumGiftService $gift): JsonResponse
+    {
+        return $this->success($gift->status($request->user()));
+    }
+
+    /** POST /rewards/platinum-gift/claim — activates the free Platinum package. */
+    public function claimPlatinumGift(Request $request, PlatinumGiftService $gift): JsonResponse
+    {
+        return $this->success(
+            $gift->claim($request->user()),
+            'Congratulations! Your free Platinum package is now active.'
         );
     }
 }

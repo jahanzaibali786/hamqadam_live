@@ -82,6 +82,7 @@ $add('guardian_invitation_declined', 'Guardian Invitation Declined', ':name decl
 $add('guardian_action_required', 'Your Family’s Input Matters', 'A Family/Guardian action is required.', ['push', 'email'], '/family');
 $add('guardian_response_received', 'Your Family Has Responded', 'Your Family/Guardian has responded to your request.', ['push', 'email'], '/family');
 
+$add('platinum_package_offer', 'Your Free :plan Package Is Waiting 🎁', 'You are verified! Claim your free :plan package for :days days. Only the first :limit members get it, so claim it now.', ['push', 'email'], '/dashboard#platinum-gift');
 $add('subscription_activated', 'Your Premium Journey Begins', 'Your Hamqadam subscription has been activated successfully. Enjoy the journey.', ['push', 'email'], '/packages', true);
 $add('subscription_renewal_reminder', 'Your Journey Continues', 'Your subscription will renew soon.', ['push', 'email'], '/packages', true);
 $add('subscription_renewed', 'Your Premium Journey Continues', 'Your Hamqadam subscription has been renewed successfully.', ['push', 'email'], '/packages', true);

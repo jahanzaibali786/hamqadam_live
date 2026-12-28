@@ -34,6 +34,7 @@ class AppServiceProvider extends ServiceProvider
         ] as $model) {
             $model::observe(\App\Observers\RequestEventObserver::class);
         }
+        \App\Models\Member::observe(\App\Observers\MemberVerifiedObserver::class);
 
 
         Paginator::useBootstrap();
