@@ -20,7 +20,7 @@
     <link rel="icon" type="image/svg+xml" href="{{ static_asset('favicon.svg') }}?v=20261023">
 
     <!-- google font -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 
     <!-- vendors css -->
     <link rel="stylesheet" href="{{ static_asset('assets/css/vendors.css') }}">
@@ -33,7 +33,7 @@
     @if (\App\Models\Language::where('code', Session::get('locale', Config::get('app.locale')))->first()->rtl == 1)
         <link rel="stylesheet" href="{{ static_asset('assets/css/bootstrap-rtl.min.css') }}">
     @endif
-    <link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-admin-theme-20261229.css') }}?v=1">
+    <link rel="stylesheet" href="{{ static_asset('assets/css/hamqadam-admin-material-20261229.css') }}?v=1">
 
 
     <script>
@@ -161,6 +161,23 @@
                 });
             });
         }
+        // Breadcrumb: the open menu item and the groups it sits in.
+        window.addEventListener('DOMContentLoaded', function () {
+            setTimeout(function () {
+                var crumb = document.getElementById('hq-crumb'), link = document.querySelector('#main-menu a[aria-current="page"]'), parts = [];
+                if (!crumb || !link) { return; }
+                for (var li = link.closest('li'); li; li = li.parentElement.closest('#main-menu li')) {
+                    parts.unshift(li.querySelector('.aiz-side-nav-text').textContent.trim());
+                }
+                crumb.textContent = '';
+                parts.forEach(function (text, i) {
+                    var item = document.createElement('li');
+                    item.textContent = text;
+                    if (i === parts.length - 1) { item.setAttribute('aria-current', 'page'); }
+                    crumb.appendChild(item);
+                });
+            }, 0);
+        });
         function menuSearch(){
 			var filter, item;
 			filter = $("#menu-search").val().toUpperCase();

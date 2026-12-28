@@ -13,35 +13,20 @@
         </div>
     </div>
     <div class="d-flex justify-content-between align-items-stretch flex-grow-xl-1">
-        <div class="d-none d-md-flex justify-content-around align-items-center align-items-stretch">
-            
-            <div class="d-none d-md-flex justify-content-around align-items-center align-items-stretch">
-              <div class="aiz-topbar-item">
-                  <div class="d-flex align-items-center">
-                      <a class="btn hq-top-btn d-flex align-items-center" href="{{ route('home')}}" target="_blank" rel="noopener">
-                          <i class="las la-globe fs-20"></i>
-                          <span class="fw-500 ml-1">{{ translate('Browse Website') }}</span>
-                      </a>
-                  </div>
-              </div>
-          </div>
-          <div class="d-flex justify-content-around align-items-center align-items-stretch ml-3">
-                <div class="aiz-topbar-item">
-                    <div class="d-flex align-items-center">
-                        <a class="btn hq-top-btn d-flex align-items-center" href="{{ route('cache.clear')}}">
-                            <i class="las la-hdd fs-20"></i>
-                            <span class="fw-500 ml-1 mr-0 d-none d-md-block">{{ translate('Clear Cache') }}</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <nav class="hq-crumb d-none d-xl-flex" aria-label="{{ translate('Breadcrumb') }}">
+            <a href="{{ route('admin.dashboard') }}">{{ translate('Admin') }}</a>
+            <ol id="hq-crumb"></ol>
+        </nav>
         <div class="d-flex justify-content-around align-items-center align-items-stretch">
             @php
                 $notifications = \App\Models\Notification::latest()->where('notifiable_type', \App\Models\User::class)->where('notifiable_id',Auth()->user()->id)->take(10)->get();
                 $unseen_notification = \App\Models\Notification::where('notifiable_type', \App\Models\User::class)->where('notifiable_id',Auth()->user()->id)->where('read_at',null)->count();
             @endphp
 
+            <div class="hq-top-links d-none d-md-flex">
+                <a href="{{ route('home') }}" target="_blank" rel="noopener"><i class="las la-globe" aria-hidden="true"></i>{{ translate('View website') }}</a>
+                <a href="{{ route('cache.clear') }}"><i class="las la-sync" aria-hidden="true"></i>{{ translate('Clear Cache') }}</a>
+            </div>
             <div class="aiz-topbar-item ml-2">
                 <div class="align-items-stretch d-flex dropdown">
                     <a class="dropdown-toggle no-arrow" data-toggle="dropdown" href="javascript:void(0);" role="button" aria-haspopup="false" aria-expanded="false" aria-label="{{ translate('Notifications') }}">

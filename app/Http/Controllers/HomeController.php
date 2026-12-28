@@ -149,13 +149,22 @@ class HomeController extends Controller
                 : 0,
         ];
 
-        // Paid package revenue for each month of the current year, January first.
-        $paidThisYear = PackagePayment::where('payment_status', 'Paid')
-            ->whereYear('created_at', now()->year)
-            ->selectRaw('MONTH(created_at) as month, SUM(amount) as total')
-            ->groupBy('month')
-            ->pluck('total', 'month');
-        $monthlyEarnings = collect(range(1, 12))->map(fn ($month) => (float) ($paidThisYear[$month] ?? 0))->all();
+        // Totals for each month of the current year, January first.
+        $byMonth = function ($query, string $aggregate) {
+            $totals = $query->whereYear('created_at', now()->year)
+                ->selectRaw("MONTH(created_at) as month, {$aggregate} as total")
+                ->groupBy('month')
+                ->pluck('total', 'month');
+
+            return collect(range(1, 12))->map(fn ($month) => (float) ($totals[$month] ?? 0))->all();
+        };
+        $monthly = [
+            'members' => $byMonth(User::where('user_type', 'member'), 'COUNT(*)'),
+            'earnings' => $byMonth(PackagePayment::where('payment_status', 'Paid'), 'SUM(amount)'),
+            'interests' => Schema::hasTable('express_interests')
+                ? $byMonth(ExpressInterest::query(), 'COUNT(*)')
+                : array_fill(0, 12, 0.0),
+        ];
 
         $paidSince = fn ($from = null) => PackagePayment::where('payment_status', 'Paid')
             ->when($from, fn ($query) => $query->whereBetween('created_at', [$from, now()]))
@@ -163,8 +172,6 @@ class HomeController extends Controller
         $earnings = [
             'total' => $paidSince(),
             'last_30_days' => $paidSince(now()->subMonth()),
-            'last_6_months' => $paidSince(now()->subMonths(6)),
-            'last_12_months' => $paidSince(now()->subMonths(12)),
         ];
 
         $memberCounts = [
@@ -190,7 +197,9 @@ class HomeController extends Controller
                 : 0,
         ];
 
-        return view('admin.dashboard', compact('analytics', 'monthlyEarnings', 'earnings', 'memberCounts', 'queues'));
+        $recentMembers = User::where('user_type', 'member')->latest()->limit(6)->get();
+
+        return view('admin.dashboard', compact('analytics', 'monthly', 'earnings', 'memberCounts', 'queues', 'recentMembers'));
     }
     
     // Manage Admin Profile
